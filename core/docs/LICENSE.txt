@@ -1,0 +1,18 @@
+{{themeName}} HTML template, version {{version}}
+Licence summary (replace with your marketplace's licence text before selling)
+
+Single-site licence
+- You may use this template to build ONE website, for yourself or for one client.
+- You may modify it as much as you like.
+- You may not resell, redistribute or share the template files, modified or not,
+  as a template, theme, or part of a template collection.
+
+Extended licence
+- As above, but the end product may be sold to multiple end users (for example a SaaS product).
+
+Third-party components keep their own licences:
+- Inter and Fraunces fonts: SIL Open Font License 1.1
+- Lucide icons: ISC License
+- Tailwind CSS: MIT License
+
+Placeholder artwork and demo content are provided for preview only and should be replaced.

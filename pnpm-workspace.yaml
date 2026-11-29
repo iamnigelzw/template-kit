@@ -1,0 +1,5 @@
+packages: []
+
+# @parcel/watcher ships prebuilt binaries; its install script is not needed.
+allowBuilds:
+  "@parcel/watcher": false

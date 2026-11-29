@@ -1,0 +1,37 @@
+{
+  "name": "Meridian",
+  "shortName": "Meridian",
+  "legalName": "Meridian Studio Ltd",
+  "url": "https://example.com",
+  "email": "hello@example.com",
+  "phone": "+1 (555) 014-2290",
+  "phoneHref": "tel:+15550142290",
+  "street": "220 Harbour Street, Floor 3",
+  "locality": "Portland",
+  "country": "US",
+  "address": "220 Harbour Street, Floor 3, Portland",
+  "hours": "Mon to Fri, 9:00 to 18:00",
+  "tagline": "Brand, digital and product design for companies with something to say.",
+  "description": "Meridian is an independent design studio. We build brands, websites and digital products for ambitious companies.",
+  "ogTitle": "Meridian: design studio for brands, websites and products",
+  "ogImage": "/og-image.png",
+  "ogImageAlt": "Meridian design studio",
+  "lang": "en",
+  "locale": "en_US",
+  "colorScheme": "light dark",
+  "themeColor": "#F4F1EA",
+  "backgroundColor": "#F4F1EA",
+  "social": {
+    "instagram": "https://instagram.com/",
+    "linkedin": "https://www.linkedin.com/",
+    "dribbble": "https://dribbble.com/"
+  },
+  "instagram": "https://instagram.com/",
+  "linkedin": "https://www.linkedin.com/",
+  "dribbble": "https://dribbble.com/",
+  "contact": {
+    "page": "/contact",
+    "topics": ["Brand identity", "Website", "Digital product", "Ongoing design support", "Other"],
+    "rateLimit": 5
+  }
+}

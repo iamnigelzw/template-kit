@@ -1,0 +1,7 @@
+# Keep LF line endings: the site is deployed to a Linux (cPanel) server.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.webp binary
+*.woff2 binary
+*.zip binary

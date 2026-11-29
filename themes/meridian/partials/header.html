@@ -1,0 +1,29 @@
+<header class="site-header" data-site-header>
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="{{name}} home">{{> logo}}</a>
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li>
+          <details class="nav-dropdown">
+            <summary><span>Services</span>{{icon chevron-down 15}}</summary>
+            <div class="nav-dropdown-menu">
+              <a href="/services#brand">Brand identity<span>Strategy, naming, visual systems</span></a>
+              <a href="/services#web">Websites<span>Marketing sites that convert</span></a>
+              <a href="/services#product">Digital product<span>UX and UI for apps and platforms</span></a>
+              <a href="/services#support">Design partnership<span>A senior team on retainer</span></a>
+            </div>
+          </details>
+        </li>
+        <li><a href="/work"{{current /work}}>Work</a></li>
+        <li><a href="/about"{{current /about}}>Studio</a></li>
+        <li><a href="/pricing"{{current /pricing}}>Pricing</a></li>
+        <li><a href="/contact"{{current /contact}}>Contact</a></li>
+      </ul>
+      <a class="btn btn-lg nav-mobile-cta" href="/contact">Start a project {{icon arrow-up-right 18}}</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-sm" href="/contact">Start a project {{icon arrow-up-right 16}}</a>
+      <button type="button" class="menu-toggle" data-menu-toggle aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>

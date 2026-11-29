@@ -1,0 +1,50 @@
+<form class="form" action="/contact.php" method="post" data-contact-form data-mailto="{{email}}" data-subject="{{name}} enquiry">
+  <div class="form-row">
+    <div class="field">
+      <label for="cf-name">Your name</label>
+      <input class="input" id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+    </div>
+    <div class="field">
+      <label for="cf-email">Email address</label>
+      <input class="input" id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="field">
+      <label for="cf-company">Company <span class="optional">(optional)</span></label>
+      <input class="input" id="cf-company" name="company" type="text" autocomplete="organization" maxlength="120">
+    </div>
+    <div class="field">
+      <label for="cf-phone">Phone <span class="optional">(optional)</span></label>
+      <input class="input" id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="field">
+      <label for="cf-topic">What do you need?</label>
+      <select class="select" id="cf-topic" name="topic">{{{topicOptions}}}</select>
+    </div>
+    <div class="field">
+      <label for="cf-budget">Budget <span class="optional">(optional)</span></label>
+      <select class="select" id="cf-budget" name="budget">
+        <option value="">Not sure yet</option>
+        <option>Under $10k</option>
+        <option>$10k to $25k</option>
+        <option>$25k to $50k</option>
+        <option>$50k or more</option>
+      </select>
+    </div>
+  </div>
+  <div class="field">
+    <label for="cf-message">Tell us about the project</label>
+    <textarea class="textarea" id="cf-message" name="message" minlength="10" maxlength="5000" required></textarea>
+  </div>
+  <div class="hp-field" aria-hidden="true">
+    <label for="cf-website">Leave this empty</label>
+    <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+  </div>
+  <p class="form-feedback form-feedback-error" role="alert" data-form-error hidden></p>
+  <p class="form-feedback" role="status" data-form-status hidden></p>
+  <button class="btn btn-lg btn-block" type="submit">Send message {{icon arrow-up-right 18}}</button>
+  <p class="form-note">We reply within one working day. We only use your details to answer your message; see our <a href="/privacy">privacy policy</a>.</p>
+</form>
