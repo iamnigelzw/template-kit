@@ -1,0 +1,69 @@
+/*
+ * WordPress adapter: maps the core components onto block markup (navigation, site title, buttons,
+ * template parts, alignments). Loaded after base.css in the WordPress build only.
+ */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Sticky header: the template-part wrapper sticks, so it isn't limited by its own height */
+.site-header-wrap { position: sticky; top: var(--wp-admin--admin-bar--height, 0px); z-index: 50; }
+.site-header { height: auto; min-height: var(--header-h); padding-inline: var(--wp--style--root--padding-left, var(--gutter)); }
+.site-header .header-inner { min-height: var(--header-h); gap: 32px; }
+.site-header .header-inner > * { margin-block: 0; }
+
+/* Brand: the site title with the meridian mark drawn in CSS (theme can swap in a Site Logo block) */
+.wp-block-site-title.brand a { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+.wp-block-site-title.brand a::before { content: ''; flex: none; width: 26px; height: 26px; border: 2.5px solid currentColor; border-radius: 50%; background: linear-gradient(var(--c-accent), var(--c-accent)) center / 100% 2.5px no-repeat; }
+
+/* Navigation block styled like the core .main-nav */
+.main-nav.wp-block-navigation { flex: 1; font-size: .9375rem; font-weight: 500; }
+.main-nav .wp-block-navigation__container { gap: 4px; }
+.main-nav .wp-block-navigation-item__content { padding: 10px 14px !important; border-radius: 999px; color: var(--c-ink); text-decoration: none; transition: background-color .2s, color .2s; }
+.main-nav .wp-block-navigation-item__content:hover, .main-nav .current-menu-item > .wp-block-navigation-item__content { background: var(--c-surface-2); color: var(--c-heading); }
+.main-nav .wp-block-navigation__submenu-container { min-width: 260px !important; padding: 8px !important; border: 1px solid var(--c-line) !important; border-radius: var(--radius-md); background: var(--c-surface) !important; box-shadow: var(--shadow-lg); }
+.main-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content { border-radius: var(--radius-sm); }
+.main-nav .wp-block-navigation__responsive-container.is-menu-open { background: var(--c-bg) !important; color: var(--c-heading) !important; padding: 24px var(--gutter) !important; }
+.main-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content { font-family: var(--font-display); font-size: 1.5rem; }
+.main-nav .wp-block-navigation__responsive-container-open { width: 44px; height: 44px; border: 1px solid var(--c-line); border-radius: 999px; background: var(--c-surface); display: grid; place-items: center; }
+
+/* Buttons: core block buttons share the .btn look; .btn-sm and the Ghost style map to the variants */
+.wp-element-button, .wp-block-button__link { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; text-decoration: none; transition: background-color .2s, color .2s, transform .2s var(--ease); }
+.wp-block-button.btn-sm .wp-block-button__link { min-height: 40px; padding: 0 18px; font-size: .875rem; }
+.wp-block-button.is-style-ghost .wp-block-button__link { background: transparent; color: var(--c-heading); border: 1px solid var(--c-line-strong); }
+.wp-block-button.is-style-ghost .wp-block-button__link:hover { background: var(--c-surface-2); }
+@media (max-width: 1023px) { .header-actions { display: none !important; } }
+
+/* Page hero and content spacing */
+.page-hero { padding-inline: var(--wp--style--root--padding-left, var(--gutter)); }
+.page-hero > * { margin-block: 0; }
+.page-hero > * + * { margin-block-start: 20px; }
+.entry-content { padding-bottom: var(--section-y); }
+.entry-content-landing { padding-bottom: 0; }
+.entry-content > .alignfull:first-child { margin-block-start: 0; }
+.entry-cover { margin-bottom: 48px; }
+.entry-cover img { border-radius: var(--radius-xl); }
+.entry-footer, .entry-comments { padding-bottom: var(--section-y); }
+.tag-row { font-size: .875rem; color: var(--c-muted); }
+
+/* Inverse band block style */
+.wp-block-group.is-style-inverse, .wp-block-group.section-inverse { background: var(--c-inverse-bg); color: var(--c-inverse-ink); }
+.wp-block-group.is-style-inverse :where(h1, h2, h3, h4) { color: var(--c-inverse-ink); }
+
+/* Post lists */
+.post-list .wp-block-post-template { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--c-line); }
+.post-card { display: grid; gap: 10px; padding: 32px 0; border-bottom: 1px solid var(--c-line); }
+.post-card > * { margin: 0; }
+.post-card .wp-block-post-title a { color: var(--c-heading); text-decoration: none; }
+.post-card .wp-block-post-title a:hover { color: var(--c-accent); }
+.post-card .wp-block-post-excerpt { color: var(--c-muted); }
+.wp-block-query-pagination { padding-block: 40px var(--section-y); }
+
+/* Footer */
+.site-footer { padding-inline: var(--wp--style--root--padding-left, var(--gutter)); }
+.site-footer > * { margin-block: 0; }
+.site-footer a { color: inherit; text-decoration: none; }
+.site-footer .wp-block-site-title.brand a, .site-footer h2 { color: var(--c-inverse-ink); }
+.site-footer .footer-top > * , .site-footer .footer-brand > *, .site-footer .footer-col > * { margin-block: 0; }
+.site-footer .footer-col p { line-height: 2.1; }
+.site-footer .social-links { gap: 12px; }
+.site-footer .social-links .wp-social-link { color: var(--c-inverse-ink); }
+.site-footer .footer-bottom p { margin: 0; }

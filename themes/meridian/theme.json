@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "Meridian: an editorial HTML template for creative studios, design agencies and consultancies.",
   "fonts": [
-    { "package": "@fontsource-variable/inter", "file": "inter-latin-wght-normal.woff2" },
-    { "package": "@fontsource-variable/fraunces", "file": "fraunces-latin-opsz-normal.woff2" },
-    { "package": "@fontsource-variable/fraunces", "file": "fraunces-latin-opsz-italic.woff2", "preload": false }
+    { "package": "@fontsource-variable/inter", "file": "inter-latin-wght-normal.woff2", "family": "Inter Variable", "role": "body", "weight": "100 900" },
+    { "package": "@fontsource-variable/fraunces", "file": "fraunces-latin-opsz-normal.woff2", "family": "Fraunces Variable", "role": "display", "weight": "100 900" },
+    { "package": "@fontsource-variable/fraunces", "file": "fraunces-latin-opsz-italic.woff2", "family": "Fraunces Variable", "role": "display", "style": "italic", "weight": "100 900", "preload": false }
   ]
 }

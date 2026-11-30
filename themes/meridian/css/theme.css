@@ -1,0 +1,80 @@
+/*
+ * Meridian's own styles, on top of the core components. Shared by the HTML and WordPress builds.
+ * Colours, fonts, radii and shadows come from ../tokens.json: never hard-code them here.
+ */
+
+/* --- Meridian flourishes ------------------------------------------------------- */
+h1, h2, h3, .brand, .marquee-item, .stat-value, .price-amount { font-optical-sizing: auto; font-weight: 400; }
+h1 em, h2 em, .display em { font-style: italic; color: var(--c-accent); font-weight: 300; }
+.section-inverse h2 em, .cta-band h2 em { color: var(--c-accent); }
+
+/* Hero: oversized headline with a slow-drifting gradient orb behind the visual */
+.hero-display { max-width: 13ch; }
+.hero-visual { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius-xl); overflow: hidden; background: var(--c-surface-2); box-shadow: var(--shadow-lg); }
+.hero-visual img { width: 100%; height: 100%; object-fit: cover; }
+.hero-visual-caption { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-radius: var(--radius-md); background: color-mix(in srgb, var(--c-surface) 82%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: .875rem; color: var(--c-heading); }
+.hero-visual-caption strong { font-weight: 600; }
+.hero-orb { position: absolute; z-index: -1; right: -12vw; top: -14vw; width: 52vw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--c-accent) 38%, transparent), transparent 62%); filter: blur(20px); animation: orb-drift 18s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes orb-drift { to { transform: translate(-6vw, 4vw) scale(1.08); } }
+
+.hero-scroll { display: inline-flex; align-items: center; gap: 12px; font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase; color: var(--c-muted); }
+.hero-scroll .icon { animation: nudge 2.4s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(4px); } }
+
+/* Services index: big numbered rows */
+.service-rows { border-top: 1px solid var(--c-line); }
+.service-row { display: grid; grid-template-columns: 80px minmax(0, 1.1fr) minmax(0, 1fr) 48px; gap: 32px; align-items: center; padding: 36px 0; border-bottom: 1px solid var(--c-line); transition: padding .35s var(--ease); }
+.service-row:hover { padding-inline: 16px; }
+.service-row .card-number { font-size: 1rem; }
+.service-row h3 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); }
+.service-row p { color: var(--c-muted); }
+.service-row .work-card-arrow { justify-self: end; }
+.service-row:hover .work-card-arrow { background: var(--c-primary); color: var(--c-primary-ink); transform: rotate(45deg); }
+.section-inverse .service-rows, .section-inverse .service-row { border-color: var(--c-inverse-line); }
+.section-inverse .service-row p { color: var(--c-inverse-muted); }
+.section-inverse .work-card-arrow { border-color: var(--c-inverse-line); color: var(--c-inverse-ink); }
+.section-inverse .service-row:hover .work-card-arrow { background: var(--c-inverse-ink); color: var(--c-inverse-bg); }
+
+/* CTA band: accent glow */
+.cta-band::after { content: ''; position: absolute; z-index: -1; right: -10%; bottom: -60%; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c-accent) 55%, transparent), transparent 65%); filter: blur(10px); }
+
+/* Case study page */
+.case-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-block: 28px; border-block: 1px solid var(--c-line); }
+.case-meta dt { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--c-muted); }
+.case-meta dd { margin: 6px 0 0; color: var(--c-heading); font-weight: 500; }
+.case-cover { overflow: hidden; border-radius: var(--radius-xl); aspect-ratio: 16 / 8; background: var(--c-surface-2); }
+.case-cover img { width: 100%; height: 100%; object-fit: cover; }
+.case-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.case-gallery figure { margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--c-surface-2); }
+.case-gallery figure:first-child { grid-column: 1 / -1; }
+.case-gallery img { width: 100%; height: 100%; object-fit: cover; }
+.case-next { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding-block: 48px; border-top: 1px solid var(--c-line); }
+.case-next .h1 { transition: color .25s; }
+.case-next:hover .h1 { color: var(--c-accent); }
+
+/* Values list on About */
+.value-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; }
+.value-list > div { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 28px 0; border-top: 1px solid var(--c-line); }
+.value-list h3 { font-size: 1.375rem; margin-bottom: 8px; }
+.value-list p { color: var(--c-muted); }
+.value-list .card-number { padding-top: 6px; }
+
+@media (max-width: 860px) {
+  .service-row { grid-template-columns: 48px minmax(0, 1fr) 44px; gap: 16px 20px; }
+  .service-row p { grid-column: 2 / 3; grid-row: 2; }
+  .service-row .work-card-arrow { grid-column: 3; grid-row: 1; }
+  .service-row:hover { padding-inline: 0; }
+  .case-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .value-list { grid-template-columns: minmax(0, 1fr); }
+  .hero-visual { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 600px) {
+  .case-gallery { grid-template-columns: minmax(0, 1fr); }
+  .case-cover { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb, .hero-scroll .icon { animation: none; }
+}
+
+/* Logo: the meridian line takes the accent colour */
+.logo-line { stroke: var(--c-accent); }

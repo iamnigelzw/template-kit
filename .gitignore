@@ -3,3 +3,5 @@ dist/
 packages/
 .env*
 *.log
+dist-wp/
+.cache/

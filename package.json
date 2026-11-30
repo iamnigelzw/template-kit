@@ -13,7 +13,8 @@
     "dev": "node core/scripts/build.mjs --watch",
     "serve": "node core/scripts/serve.mjs",
     "check": "node core/scripts/check.mjs",
-    "package": "node core/scripts/package.mjs"
+    "package": "node core/scripts/package.mjs",
+    "build:wp": "node core/scripts/build-wp.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/fraunces": "^5.2.0",

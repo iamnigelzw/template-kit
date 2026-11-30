@@ -12,7 +12,7 @@
   // ---------------------------------------------------------------------------
   // Header: solid bar once scrolled, mobile menu toggle, nav dropdowns (<details>)
   // ---------------------------------------------------------------------------
-  const header = document.querySelector('[data-site-header]');
+  const header = document.querySelector('[data-site-header]') ?? document.querySelector('.site-header');
   const toggle = document.querySelector('[data-menu-toggle]');
   const nav = document.getElementById('main-nav');
 

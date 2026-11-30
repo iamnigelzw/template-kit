@@ -1,8 +1,9 @@
 // Builds one or more themes into dist/<theme>/ (upload the contents of that folder to public_html/).
 //
-//   node core/scripts/build.mjs                 build every theme in themes/
-//   node core/scripts/build.mjs meridian        build one theme
+//   node core/scripts/build.mjs                    build every theme in themes/ (HTML)
+//   node core/scripts/build.mjs meridian           build one theme
 //   node core/scripts/build.mjs meridian --watch   rebuild on every change in core/ or the theme
+//   node core/scripts/build.mjs meridian --wp      also build the WordPress theme into dist-wp/<theme>/
 //
 // Lookup order: a file in themes/<theme>/ wins over the same file in core/ (partials, icons, public files).
 //
@@ -15,22 +16,14 @@
 //   {{{key}}}            the same value, inserted raw (only for HTML the build itself produces)
 
 import { createHash } from 'node:crypto'
-import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { allThemes, copyDir, copyFonts, core, createRenderer, escapeHtml, kit, loadTheme, read, tailwind, themesDir, tokensCss } from './lib.mjs'
+import { buildWpTheme } from './build-wp.mjs'
 
-export const kit = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
-const core = path.join(kit, 'core')
-const themesDir = path.join(kit, 'themes')
-const read = file => fs.readFileSync(file, 'utf8')
+export { allThemes, kit }
 const hash = text => createHash('sha256').update(text).digest('hex').slice(0, 10)
-const escapeHtml = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-
-export const allThemes = () => fs.readdirSync(themesDir, { withFileTypes: true })
-  .filter(entry => entry.isDirectory() && fs.existsSync(path.join(themesDir, entry.name, 'theme.json')))
-  .map(entry => entry.name)
-  .sort()
 
 function parsePage(file) {
   const text = read(file)
@@ -44,17 +37,6 @@ function parsePage(file) {
   return { data, body: text.slice(match[0].length) }
 }
 
-function copyDir(from, to) {
-  if (!fs.existsSync(from)) return
-  fs.mkdirSync(to, { recursive: true })
-  for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
-    const a = path.join(from, entry.name)
-    const b = path.join(to, entry.name)
-    if (entry.isDirectory()) copyDir(a, b)
-    else fs.copyFileSync(a, b)
-  }
-}
-
 function fingerprint(file, ext) {
   const name = `main.${hash(read(file))}.${ext}`
   fs.renameSync(file, path.join(path.dirname(file), name))
@@ -66,31 +48,23 @@ const phpValue = value => `json_decode('${JSON.stringify(value).replace(/\\/g, '
 
 export function buildTheme(theme) {
   const started = Date.now()
-  const themeDir = path.join(themesDir, theme)
-  if (!fs.existsSync(path.join(themeDir, 'theme.json'))) throw new Error(`Unknown theme "${theme}" (themes: ${allThemes().join(', ')})`)
-  const meta = JSON.parse(read(path.join(themeDir, 'theme.json')))
-  const site = JSON.parse(read(path.join(themeDir, 'site.json')))
+  const loaded = loadTheme(theme)
+  const { themeDir, meta, site, find } = loaded
   const dist = path.join(kit, 'dist', theme)
-  const find = (...parts) => [path.join(themeDir, ...parts), path.join(core, ...parts)].find(file => fs.existsSync(file))
 
   fs.rmSync(dist, { recursive: true, force: true })
   copyDir(path.join(core, 'public'), dist)
   copyDir(path.join(themeDir, 'public'), dist)
 
   // Fonts: self-hosted from @fontsource packages listed in theme.json
-  const fontDir = path.join(dist, 'assets', 'fonts')
-  fs.mkdirSync(fontDir, { recursive: true })
-  const fontPreloads = []
-  for (const font of meta.fonts ?? []) {
-    const from = path.join(kit, 'node_modules', ...font.package.split('/'), 'files', font.file)
-    if (!fs.existsSync(from)) throw new Error(`Font file not found: ${font.package}/files/${font.file} (run pnpm install, or add the package)`)
-    fs.copyFileSync(from, path.join(fontDir, font.file))
-    if (font.preload !== false) fontPreloads.push(`<link rel="preload" href="/assets/fonts/${font.file}" as="font" type="font/woff2" crossorigin>`)
-  }
+  copyFonts(meta, path.join(dist, 'assets', 'fonts'))
+  const fontPreloads = (meta.fonts ?? []).filter(font => font.preload !== false)
+    .map(font => `<link rel="preload" href="/assets/fonts/${font.file}" as="font" type="font/woff2" crossorigin>`)
 
-  // CSS: the theme's main.css through the Tailwind CLI (scans the theme and core for utilities, minifies)
+  // CSS: generated tokens (@font-face + variables from tokens.json), then the theme's main.css through Tailwind
   const cssOut = path.join(dist, 'assets', 'css', 'main.css')
-  execFileSync(process.execPath, [path.join(kit, 'node_modules', '@tailwindcss', 'cli', 'dist', 'index.mjs'), '-i', path.join(themeDir, 'css', 'main.css'), '-o', cssOut, '--minify'], { cwd: kit, stdio: ['ignore', 'ignore', 'pipe'] })
+  tailwind(path.join(themeDir, 'css', 'main.css'), cssOut)
+  fs.writeFileSync(cssOut, tokensCss(loaded) + read(cssOut))
   const css = fingerprint(cssOut, 'css')
 
   // JS: core behaviour, then the theme's own file if it has one
@@ -100,37 +74,7 @@ export function buildTheme(theme) {
   fs.writeFileSync(jsOut, scripts.map(read).join('\n'))
   const js = fingerprint(jsOut, 'js')
 
-  const iconCache = new Map()
-  const icon = args => {
-    const [, name, size = '24', cls = ''] = args.match(/^([a-z0-9-]+)(?:\s+(\d+))?(?:\s+class="([^"]*)")?$/) ?? []
-    if (!name) throw new Error(`Bad icon tag: {{icon ${args}}}`)
-    if (!iconCache.has(name)) {
-      const file = find('icons', `${name}.svg`)
-      if (!file) throw new Error(`Unknown icon "${name}" (add icons/${name}.svg from lucide.dev)`)
-      iconCache.set(name, read(file).trim())
-    }
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-${name}${cls ? ` ${cls}` : ''}" aria-hidden="true" focusable="false">${iconCache.get(name)}</svg>`
-  }
-
-  const render = (template, data, depth = 0) => {
-    if (depth > 10) throw new Error('Partials nested too deeply')
-    let out = template.replace(/\{\{>\s*([a-z0-9-]+)\s*\}\}/g, (_, name) => {
-      const file = find('partials', `${name}.html`)
-      if (!file) throw new Error(`Unknown partial "${name}"`)
-      return render(read(file).trim(), data, depth + 1)
-    })
-    out = out.replace(/\{\{icon\s+([^}]+?)\s*\}\}/g, (_, args) => icon(args))
-    out = out.replace(/\{\{current\s+(\/[^}\s]*)\s*\}\}/g, (_, route) => (data.path === route || (route !== '/' && data.path?.startsWith(`${route}/`)) ? ' aria-current="page"' : ''))
-    out = out.replace(/\{\{\{\s*([a-zA-Z0-9_]+)\s*\}\}\}/g, (_, key) => {
-      if (!(key in data)) throw new Error(`Unknown variable {{{${key}}}}`)
-      return data[key]
-    })
-    out = out.replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (_, key) => {
-      if (!(key in data) || typeof data[key] === 'object') throw new Error(`Unknown variable {{${key}}}`)
-      return escapeHtml(data[key])
-    })
-    return out
-  }
+  const { render } = createRenderer(find)
 
   // Favicons and social image: only link what the theme actually ships
   const has = file => fs.existsSync(path.join(dist, file))
@@ -255,7 +199,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const watch = process.argv.includes('--watch')
   const requested = process.argv.slice(2).filter(arg => !arg.startsWith('--'))
   const themes = requested.length ? requested : watch ? allThemes().slice(0, 1) : allThemes()
-  const buildAll = () => { for (const theme of themes) buildTheme(theme) }
+  const wp = process.argv.includes('--wp')
+  const buildAll = () => { for (const theme of themes) { buildTheme(theme); if (wp) buildWpTheme(theme) } }
 
   try {
     buildAll()

@@ -1,0 +1,14 @@
+/* Tailwind utilities that follow the design tokens: bg-surface, text-muted, border-line, font-display... */
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-heading: var(--c-heading);
+  --color-line: var(--c-line);
+  --color-primary: var(--c-primary);
+  --color-accent: var(--c-accent);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
