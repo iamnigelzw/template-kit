@@ -2,6 +2,9 @@
 // behaviour as classes (see core/scripts/wp-blocks.mjs); this turns them back into what core.js expects.
 'use strict';
 
+// Pricing switch scope: a section's Pricing switch changes only the prices in that section
+document.querySelectorAll('.kit-billing-scope').forEach(el => { el.dataset.billingScope = ''; });
+
 document.querySelectorAll('.kit-reveal').forEach(el => {
   el.dataset.reveal = '';
   const delay = el.className.match(/\bkit-reveal-(\d)\b/);

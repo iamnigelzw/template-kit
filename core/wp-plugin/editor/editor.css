@@ -1,0 +1,30 @@
+/* Kit Blocks: editor only (canvas and sidebar). The front-end look comes from the theme's kit.css. */
+
+/* Settings panel under a selected block, inside the canvas */
+.kit-editor-panel { display: grid; gap: 12px; margin-top: 12px; padding: 16px; border: 1px solid #ddd; border-radius: 4px; background: #fff; color: #1e1e1e; font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; text-align: left; letter-spacing: normal; }
+.kit-editor-panel-title { margin: 0; font-weight: 600; font-size: 13px; }
+.kit-editor-help { margin: 0; color: #757575; }
+.kit-editor-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; }
+.kit-editor-row > .components-base-control { flex: 1 1 180px; }
+
+/* Logo strip: a still, wrapping row in the editor */
+.kit-logo-strip-editor .marquee { mask-image: none; -webkit-mask-image: none; }
+.kit-logo-strip-editor .marquee-track { animation: none; flex-wrap: wrap; justify-content: flex-start; min-width: 0; }
+
+/* Pricing switch options (buttons on the live site) */
+.billing-toggle .kit-billing-option { display: inline-flex; align-items: center; min-height: 40px; padding: 0 20px; border-radius: 999px; color: var(--c-muted, #666); font: 600 .875rem/1 var(--font-body, inherit); }
+.billing-toggle .kit-billing-option.is-selected { background: var(--c-primary, #111); color: var(--c-primary-ink, #fff); }
+.billing-toggle .kit-billing-option .save { margin-left: 6px; color: var(--c-accent, inherit); }
+
+/* Contact form preview: not interactive */
+.kit-ssr { pointer-events: none; }
+.kit-ssr .hp-field { display: none; }
+
+/* Icons drawn from the icon set's CSS (assets/icons.css) */
+.kit-icon-block { display: inline-flex; line-height: 0; }
+.kit-icon-preview { display: inline-flex; }
+.kit-icon-preview::before { content: ''; display: inline-block; width: var(--kit-icon-size, 24px); height: var(--kit-icon-size, 24px); background: currentColor; -webkit-mask: var(--kit-icon) center / contain no-repeat; mask: var(--kit-icon) center / contain no-repeat; }
+.kit-icon-picker { display: grid; gap: 8px; }
+.kit-icon-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 4px; max-height: 220px; overflow: auto; }
+.kit-icon-picker-item.components-button { justify-content: center; width: 36px; height: 36px; padding: 0; color: #1e1e1e; }
+.kit-icon-picker-item.is-selected { box-shadow: inset 0 0 0 2px var(--wp-admin-theme-color, #3858e9); }

@@ -6,11 +6,14 @@
 // core.js → kit.js. Templates, template parts, partials and patterns come from core/wp/ and themes/<theme>/wp/
 // (theme files win), rendered with the same {{tags}} as the HTML pages.
 // Sections (themes/<theme>/sections/*.html) become block patterns through wp-blocks.mjs, one per section
-// plus one per page ("Page: Home") made of that page's sections.
+// plus one per page ("Page: Home") made of that page's sections. Sections that use the Kit Blocks plugin's
+// blocks go to patterns-kit/, which functions.php registers only while the plugin is active. The plugin itself
+// is built alongside (build-plugin.mjs → dist-wp/kit-blocks/).
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { allThemes, copyDir, copyFonts, core, createRenderer, emptyDir, escapeHtml, kit, loadSections, loadTheme, pageSections, parseFrontMatter, read, tailwind } from './lib.mjs'
+import { buildPlugin, pluginSlug } from './build-plugin.mjs'
 import { convertSection, iconCss } from './wp-blocks.mjs'
 
 const sizes = [
@@ -125,12 +128,14 @@ function buildPatterns({ theme, themeDir, meta, find }, out, data) {
   const icons = new Map()
   const skipped = []
   const built = new Set()
+  const needPlugin = []
   const assetUrl = src => {
     const rel = src.replace(/^\//, '')
     if (!/^assets\/img\//.test(rel) || !fs.existsSync(path.join(themeDir, 'public', rel))) throw new Error(`image ${src} must be in themes/${theme}/public/assets/img/`)
     return `<?php echo esc_url( get_theme_file_uri( ${phpString(rel)} ) ); ?>`
   }
   fs.mkdirSync(path.join(out, 'patterns'), { recursive: true })
+  fs.mkdirSync(path.join(out, 'patterns-kit'), { recursive: true })
   for (const section of sections.values()) {
     if (section.wp?.startsWith('skip')) { skipped.push(`${section.name} (${section.wp.replace(/^skip,?\s*/, '') || 'skipped'})`); continue }
     const html = render(section.body, data)
@@ -142,7 +147,9 @@ function buildPatterns({ theme, themeDir, meta, find }, out, data) {
     }
     for (const [icon, sizes] of result.icons) { if (!icons.has(icon)) icons.set(icon, new Set()); sizes.forEach(size => icons.get(icon).add(size)) }
     const header = patternHeader({ Title: section.title, Slug: `${theme}/${section.name}`, Categories: [theme, section.category].filter(Boolean).join(', '), 'Viewport Width': 1440, Source: `themes/${theme}/sections/${section.name}.html` })
-    fs.writeFileSync(path.join(out, 'patterns', `${section.name}.php`), `${header}${result.markup}\n`)
+    // Patterns with Kit Blocks blocks are registered by functions.php, and only while the plugin is active
+    if (result.kitBlocks.size) needPlugin.push(section.name)
+    fs.writeFileSync(path.join(out, result.kitBlocks.size ? 'patterns-kit' : 'patterns', `${section.name}.php`), `${header}${result.markup}\n`)
     built.add(section.name)
   }
 
@@ -159,7 +166,7 @@ function buildPatterns({ theme, themeDir, meta, find }, out, data) {
     fs.writeFileSync(path.join(out, 'patterns', `page-${slug}.php`), `${header}${names.map(name => `<!-- wp:pattern {"slug":"${theme}/${name}"} /-->`).join('\n\n')}\n`)
     pages++
   }
-  console.log(`[${theme}] WordPress: ${built.size} section patterns, ${pages} page patterns${skipped.length ? `; skipped ${skipped.length}: ${skipped.join(', ')}` : ''}`)
+  console.log(`[${theme}] WordPress: ${built.size} section patterns (${needPlugin.length} need Kit Blocks: ${needPlugin.join(', ') || 'none'}), ${pages} page patterns${skipped.length ? `; skipped ${skipped.length}: ${skipped.join(', ')}` : ''}`)
   return icons
 }
 
@@ -169,6 +176,7 @@ export function buildWpTheme(theme) {
   const { themeDir, meta, site, find } = loaded
   const out = path.join(kit, 'dist-wp', theme)
   emptyDir(out)
+  buildPlugin()
 
   const { render } = createRenderer(find)
   const data = {
@@ -181,6 +189,7 @@ export function buildWpTheme(theme) {
     version: meta.version,
     textDomain: theme,
     year: String(new Date().getFullYear()),
+    topicOptions: (site.contact?.topics ?? []).map(topic => `<option>${escapeHtml(topic)}</option>`).join(''),
   }
   const renderFile = (from, to) => {
     const text = render(read(from), data, 0, 'wp/partials')
@@ -190,8 +199,9 @@ export function buildWpTheme(theme) {
     fs.writeFileSync(to, text)
   }
 
-  // Root files, then templates / parts / patterns (core first, theme files override)
-  for (const file of ['style.css', 'functions.php']) renderFile(find('wp', file), path.join(out, file))
+  // Root files, then templates / parts / patterns (core first, theme files override). functions.php comes
+  // after the patterns: it lists the icons their CSS covers.
+  renderFile(find('wp', 'style.css'), path.join(out, 'style.css'))
   for (const dir of ['templates', 'parts', 'patterns']) {
     const files = new Map()
     for (const base of [path.join(core, 'wp', dir), path.join(themeDir, 'wp', dir)]) {
@@ -203,6 +213,11 @@ export function buildWpTheme(theme) {
 
   // Patterns from sections, then whole-page patterns
   const icons = buildPatterns(loaded, out, data)
+  const phpList = values => `array( ${[...values].map(value => `'${value}'`).join(', ')} )`
+  renderFile(find('wp', 'functions.php'), path.join(out, 'functions.php'))
+  fs.writeFileSync(path.join(out, 'functions.php'), read(path.join(out, 'functions.php'))
+    .replace("'@@KIT_ICONS@@'", phpList([...icons.keys()].sort()))
+    .replace("'@@KIT_ICON_SIZES@@'", phpList([...new Set([...icons.values()].flatMap(sizes => [...sizes]))].sort((a, b) => a - b))))
 
   // theme.json and the Dark style variation
   fs.writeFileSync(path.join(out, 'theme.json'), `${JSON.stringify(themeJson(loaded), null, '\t')}\n`)
@@ -243,8 +258,9 @@ export function buildWpTheme(theme) {
   if (fs.existsSync(path.join(themeDir, 'wp', 'screenshot.png'))) fs.copyFileSync(path.join(themeDir, 'wp', 'screenshot.png'), path.join(out, 'screenshot.png'))
   else console.warn(`[${theme}] WordPress: no themes/${theme}/wp/screenshot.png (1200×900) yet; WordPress shows a blank preview`)
 
-  // WordPress Playground blueprint for local testing: activates the theme, pretty permalinks, and one page per
-  // page pattern (landing template, "home" as the front page). Run the command printed in README.md.
+  // WordPress Playground blueprint for local testing: activates Kit Blocks and the theme, pretty permalinks, and
+  // one page per page pattern (landing template, "home" as the front page). Run the command in README.md (it
+  // mounts dist-wp/kit-blocks as a plugin).
   const setup = `<?php
 require '/wordpress/wp-load.php';
 update_option( 'permalink_structure', '/%postname%/' );
@@ -263,6 +279,7 @@ flush_rewrite_rules();
     landingPage: '/',
     preferredVersions: { php: '8.3', wp: 'latest' },
     steps: [
+      { step: 'activatePlugin', pluginPath: `${pluginSlug}/${pluginSlug}.php` },
       { step: 'activateTheme', themeFolderName: theme },
       { step: 'setSiteOptions', options: { blogname: site.name, blogdescription: site.tagline ?? '' } },
       { step: 'runPHP', code: setup },

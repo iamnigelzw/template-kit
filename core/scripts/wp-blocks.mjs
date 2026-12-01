@@ -8,9 +8,14 @@
 //   ul/ol of text items → core/list; of block items → groups          img, or a figure/div around one img → core/image
 //   blockquote → core/quote     details → core/details     table → core/table
 //
+// Kit components that need the companion plugin (core/wp-plugin, "Kit Blocks") become its dynamic blocks:
+//   div.marquee → kit/logo-strip     [data-billing-toggle] → kit/billing-toggle     p[data-price] → kit/price
+//   form[data-contact-form] → kit/contact-form
+// result.kitBlocks lists the ones a section uses, so the theme registers that pattern only with the plugin.
+//
 // Kit behaviour moves to classes, because core blocks can't store data-* attributes. A small script in the
 // WordPress theme (core/wp/wp.js) turns them back: data-reveal → kit-reveal (+ kit-reveal-N for the delay),
-// data-count → kit-count (the number is read from the text). Icons become CSS mask classes:
+// data-count → kit-count (the number is read from the text), data-billing-scope → kit-billing-scope. Icons become CSS mask classes:
 //   kit-icon kit-icon-NAME            an element that only holds an icon (the icon is drawn in ::before)
 //   kit-icon-after / kit-icon-before  an icon after or before a link's or button's text
 //   kit-icon-list                     a list whose items all start with the same icon (li::before)
@@ -89,6 +94,7 @@ const withClass = (attrs, list) => (list.length ? { ...attrs, className: cls(lis
 
 export function convertSection(html, { url = href => href, asset = src => src, name = 'section', title = name } = {}) {
   const icons = new Map() // name → Set of sizes
+  const kitBlocks = new Set()
   const where = node => `${name}: ${describe(node)}`
   const useIcon = (svg, position) => {
     const icon = iconName(svg)
@@ -100,13 +106,14 @@ export function convertSection(html, { url = href => href, asset = src => src, n
   }
 
   // Attributes every element may carry, and which become classes (or are dropped on purpose)
-  const ATTRS = new Set(['class', 'id', 'data-reveal', 'data-reveal-delay', 'data-count', 'data-suffix', 'aria-hidden'])
+  const ATTRS = new Set(['class', 'id', 'data-reveal', 'data-reveal-delay', 'data-count', 'data-suffix', 'data-billing-scope', 'aria-hidden'])
   function classesOf(node, allowed = []) {
     for (const attr of Object.keys(node.attrs)) {
       if (!ATTRS.has(attr) && !allowed.includes(attr)) throw new Error(`${where(node)}: unsupported attribute ${attr}="${node.attrs[attr]}"`)
     }
     const list = (node.attrs.class ?? '').split(/\s+/).filter(Boolean)
     if ('data-reveal' in node.attrs) list.push('kit-reveal')
+    if ('data-billing-scope' in node.attrs) list.push('kit-billing-scope')
     if (node.attrs['data-reveal-delay']) list.push(`kit-reveal-${node.attrs['data-reveal-delay']}`)
     if ('data-count' in node.attrs) {
       const text = textOf(node).trim()
@@ -120,7 +127,7 @@ export function convertSection(html, { url = href => href, asset = src => src, n
   const idAttr = node => (node.attrs.id ? ` id="${escAttr(node.attrs.id)}"` : '')
 
   // --- Inline content (rich text) ---------------------------------------------------------------------
-  function inline(nodes, context) {
+  function inline(nodes, context, link = url) {
     let out = ''
     for (const node of nodes) {
       if (isText(node)) { out += escText(node.text.replace(/\s+/g, ' ')); continue }
@@ -143,12 +150,12 @@ export function convertSection(html, { url = href => href, asset = src => src, n
       const attrs = []
       for (const [key, value] of Object.entries(node.attrs)) {
         if (key === 'class') continue
-        if (key === 'href' && node.tag === 'a') attrs.push(` href="${url(value)}"`)
+        if (key === 'href' && node.tag === 'a') attrs.push(` href="${link(value)}"`)
         else if (['aria-hidden', 'title', 'lang', 'target', 'rel'].includes(key)) attrs.push(` ${key}="${escAttr(value)}"`)
         else throw new Error(`${context}: unsupported attribute ${key} on <${node.tag}>`)
       }
       const classes = cls((node.attrs.class ?? '').split(/\s+/), extra)
-      let content = inline(children, context)
+      let content = inline(children, context, link)
       if (extra.includes('kit-icon-after')) content = content.replace(/ $/, '')
       if (extra.includes('kit-icon-before')) content = content.replace(/^ /, '')
       out += `<${node.tag}${attrs.join('')}${classes ? ` class="${escAttr(classes)}"` : ''}>${content}</${node.tag}>`
@@ -229,8 +236,10 @@ export function convertSection(html, { url = href => href, asset = src => src, n
     for (const item of items) if (item.tag !== 'li') throw new Error(`${where(node)}: a list may only contain <li>`)
     const ordered = node.tag === 'ol'
     // Items with block content (headings, paragraphs) can't be list items in WordPress: use groups
+    // (a text link directly in such an item gets its own paragraph)
     if (items.some(item => !item.children.every(isInlineOnly))) {
-      return group(node, items.map(item => group(item, blocks(item))))
+      const wrapLinks = item => ({ ...item, children: item.children.map(child => (!isText(child) && child.tag === 'a' && !isButton(child) && child.children.every(isInlineOnly) ? { tag: 'p', attrs: {}, children: [child] } : child)) })
+      return group(node, items.map(item => group(item, blocks(wrapLinks(item)))))
     }
     const extra = []
     const leading = items.map(item => kids(item)[0])
@@ -290,6 +299,72 @@ export function convertSection(html, { url = href => href, asset = src => src, n
     return blockComment('table', withClass({ hasFixedLayout: false }, list), `<figure class="${escAttr(cls(['wp-block-table'], list))}"><table>${sections.join('')}</table></figure>`)
   }
 
+  // --- Kit Blocks plugin (dynamic blocks: the attributes are the whole block) ------------------------------
+  const kitBlock = (blockName, attrs) => { kitBlocks.add(blockName); return blockComment(blockName, attrs, null) }
+  const otherClasses = (node, own) => (node.attrs.class ?? '').split(/\s+/).filter(c => c && c !== own)
+  const findAll = (node, test, out = []) => { if (!isText(node)) { if (test(node)) out.push(node); node.children.forEach(child => findAll(child, test, out)) } return out }
+  const plainText = (node, skip = () => false) => (isText(node) ? node.text : skip(node) ? '' : node.children.map(child => plainText(child, skip)).join('')).replace(/\s+/g, ' ')
+
+  function logoStrip(node) {
+    const [track] = kids(node).filter(child => /\bmarquee-track\b/.test(child.attrs.class ?? ''))
+    if (!track) throw new Error(`${where(node)}: a marquee needs a .marquee-track`)
+    const items = kids(track).map(item => {
+      if (findAll(item, child => child.tag === 'img').length) throw new Error(`${where(item)}: logo images in a marquee aren't converted yet; use names here and add the images in the editor`)
+      return { name: plainText(item).trim() }
+    })
+    return kitBlock('kit/logo-strip', withClass({ items }, otherClasses(node, 'marquee')))
+  }
+
+  function billingToggle(node) {
+    const option = period => findAll(node, child => child.tag === 'button' && child.attrs['data-billing'] === period)[0]
+    const [monthly, annual] = [option('monthly'), option('annual')]
+    if (!monthly || !annual) throw new Error(`${where(node)}: a billing toggle needs a data-billing="monthly" and a data-billing="annual" button`)
+    const isSave = child => /\bsave\b/.test(child.attrs?.class ?? '')
+    const save = findAll(annual, isSave)[0]
+    return kitBlock('kit/billing-toggle', withClass({
+      monthlyLabel: plainText(monthly).trim(),
+      annualLabel: plainText(annual, isSave).trim(),
+      saveLabel: save ? plainText(save).trim() : '',
+    }, otherClasses(node, 'billing-toggle')))
+  }
+
+  function price(node) {
+    const period = findAll(node, child => 'data-period' in child.attrs)[0]
+    const monthly = node.attrs['data-monthly']
+    if (!monthly) throw new Error(`${where(node)}: a price needs data-monthly (and data-annual)`)
+    return kitBlock('kit/price', withClass({
+      monthly,
+      annual: node.attrs['data-annual'] ?? '',
+      monthlyPeriod: node.attrs['data-monthly-label'] ?? (period ? plainText(period).trim() : '/ month'),
+      annualPeriod: node.attrs['data-annual-label'] ?? '/ month, billed yearly', // core.js's default
+    }, cls(otherClasses(node, 'price'), classesOf({ ...node, attrs: Object.fromEntries(Object.entries(node.attrs).filter(([key]) => !key.startsWith('data-') || key.startsWith('data-reveal'))) })).split(' ').filter(c => c && c !== 'price')))
+  }
+
+  // The form's fields are fixed (see the block's render.php); the section only chooses the optional ones,
+  // the topic and budget choices, a few labels and the note under the button.
+  const FORM_FIELDS = new Set(['name', 'email', 'company', 'phone', 'topic', 'budget', 'message', 'website'])
+  function contactForm(form) {
+    const fields = findAll(form, child => ['input', 'select', 'textarea'].includes(child.tag))
+    for (const field of fields) if (!FORM_FIELDS.has(field.attrs.name)) throw new Error(`${where(form)}: field "${field.attrs.name}" isn't in the Contact form block (fields: ${[...FORM_FIELDS].join(', ')})`)
+    const field = name => fields.find(child => child.attrs.name === name)
+    for (const name of ['name', 'email', 'message']) if (!field(name)) throw new Error(`${where(form)}: needs a "${name}" field`)
+    const isOptional = child => /\boptional\b/.test(child.attrs?.class ?? '')
+    const label = name => { const id = field(name)?.attrs.id; const hit = id && findAll(form, child => child.tag === 'label' && child.attrs.for === id)[0]; return hit ? plainText(hit, isOptional).trim() : '' }
+    const options = (name, keepEmpty = false) => (field(name) ? kids(field(name)).filter(option => keepEmpty || option.attrs.value !== '').map(option => plainText(option).trim()) : [])
+    const submit = findAll(form, child => child.tag === 'button' && child.attrs.type === 'submit')[0]
+    const note = findAll(form, child => /\bform-note\b/.test(child.attrs.class ?? ''))[0]
+    return kitBlock('kit/contact-form', withClass({
+      topicLabel: label('topic') || 'What do you need?',
+      topics: options('topic'),
+      budgets: options('budget'),
+      showCompany: Boolean(field('company')),
+      showPhone: Boolean(field('phone')),
+      messageLabel: label('message'),
+      buttonLabel: submit ? plainText(submit).trim() : 'Send message',
+      note: note ? inline(note.children, where(note), href => escAttr(href)).trim() : '',
+    }, otherClasses(form, 'form')))
+  }
+
   // Convert the children of a container into blocks
   function blocks(node) {
     const out = []
@@ -304,6 +379,10 @@ export function convertSection(html, { url = href => href, asset = src => src, n
   function block(node) {
     const parts = kids(node)
     const { tag } = node
+    if (tag === 'div' && /\bmarquee\b/.test(node.attrs.class ?? '')) return logoStrip(node)
+    if ('data-billing-toggle' in node.attrs) return billingToggle(node)
+    if (tag === 'p' && 'data-price' in node.attrs) return price(node)
+    if (tag === 'form' && 'data-contact-form' in node.attrs) return contactForm(node)
     if (/^h[1-6]$/.test(tag)) return heading(node)
     if (tag === 'p') return parts.length && parts.every(isButton) ? buttons(node, parts) : paragraph(node)
     if (tag === 'ul' || tag === 'ol') return list(node)
@@ -334,7 +413,7 @@ export function convertSection(html, { url = href => href, asset = src => src, n
   if (roots.length !== 1 || isText(roots[0])) throw new Error(`${name}: a section must be exactly one element`)
   const root = roots[0]
   if (!['section', 'div', 'article', 'aside'].includes(root.tag)) throw new Error(`${name}: a section's outer element must be <section> or <div>`)
-  return { markup: group(root, blocks(root), { extra: ['kit-section'], align: 'full', root: title }), icons }
+  return { markup: group(root, blocks(root), { extra: ['kit-section'], align: 'full', root: title }), icons, kitBlocks }
 }
 
 /** CSS custom properties for the icons a set of patterns uses (see kit-icon in core/wp/wp.css). */

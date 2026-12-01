@@ -2,6 +2,7 @@
 //   node core/scripts/package.mjs              package every theme
 //   node core/scripts/package.mjs meridian     package one
 //   node core/scripts/package.mjs meridian --wp   also zip the WordPress theme: packages/<theme>-wp-<version>.zip
+//                                                 and the Kit Blocks plugin: packages/kit-blocks-<version>.zip
 //
 // The zip is a self-contained project for the buyer: core/, that one theme, package.json, lockfile,
 // the buyer README and licence, and a prebuilt dist/<theme>/ for buyers who never run Node.
@@ -10,6 +11,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { allThemes, buildTheme, kit } from './build.mjs'
 import { buildWpTheme } from './build-wp.mjs'
+import { pluginSlug, pluginVersion } from './build-plugin.mjs'
 import { walk, zip } from './lib.mjs'
 
 const requested = process.argv.slice(2).filter(arg => !arg.startsWith('--'))
@@ -58,4 +60,12 @@ for (const theme of themes) {
     fs.writeFileSync(wpOut, zip(wpEntries))
     console.log(`[${theme}] packaged WordPress theme into packages/${path.basename(wpOut)} (${Math.round(fs.statSync(wpOut).size / 1024)} KB)`)
   }
+}
+
+// The companion plugin, once (buildWpTheme built it into dist-wp/kit-blocks/)
+if (wp) {
+  const pluginDir = path.join(kit, 'dist-wp', pluginSlug)
+  const pluginOut = path.join(outDir, `${pluginSlug}-${pluginVersion()}.zip`)
+  fs.writeFileSync(pluginOut, zip(walk(pluginDir).map(rel => ({ name: `${pluginSlug}/${rel}`, data: fs.readFileSync(path.join(pluginDir, rel)) }))))
+  console.log(`[${pluginSlug}] packaged plugin into packages/${path.basename(pluginOut)} (${Math.round(fs.statSync(pluginOut).size / 1024)} KB)`)
 }

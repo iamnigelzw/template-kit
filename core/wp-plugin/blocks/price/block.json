@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "kit/price",
+	"title": "Price",
+	"category": "design",
+	"icon": "money-alt",
+	"description": "A monthly and a yearly price. A Pricing switch on the same page swaps between them.",
+	"keywords": [ "pricing", "plan", "cost" ],
+	"textdomain": "kit-blocks",
+	"attributes": {
+		"monthly": { "type": "string", "role": "content", "default": "$49" },
+		"annual": { "type": "string", "role": "content", "default": "" },
+		"monthlyPeriod": { "type": "string", "role": "content", "default": "/ month" },
+		"annualPeriod": { "type": "string", "role": "content", "default": "/ month, billed yearly" }
+	},
+	"supports": { "html": false },
+	"editorScript": "kit-blocks-editor",
+	"render": "file:./render.php"
+}

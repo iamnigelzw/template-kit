@@ -10,6 +10,7 @@ core/                     Shared by every theme (fix it once, every template get
   css/base.css            Token-driven component library (layer: components)
   css/tailwind-theme.css  Tailwind utilities mapped to the tokens
   wp/                     WordPress block theme sources: style.css, functions.php, templates, partials, wp.css
+  wp-plugin/              Kit Blocks, the companion WordPress plugin (logo strip, pricing switch, price, contact form, icon)
   js/core.js              Menu, dropdowns, reveal, counters, pricing toggle, contact form
   partials/               Shared partials (contact-form)
   icons/                  Lucide icon library
@@ -35,9 +36,10 @@ pnpm build [theme]        # all themes, or one, into dist/<theme>/
 pnpm check [theme]        # links, anchors, assets, alt text, one <h1>, no inline JS/CSS
 pnpm serve [theme] [port] # preview with production headers, default http://localhost:4173
 pnpm dev [theme]          # rebuild on change
-pnpm build:wp [theme]     # WordPress block theme into dist-wp/<theme>/
+pnpm build:wp [theme]     # WordPress block theme into dist-wp/<theme>/, plugin into dist-wp/kit-blocks/
 pnpm package [theme]      # build + check + zip → packages/<theme>-<version>.zip
-pnpm package <theme> --wp # also zip the WordPress theme → packages/<theme>-wp-<version>.zip
+pnpm package <theme> --wp # also zip the WordPress theme and the plugin → packages/<theme>-wp-<version>.zip,
+                          # packages/kit-blocks-<version>.zip
 ```
 
 The zip is a self-contained buyer project: `core/`, that one theme, `package.json`, lockfile, buyer README,
@@ -55,13 +57,35 @@ linked cards, icons) and **fails the build** on anything else, naming the file a
 markup, teach the converter, or mark the section `wp: skip, <reason>` in its front matter (the build lists
 skipped sections). Keep icons first or last in a link or button, or alone in a frame such as `.card-icon`.
 
-Test the WordPress theme in WordPress Playground (the build writes the blueprint: theme active, pretty
-permalinks, one page per page pattern, Home as the front page):
+Test the WordPress theme in WordPress Playground (the build writes the blueprint: plugin and theme active,
+pretty permalinks, one page per page pattern, Home as the front page):
 
 ```sh
 pnpm build:wp meridian
-pnpm dlx @wp-playground/cli@latest server --port=9433 --mount=./dist-wp/meridian:/wordpress/wp-content/themes/meridian --blueprint=./.cache/meridian-blueprint.json --login
+pnpm dlx @wp-playground/cli@latest server --port=9433 --mount=./dist-wp/meridian:/wordpress/wp-content/themes/meridian --mount=./dist-wp/kit-blocks:/wordpress/wp-content/plugins/kit-blocks --blueprint=./.cache/meridian-blueprint.json --login
 ```
+
+## Kit Blocks (companion plugin)
+
+`core/wp-plugin/` builds into `dist-wp/kit-blocks/`. Kit components that core blocks can't express become
+its blocks, which the converter emits: `.marquee` → **Logo strip**, `[data-billing-toggle]` → **Pricing
+switch**, `p[data-price]` → **Price**, `form[data-contact-form]` → **Contact form**. There's also an **Icon**
+block. All of them are dynamic (they save attributes only, `render.php` prints the markup), so changing their
+markup never makes saved content "invalid". The editor script is plain JS on the `wp.*` globals, no build step.
+
+- **The theme works without the plugin.** Patterns that use its blocks are written to `patterns-kit/` and
+  registered only while the plugin is active; the page patterns then just leave those sections out, and admins
+  see a notice suggesting the plugin.
+- **Options on every block**, stored as the classes the theme already understands: *Animate on scroll* (+ delay)
+  → `kit-reveal`, *Count up* on paragraphs/headings → `kit-count`, and an icon picker on blocks that draw a
+  CSS icon (`kit-icon-NAME`). The plugin adds the CSS for icons the theme's `kit.css` doesn't cover.
+- **Contact form**: posts to `admin-post.php?action=kit_contact`, mails with `wp_mail()` to Settings → General
+  → *Contact form email* (default: admin email). Origin check, honeypot, minimum fill-in time, size limits,
+  5 messages an hour per IP (filter `kit_blocks_contact_rate_limit`). No nonce: cached pages would serve
+  expired nonces. Without JS it redirects to the `message-sent` / `message-failed` pages.
+- Kit themes call `add_theme_support( 'kit-blocks', … )`, so the plugin doesn't load its own copy of `core.js`.
+  Under other themes it does (behaviour only: the component CSS still comes from kit themes).
+- The version lives in the `kit-blocks.php` header and `KIT_BLOCKS_VERSION` (the build checks they match).
 
 ## Making a new theme
 

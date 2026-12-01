@@ -46,33 +46,59 @@ Later: licence the templates and kit to agencies, ideally bundled with reseller 
 - [x] `core/scripts/wp-blocks.mjs`: converts sections to core blocks and fails the build on unknown markup.
       42 section patterns + 11 "Page: ..." patterns, content-only locked. Reveal and counters become classes
       (`core/wp/wp.js` restores them). Icons become CSS masks (`kit-icon-*`, CSS generated per icon used)
-- [x] 3 sections marked `wp: skip` until M3: home-clients (logo strip), pricing-partnership (pricing
-      switch), contact-form (form)
+- [x] ~~3 sections marked `wp: skip` until M3~~ (converted in M3, see below)
 - [x] WordPress CSS is now unlayered (layered kit CSS lost to WordPress's unlayered CSS) and theme.json has
       no block gap (appearanceTools listed out without blockGap); the kit CSS sets spacing
 - [x] Button block styles Ghost, Light, Ghost light, Accent; `btn-lg`/`btn-sm` classes
 - [x] Build writes `.cache/<theme>-blueprint.json` (theme, permalinks, one page per page pattern, Home as front page)
 
+### WordPress, milestone M3 (Kit Blocks plugin), built, not yet run in WordPress
+- [x] `core/wp-plugin/` → `dist-wp/kit-blocks/` (built by `pnpm build:wp`; `pnpm package <theme> --wp` also
+      writes `packages/kit-blocks-<version>.zip`). Dynamic blocks only (no saved markup to go invalid); editor
+      UI is plain JS on `wp.*` globals with settings in the canvas, so it works inside content-locked patterns
+- [x] Blocks: Logo strip (names or logo images), Pricing switch, Price (monthly/yearly), Contact form, Icon
+- [x] Converter emits them for `.marquee`, `[data-billing-toggle]`, `p[data-price]`, `form[data-contact-form]`;
+      `data-billing-scope` → `kit-billing-scope`. All 45 sections convert; no `wp: skip` left
+- [x] Theme still works without the plugin: those 3 patterns go to `patterns-kit/`, registered only when the
+      plugin is active; admin notice suggests the plugin. Blueprint activates the plugin
+- [x] Options on every block: Animate on scroll (+ delay), Count up (paragraph/heading), icon picker for
+      CSS-mask icons; stored as the `kit-*` classes the theme already reads. Plugin prints CSS for icons the
+      theme's `kit.css` doesn't include (theme lists its icons via `add_theme_support( 'kit-blocks' )`)
+- [x] Contact form handler: `admin-post.php` + `wp_mail`, Settings → General → "Contact form email", Origin
+      check, honeypot, 3-second minimum, size limits, rate limit 5/hour/IP (transients, hashed IP)
+- [x] HTML side: contact list labels got a `contact-label` class (`.contact-list > *` instead of `li`, so the
+      WordPress groups match), `.marquee-logo img` style, home-clients lost its `aria-label`
+- Changed from the plan, on purpose:
+  - **No counter block.** Counters stay paragraphs with `kit-count` (no plugin needed for the stats
+    sections); the plugin adds a "Count up" toggle instead
+  - **No nonce** on the contact form: with page caching (LiteSpeed, M4) a cached nonce expires and the form
+    breaks; for logged-out visitors the Origin check does the same job
+  - **No linked-card block** (stretched-link CSS stays)
+  - Icons in existing patterns stay CSS masks; the icon picker for them is in the sidebar, so it shows only
+    after "Modify"/unlocking the pattern. The Icon block is for new content
+- PHP wasn't linted (no PHP here): the first Playground run is also the syntax check
+
 ## Not yet verified (do first)
 - [ ] **Run the WordPress theme in a real WordPress.** Downloading and running Playground is blocked for
       Claude by the permission system: start it yourself in a separate terminal (it keeps running):
       `pnpm build:wp meridian` then
-      `pnpm dlx @wp-playground/cli@latest server --port=9433 --mount=./dist-wp/meridian:/wordpress/wp-content/themes/meridian --blueprint=./.cache/meridian-blueprint.json --login`
-      Or install `packages/meridian-wp-1.0.0.zip` in LocalWP. Claude can then check it in Chrome.
+      `pnpm dlx @wp-playground/cli@latest server --port=9433 --mount=./dist-wp/meridian:/wordpress/wp-content/themes/meridian --mount=./dist-wp/kit-blocks:/wordpress/wp-content/plugins/kit-blocks --blueprint=./.cache/meridian-blueprint.json --login`
+      Or install `packages/meridian-wp-1.0.0.zip` and `packages/kit-blocks-1.0.0.zip` in LocalWP. Claude can then check it in Chrome.
   - Check: no "block contains unexpected content" warnings in the site editor (header, footer, templates)
     and when editing each page (patterns)
   - Check: every page matches the HTML build (desktop + mobile); reveal, counters, FAQ, icons, card links
   - Check: content-only editing: text, images and buttons editable, layout locked
   - Check: sticky header, nav submenu, mobile menu overlay, Dark style variation, editing colours in Styles
   - Check: a blog post, archive, search and 404 page render properly (spacing now comes from wp.css)
+  - M3: logo strip scrolls; pricing switch swaps the 3 prices; contact form sends (JSON and no-JS redirect),
+    rejects a cross-site post, rate-limits; editing each kit block in the canvas inside a locked pattern;
+    Animate on scroll / Count up toggles; icon picker; theme with the plugin deactivated (no broken sections)
 - [ ] Mobile layout of the HTML theme (Chrome window couldn't be resized during testing)
 
 ## Next milestones (WordPress)
-- [ ] **M3: companion plugin (`kit-blocks`).** Counter, logo strip, pricing switch and contact form blocks
-      (then drop `wp: skip` from the 3 sections and teach the converter those shapes); an icon block so
-      customers can change icons; maybe a linked-card block instead of the stretched-link CSS
-      (contact form = `contact.php` on `wp_mail`, nonce, honeypot, rate limit); "animate on scroll"
-      option on any block; reuses `core.js`/`base.css`
+- [x] **M3: companion plugin (`kit-blocks`)**: built, see above; verify in WordPress
+- [ ] Kit Blocks follow-ups: component CSS for non-kit themes (only the behaviour script ships now); logo
+      images from theme assets in the converter; store sent messages (in case mail fails)
 - [ ] **M4: setup on Aspiral hosting.** WP-CLI `wp kit import` (pages from the "Page: ..." patterns, as the
       Playground blueprint already does; menus, settings from the order);
       provisioning script called from the billing system; LiteSpeed Cache; push updates with WP-CLI
@@ -95,7 +121,8 @@ Later: licence the templates and kit to agencies, ideally bundled with reseller 
 - WordPress loses a little semantics: lists of rich items (process steps) become groups, the case-study
   `<dl>` becomes paragraphs, decorative initials lose `aria-hidden`. Fine for now; revisit in M5 (a11y)
 - WordPress dark mode: currently a switchable "Dark" style variation (automatic dark mode stays in HTML only)
-- Plugin branding: neutral `kit-blocks` with an Aspiral layer on top (assumed), or Aspiral-branded throughout
+- Plugin branding: neutral `kit-blocks` with an Aspiral layer on top (assumed and built that way), or
+  Aspiral-branded throughout
 - Should HTML buyer zips include the WordPress sources (`core/wp`, `themes/<theme>/wp`)? They do now,
   because the build script imports the WordPress builder; split them if they're sold separately
 - `Tested up to` in the WordPress `style.css` defaults to 6.8: set it to the current WordPress version

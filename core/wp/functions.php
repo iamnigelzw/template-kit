@@ -15,6 +15,65 @@ add_action(
 		load_theme_textdomain( '{{textDomain}}', get_template_directory() . '/languages' );
 		add_theme_support( 'editor-styles' );
 		add_editor_style( 'assets/css/kit.css' );
+		// Tells the Kit Blocks plugin that this theme ships the kit's CSS and core.js, and which icons kit.css draws
+		add_theme_support(
+			'kit-blocks',
+			array(
+				'icons'     => '@@KIT_ICONS@@',
+				'iconSizes' => '@@KIT_ICON_SIZES@@',
+			)
+		);
+	}
+);
+
+/*
+ * Patterns that use Kit Blocks (logo strip, pricing switch, contact form) live in patterns-kit/ and are
+ * registered only while the plugin is active; without it the pages simply leave those sections out.
+ */
+add_action(
+	'init',
+	static function () {
+		if ( ! defined( 'KIT_BLOCKS_VERSION' ) ) {
+			return;
+		}
+		$fields = array(
+			'title'         => 'Title',
+			'slug'          => 'Slug',
+			'categories'    => 'Categories',
+			'viewportWidth' => 'Viewport Width',
+		);
+		foreach ( glob( get_theme_file_path( 'patterns-kit/*.php' ) ) ?: array() as $file ) {
+			$pattern = get_file_data( $file, $fields );
+			if ( '' === $pattern['slug'] || WP_Block_Patterns_Registry::get_instance()->is_registered( $pattern['slug'] ) ) {
+				continue;
+			}
+			ob_start();
+			include $file;
+			register_block_pattern(
+				$pattern['slug'],
+				array(
+					'title'         => $pattern['title'],
+					'categories'    => array_map( 'trim', explode( ',', $pattern['categories'] ) ),
+					'viewportWidth' => (int) $pattern['viewportWidth'],
+					'content'       => ob_get_clean(),
+				)
+			);
+		}
+	},
+	20
+);
+
+add_action(
+	'admin_notices',
+	static function () {
+		$screen = get_current_screen();
+		if ( defined( 'KIT_BLOCKS_VERSION' ) || ! current_user_can( 'install_plugins' ) || ! $screen || ! in_array( $screen->id, array( 'themes', 'dashboard', 'site-editor' ), true ) ) {
+			return;
+		}
+		printf(
+			'<div class="notice notice-info"><p>%s</p></div>',
+			esc_html__( '{{themeName}} works best with the Kit Blocks plugin: it adds the logo strip, pricing switch and contact form sections. Install and activate it from the theme package.', '{{textDomain}}' )
+		);
 	}
 );
 

@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "kit/icon",
+	"title": "Icon",
+	"category": "design",
+	"icon": "star-filled",
+	"description": "A line icon from the kit's icon set. It takes the text colour.",
+	"keywords": [ "icon", "symbol", "svg" ],
+	"textdomain": "kit-blocks",
+	"attributes": {
+		"icon": { "type": "string", "role": "content", "default": "sparkles" },
+		"size": { "type": "number", "default": 24 }
+	},
+	"supports": { "html": false, "color": { "text": true, "background": false }, "spacing": { "margin": true } },
+	"editorScript": "kit-blocks-editor",
+	"render": "file:./render.php"
+}

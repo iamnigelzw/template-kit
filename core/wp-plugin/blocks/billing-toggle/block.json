@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "kit/billing-toggle",
+	"title": "Pricing switch",
+	"category": "design",
+	"icon": "image-flip-horizontal",
+	"description": "Monthly / yearly switch. It changes every Price block in the same section (or on the page).",
+	"keywords": [ "pricing", "billing", "monthly", "yearly", "annual", "toggle" ],
+	"textdomain": "kit-blocks",
+	"attributes": {
+		"monthlyLabel": { "type": "string", "role": "content", "default": "Monthly" },
+		"annualLabel": { "type": "string", "role": "content", "default": "Yearly" },
+		"saveLabel": { "type": "string", "role": "content", "default": "" }
+	},
+	"supports": { "html": false },
+	"editorScript": "kit-blocks-editor",
+	"render": "file:./render.php"
+}

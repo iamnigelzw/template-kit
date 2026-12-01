@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "kit/contact-form",
+	"title": "Contact form",
+	"category": "widgets",
+	"icon": "email-alt",
+	"description": "Name, email, optional details and a message, sent to the address under Settings → General. Spam protection built in.",
+	"keywords": [ "contact", "form", "enquiry", "email" ],
+	"textdomain": "kit-blocks",
+	"attributes": {
+		"topicLabel": { "type": "string", "role": "content", "default": "What do you need?" },
+		"topics": { "type": "array", "items": { "type": "string" }, "default": [] },
+		"budgets": { "type": "array", "items": { "type": "string" }, "default": [] },
+		"showCompany": { "type": "boolean", "default": true },
+		"showPhone": { "type": "boolean", "default": true },
+		"messageLabel": { "type": "string", "role": "content", "default": "Your message" },
+		"buttonLabel": { "type": "string", "role": "content", "default": "Send message" },
+		"note": { "type": "string", "role": "content", "default": "" }
+	},
+	"supports": { "html": false, "multiple": true },
+	"editorScript": "kit-blocks-editor",
+	"render": "file:./render.php"
+}
