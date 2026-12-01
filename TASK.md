@@ -78,22 +78,39 @@ Later: licence the templates and kit to agencies, ideally bundled with reseller 
     after "Modify"/unlocking the pattern. The Icon block is for new content
 - PHP wasn't linted (no PHP here): the first Playground run is also the syntax check
 
-## Not yet verified (do first)
-- [ ] **Run the WordPress theme in a real WordPress.** Downloading and running Playground is blocked for
-      Claude by the permission system: start it yourself in a separate terminal (it keeps running):
-      `pnpm build:wp meridian` then
-      `pnpm dlx @wp-playground/cli@latest server --port=9433 --mount=./dist-wp/meridian:/wordpress/wp-content/themes/meridian --mount=./dist-wp/kit-blocks:/wordpress/wp-content/plugins/kit-blocks --blueprint=./.cache/meridian-blueprint.json --login`
-      Or install `packages/meridian-wp-1.0.0.zip` and `packages/kit-blocks-1.0.0.zip` in LocalWP. Claude can then check it in Chrome.
-  - Check: no "block contains unexpected content" warnings in the site editor (header, footer, templates)
-    and when editing each page (patterns)
-  - Check: every page matches the HTML build (desktop + mobile); reveal, counters, FAQ, icons, card links
-  - Check: content-only editing: text, images and buttons editable, layout locked
-  - Check: sticky header, nav submenu, mobile menu overlay, Dark style variation, editing colours in Styles
-  - Check: a blog post, archive, search and 404 page render properly (spacing now comes from wp.css)
-  - M3: logo strip scrolls; pricing switch swaps the 3 prices; contact form sends (JSON and no-JS redirect),
-    rejects a cross-site post, rate-limits; editing each kit block in the canvas inside a locked pattern;
-    Animate on scroll / Count up toggles; icon picker; theme with the plugin deactivated (no broken sections)
-- [ ] Mobile layout of the HTML theme (Chrome window couldn't be resized during testing)
+## Verified in WordPress Playground (2026-12-01)
+Playground has to be started by you (Claude's permission system blocks it), in a separate terminal:
+`pnpm build:wp meridian` then
+`pnpm dlx @wp-playground/cli@latest server --port=9433 --mount=./dist-wp/meridian:/wordpress/wp-content/themes/meridian --mount=./dist-wp/kit-blocks:/wordpress/wp-content/plugins/kit-blocks --blueprint=./.cache/meridian-blueprint.json --login`
+(sign in at /wp-admin if Chrome isn't logged in). Claude checks it in Chrome.
+- [x] No PHP errors on any page; no invalid blocks in 9 templates, 2 template parts, 57 patterns
+- [x] Content-only locking: text, lists, buttons, table, FAQ and Kit price fields editable, layout locked;
+      typing into a Kit block inside a locked pattern works
+- [x] Pricing switch, logo strip, reveal and counters; mobile menu at 390 and 800px; no sideways scroll at 390px
+- [x] Contact form: JSON reply, no-JS redirect, cross-site post rejected (403), validation (422), honeypot and
+      too-fast trap, rate limit on the 6th message (429). Mail itself fails in Playground (no mail server)
+- [x] Plugin deactivated: no errors, the 3 Kit sections drop out (Contact then has no form, by design)
+- [x] Editor matches the site: section heights within a few px of the front end on every page
+- [x] HTML theme on mobile (390px): no sideways scroll on any of the 11 pages
+- Fixed during testing:
+  - **Live site used the kit's fallback colours and system fonts**: base.css `:root` defaults came after the
+    bridge to WordPress presets, so Meridian's tokens and Styles edits never applied. The bridge now goes last
+  - Contact form JS used `form.action`, which the WordPress form's `<input name="action">` shadows (it posted
+    to a 404 and fell back to email). Now `getAttribute('action')`
+  - Menu button showed at desktop width; the WordPress menu now collapses below 1024px like the HTML header
+  - Pricing comparison table widened the page on phones (`.compare` min-width on the scroll wrapper, and
+    visually-hidden cell text escaping it: `.compare-wrap` is now `position: relative`)
+  - Editor-only: WordPress adds a 24px block gap and `position: relative` in the editor canvas only, which
+    broke the kit's grids there. The build now writes `kit-editor.css` (see `editorCss()` in build-wp.mjs):
+    undoes those and repeats the kit's margin, gap and position rules. Also hides the "Select a layout"
+    picker on locked empty groups (orbs, icon frames) and fixes breadcrumbs in the editor
+  - Blueprint creates the Journal page as the posts page (the header links to /journal)
+  - Copyright: every footer reads "© {year} Aspiral" linked to https://aspiralhost.co
+    (`copyright` / `copyrightUrl` in lib.mjs; a theme's site.json can override them)
+- [ ] Single posts and missing URLs redirect to home **in Playground only** (also with Twenty Twenty-Five and
+      the plugin off, so it's the environment). Check the post and 404 templates on LocalWP or staging
+- [ ] Still to check by eye: Dark style variation, changing colours/fonts in Styles (the bridge fix should make
+      it work now), icon picker, Animate on scroll / Count up toggles in the sidebar, real mail delivery
 
 ## Next milestones (WordPress)
 - [x] **M3: companion plugin (`kit-blocks`)**: built, see above; verify in WordPress

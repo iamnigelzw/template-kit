@@ -14,7 +14,8 @@ add_action(
 	static function () {
 		load_theme_textdomain( '{{textDomain}}', get_template_directory() . '/languages' );
 		add_theme_support( 'editor-styles' );
-		add_editor_style( 'assets/css/kit.css' );
+		// kit-editor.css (generated) keeps WordPress's editor-only block gap from overriding the kit's spacing
+		add_editor_style( array( 'assets/css/kit.css', 'assets/css/kit-editor.css' ) );
 		// Tells the Kit Blocks plugin that this theme ships the kit's CSS and core.js, and which icons kit.css draws
 		add_theme_support(
 			'kit-blocks',

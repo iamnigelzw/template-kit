@@ -307,7 +307,7 @@ a.card:hover, .card-hover:hover { border-color: var(--c-line-strong); transform:
 .price-card-featured .check-list { border-color: var(--c-inverse-line); }
 .price-card-featured .btn { --btn-bg: var(--c-inverse-ink); --btn-ink: var(--c-inverse-bg); --btn-bg-hover: color-mix(in srgb, var(--c-inverse-ink) 86%, transparent); }
 
-.compare-wrap { overflow-x: auto; border: 1px solid var(--c-line); border-radius: var(--radius-lg); background: var(--c-surface); }
+.compare-wrap { position: relative; /* keeps visually-hidden cell text inside the scroll area */ overflow-x: auto; border: 1px solid var(--c-line); border-radius: var(--radius-lg); background: var(--c-surface); }
 .compare { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .9375rem; }
 .compare th, .compare td { padding: 16px 24px; text-align: left; border-bottom: 1px solid var(--c-line); }
 .compare thead th { background: var(--c-surface-2); font-weight: 600; color: var(--c-heading); }

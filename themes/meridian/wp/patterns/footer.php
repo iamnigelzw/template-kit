@@ -63,7 +63,7 @@
 
 <!-- wp:group {"align":"wide","className":"footer-bottom","layout":{"type":"flex","justifyContent":"space-between"}} -->
 <div class="wp-block-group alignwide footer-bottom"><!-- wp:paragraph -->
-<p>© <?php echo esc_html( gmdate( 'Y' ) ); ?> {{legalName}}. All rights reserved.</p>
+<p>© <?php echo esc_html( gmdate( 'Y' ) ); ?> <a href="{{copyrightUrl}}">{{copyright}}</a>. All rights reserved.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->

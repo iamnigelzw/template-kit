@@ -27,7 +27,8 @@ export function loadTheme(theme) {
     theme,
     themeDir,
     meta: readJson(path.join(themeDir, 'theme.json')),
-    site: readJson(path.join(themeDir, 'site.json')),
+    // `copyright` / `copyrightUrl`: the holder named and linked in every footer; a theme's site.json can override them.
+    site: { copyright: 'Aspiral', copyrightUrl: 'https://aspiralhost.co', ...readJson(path.join(themeDir, 'site.json')) },
     tokens: readJson(tokensFile),
     find: (...parts) => [path.join(themeDir, ...parts), path.join(core, ...parts)].find(file => fs.existsSync(file)),
   }

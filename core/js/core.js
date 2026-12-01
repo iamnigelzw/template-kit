@@ -173,7 +173,8 @@
 
       let result = null;
       try {
-        const response = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        // Not form.action: the WordPress form has an <input name="action">, which shadows that property
+        const response = await fetch(form.getAttribute('action'), { method: 'POST', body: data, headers: { Accept: 'application/json' } });
         if ((response.headers.get('Content-Type') ?? '').includes('application/json')) result = await response.json();
       } catch {
         result = null;

@@ -23,7 +23,14 @@
 .main-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content { border-radius: var(--radius-sm); }
 .main-nav .wp-block-navigation__responsive-container.is-menu-open { background: var(--c-bg) !important; color: var(--c-heading) !important; padding: 24px var(--gutter) !important; }
 .main-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content { font-family: var(--font-display); font-size: 1.5rem; }
-.main-nav .wp-block-navigation__responsive-container-open { width: 44px; height: 44px; border: 1px solid var(--c-line); border-radius: 999px; background: var(--c-surface); display: grid; place-items: center; }
+.main-nav .wp-block-navigation__responsive-container-open { width: 44px; height: 44px; border: 1px solid var(--c-line); border-radius: 999px; background: var(--c-surface); place-items: center; }
+/* The Navigation block collapses below 600px; collapse below 1024px like the HTML header. Wider than that,
+   WordPress's own CSS hides the menu button (don't set `display` on it outside this query) */
+@media (max-width: 1023px) {
+  .main-nav .wp-block-navigation__responsive-container-open { display: grid; }
+  .main-nav .wp-block-navigation__responsive-container-close { display: flex; }
+  .main-nav .wp-block-navigation__responsive-container:not(.is-menu-open) { display: none; }
+}
 
 /* Buttons: the Button block takes the .btn look. Block styles map to the variants (Ghost = .btn-ghost,
    Light = .btn-light, Ghost light = .btn-ghost-light, Accent = .btn-accent); btn-sm / btn-lg classes to sizes */
@@ -94,6 +101,8 @@
 .kit-section .wp-block-details summary { list-style: none; }
 .kit-section .wp-block-details summary::-webkit-details-marker { display: none; }
 .faq .wp-block-details[open] > summary::after { transform: rotate(45deg); }
+/* The figure carries .compare too: only the table inside gets the minimum width, the figure scrolls */
+.wp-block-table.compare { min-width: 0; }
 .wp-block-table.compare table { width: 100%; min-width: 640px; border-collapse: collapse; }
 .wp-block-table.compare :is(th, td) { border-width: 0 0 1px; border-style: solid; border-color: var(--c-line); }
 .wp-block-table.compare thead { border: 0; }
