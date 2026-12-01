@@ -136,7 +136,7 @@ Playground has to be started by you (Claude's permission system blocks it), in a
 - [ ] Real mail delivery (Playground has no mail server): check on LocalWP or staging
 - [ ] Theme Check and Plugin Check (wordpress.org plugins; install them in the test site)
 - [ ] `.pot` translation templates (`wp i18n make-pot`, needs WP-CLI)
-- [ ] Real licence text (`core/docs/LICENSE.txt`), see "Next steps" below
+- [ ] Licence text per product (`themes/<theme>/LICENSE.txt`), see "Next steps" below
 
 ## Next milestones (WordPress)
 - [x] **M3: companion plugin (`kit-blocks`)**: built, see above; verify in WordPress
@@ -155,8 +155,13 @@ Playground has to be started by you (Claude's permission system blocks it), in a
       church/NGO, professional services, shop, portfolio)
 - [ ] One-click static template setup on Aspiral hosting (copy `dist/`, fill `site.json` from the order)
 - [ ] Real photography instead of placeholder SVG art; `og-image.png` per theme; `screenshot.png` for WP
-- [ ] Replace `core/docs/LICENSE.txt` with real terms. Note: WordPress theme PHP must be GPL-compatible;
-      design assets (CSS, images) can be licensed separately
+- [ ] Custom licence: draft is in `core/docs/LICENSE.txt`. Fill the [BRACKETED] fields (legal entity,
+      agency site count, support period, jurisdiction, contact), decide the footer-credit clause, have a lawyer
+      review it, then remove the DRAFT line. Decided 2026-12-01: **Meridian is the internal starter** (`"internal": true`, never
+      packaged); products built from it (market templates and client work) carry the custom licence that
+      protects the brand. Constraint: WordPress theme/plugin PHP must stay GPL-compatible, so the brand is
+      protected by trademark (names, logos aren't licensed) and by licensing design assets (CSS, images)
+      separately; fonts and icons keep their own open licences
 - [ ] Decide what client work you own vs. the client (so custom projects can feed the template library)
 - [ ] Agency licence and reseller-hosting bundle once there are 5+ templates
 

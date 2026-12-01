@@ -1,18 +1,133 @@
-{{themeName}} HTML template, version {{version}}
-Licence summary (replace with your marketplace's licence text before selling)
+DRAFT - NOT YET REVIEWED BY A LAWYER. DO NOT SHIP UNTIL REVIEWED AND THE [BRACKETED] FIELDS ARE FILLED IN.
 
-Single-site licence
-- You may use this template to build ONE website, for yourself or for one client.
-- You may modify it as much as you like.
-- You may not resell, redistribute or share the template files, modified or not,
-  as a template, theme, or part of a template collection.
+{{themeName}} licence
+Version {{version}} of the {{themeName}} template by {{licensor}} ({{licensorUrl}})
 
-Extended licence
-- As above, but the end product may be sold to multiple end users (for example a SaaS product).
+This is a licence, not a sale. By downloading, installing or using {{themeName}} you agree to these terms.
+If you do not agree, do not use it.
 
-Third-party components keep their own licences:
+
+1. DEFINITIONS
+
+"Licensor", "we", "us": [LEGAL ENTITY NAME], trading as {{licensor}}.
+"Product": {{themeName}} in every form we supply it: the HTML template, the WordPress theme, the Kit Blocks
+  plugin when supplied with it, documentation, artwork and updates.
+"Design Assets": the Product's visual design and everything that is not WordPress PHP code: stylesheets (CSS),
+  images, illustrations, icons we drew, layouts, page and section designs, demo text and documentation.
+"End Product": one website or one application built with the Product, under one domain (subdomains and
+  language versions of the same site count as one).
+"Client": a person or business you build an End Product for.
+"You": the person or business that obtained the licence.
+
+
+2. LICENCE TYPES
+
+You receive the licence type you paid for, as shown on your receipt.
+
+a) Single Site
+   - Build one End Product, for yourself or for one Client.
+   - The End Product may not be sold or charged for as a product to multiple users (see Extended).
+
+b) Extended
+   - As Single Site, and the End Product may be something End Users pay for (for example a paid
+     web application or membership site), for one End Product.
+
+c) Agency
+   - Build up to [NUMBER] End Products per year, each for yourself or for a Client.
+   - Each End Product is covered as if it had its own Single Site licence, which passes to the Client
+     on handover (see section 4).
+
+d) Custom work
+   - When we build a website for you from the Product, the agreement for that project says what you
+     receive. Where it is silent, you receive a Single Site licence for that website.
+
+
+3. WHAT YOU MAY DO
+
+- Install, use and change the Product as much as you like for the End Products your licence covers.
+- Replace our demo text, images and branding with your own or your Client's.
+- Keep private copies and backups.
+
+
+4. CLIENT WORK
+
+- You may hand an End Product over to your Client. The Client may use, change and host that End Product,
+  but may not extract the Product from it to make other websites or to redistribute it.
+- You stay responsible for your Client following these terms.
+
+
+5. WHAT YOU MAY NOT DO
+
+- Resell, sublicense, share, give away or publish the Product or its Design Assets, changed or unchanged,
+  on their own or as part of a template, theme, starter kit, page-builder layout, UI kit or collection.
+- Upload the Product to a template marketplace, theme directory or file-sharing service.
+- Use the Product to build a template, theme or website builder that competes with the Product.
+- Use the Product for more End Products than your licence covers.
+- Remove or change the copyright notices in the source files.
+- Present the Product or its design as your own work for sale as a template.
+- [OPTIONAL, BUSINESS DECISION: Remove the "{{licensor}}" credit link in the site footer, unless you bought
+  the White-label option.]
+
+
+6. WORDPRESS AND THE GPL
+
+WordPress is licensed under the GNU General Public License (GPL). The PHP code of the {{themeName}} WordPress
+theme and of the Kit Blocks plugin is licensed to you under the GNU GPL version 2 or later, and nothing in this
+licence limits your rights under the GPL for that code.
+
+Everything else, including all Design Assets in the WordPress theme, is licensed under this licence only.
+Support, updates and access to downloads are services we provide under this licence, whatever the licence of
+the code.
+
+
+7. THIRD-PARTY COMPONENTS
+
+These keep their own licences, which you must follow:
 - Inter and Fraunces fonts: SIL Open Font License 1.1
 - Lucide icons: ISC License
 - Tailwind CSS: MIT License
+- WordPress: GNU GPL version 2 or later
+Demo images and text are for preview only and must be replaced before an End Product goes live.
 
-Placeholder artwork and demo content are provided for preview only and should be replaced.
+
+8. TRADEMARKS
+
+"{{licensor}}", "{{themeName}}" and our logos are our trademarks. This licence does not let you use them,
+except to say truthfully that a site is built with {{themeName}}. You may not use them in your own product
+names, domain names or advertising.
+
+
+9. OWNERSHIP
+
+We keep all rights, title and ownership in the Product and its Design Assets. You own the content you add
+(your text, images and data).
+
+
+10. UPDATES AND SUPPORT
+
+Your purchase includes updates and support for [SUPPORT PERIOD, e.g. 12 months]. After that, the Product
+keeps working and you may keep using it; renewals are optional. Support covers the Product as supplied, not
+custom changes or third-party plugins.
+
+
+11. ENDING THE LICENCE
+
+This licence ends automatically if you break it and do not put it right within 14 days of our notice. When it
+ends, you must stop using the Product and delete your copies, except End Products already delivered in line
+with these terms, which may stay live.
+
+
+12. NO WARRANTY, LIMITED LIABILITY
+
+The Product is provided "as is", without warranty of any kind. To the extent the law allows, we are not
+liable for any indirect or consequential loss, or for loss of data, revenue or profit, and our total
+liability is limited to the amount you paid for the licence. Nothing in this licence limits rights you have
+under consumer protection laws that cannot be excluded.
+
+
+13. GENERAL
+
+This licence is governed by the laws of [JURISDICTION]. If a part of it cannot be enforced, the rest still
+applies. This is the whole agreement about the Product, unless a signed project agreement says otherwise.
+
+Questions about this licence: [CONTACT EMAIL], {{licensorUrl}}

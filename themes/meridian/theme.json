@@ -1,6 +1,7 @@
 {
   "name": "Meridian",
   "version": "1.0.0",
+  "internal": true,
   "description": "Meridian: an editorial HTML template for creative studios, design agencies and consultancies.",
   "fonts": [
     { "package": "@fontsource-variable/inter", "file": "inter-latin-wght-normal.woff2", "family": "Inter Variable", "role": "body", "weight": "100 900" },

@@ -89,21 +89,29 @@ markup never makes saved content "invalid". The editor script is plain JS on the
 
 ## Making a new theme
 
-1. Copy `themes/meridian` to `themes/<new>`, then edit `theme.json` (name, version 1.0.0, fonts) and `site.json`.
+1. Copy `themes/meridian` to `themes/<new>`, then edit `theme.json` (name, version 1.0.0, fonts; **remove
+   `"internal": true`**) and `site.json`. Meridian is the internal starter: `pnpm package` skips it.
 2. Restyle mostly through `tokens.json`, then `css/theme.css`. Add fonts with `pnpm add -D @fontsource-variable/<font>`.
 3. Rewrite sections, pages and partials for the niche. Reuse core components before writing new CSS.
 4. Put artwork in `public/assets/img/`. Only ship images you have the right to resell.
-5. `pnpm build <new> --wp && pnpm check <new>`, review it in light and dark mode and on mobile, then `pnpm package <new>`.
+5. Optional: `themes/<new>/LICENSE.txt` if the product needs terms other than the template in
+   `core/docs/LICENSE.txt` (either way the licence goes into both zips).
+6. `pnpm build <new> --wp && pnpm check <new>`, review it in light and dark mode and on mobile, then `pnpm package <new>`.
 
 ## Themes
 
 | Theme    | Niche                                    | Pages |
 |----------|------------------------------------------|-------|
-| meridian | Creative studio / design agency          | 12    |
+| meridian | Internal starter (creative studio demo)  | 12    |
 
 ## Before selling
 
-- Replace `core/docs/LICENSE.txt` with your marketplace's licence terms.
+- Licence: `core/docs/LICENSE.txt` is the licence template (single site, extended, agency, client work, GPL
+  split for WordPress, trademarks). `{{themeName}}`, `{{version}}`, `{{licensor}}` and `{{licensorUrl}}` are
+  filled in per product (the licensor is the footer's `copyright`). A product can override it with its own
+  `themes/<theme>/LICENSE.txt`. `pnpm package` warns while the licence is marked DRAFT or has [BRACKETED]
+  fields. WordPress theme and plugin PHP must stay GPL-compatible; brand protection comes from trademark
+  (names, logos) and from licensing the design assets.
 - Add an `og-image.png` (1200×630) and screenshots per theme. Marketplaces want a cover image and previews.
 - Run Lighthouse on the built theme and quote real scores in the listing.
 - Host a live demo (any static host) from `dist/<theme>/`.
