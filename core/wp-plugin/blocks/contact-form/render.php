@@ -99,7 +99,7 @@ $kit_recipient = kit_blocks_contact_recipient();
 $kit_site      = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 
 printf(
-	'<form %1$s action="%2$s" method="post" data-contact-form data-mailto="%3$s" data-subject="%4$s">'
+	'<form %1$s action="%2$s" method="post" data-contact-form data-mailto="%3$s" data-subject="%4$s"%17$s>'
 	. '<input type="hidden" name="action" value="kit_contact"><input type="hidden" name="kit_started" value="%5$d">'
 	. '%6$s'
 	. '<div class="field"><label for="%7$s-message">%8$s</label><textarea class="textarea" id="%7$s-message" name="message" minlength="10" maxlength="5000" required></textarea></div>'
@@ -125,5 +125,12 @@ printf(
 	$kit_status, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	$kit_text( 'buttonLabel', esc_html__( 'Send message', 'kit-blocks' ) ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	kit_blocks_icon_svg( 'arrow-up-right', 18 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	'' !== trim( $kit_note ) ? '<p class="form-note">' . $kit_note . '</p>' : '' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	'' !== trim( $kit_note ) ? '<p class="form-note">' . $kit_note . '</p>' : '', // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	// Messages the browser script shows, translated here ({email} is filled in by the script)
+	sprintf(
+		' data-msg-sending="%1$s" data-msg-invalid="%2$s" data-msg-offline="%3$s"',
+		esc_attr__( 'Sending your message…', 'kit-blocks' ),
+		esc_attr__( 'Please fill in your name, a valid email address and a short message.', 'kit-blocks' ),
+		esc_attr__( 'We couldn’t reach our server, so your email app should open with your message ready to send. If it doesn’t, email us at {email}.', 'kit-blocks' )
+	)
 );

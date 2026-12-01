@@ -206,13 +206,15 @@ function kit_blocks_handle_contact() {
 		kit_blocks_contact_respond( false, 429, sprintf( __( 'You have sent several messages in a short time. Please wait a while, or email us at %s.', 'kit-blocks' ), $to ) );
 	}
 
-	$lines = array( 'Name: ' . $name, 'Email: ' . $email );
+	$lines = array();
 	foreach (
 		array(
-			'Phone'   => $phone,
-			'Company' => $company,
-			'Budget'  => $budget,
-			'Topic'   => $topic,
+			__( 'Name', 'kit-blocks' )    => $name,
+			__( 'Email', 'kit-blocks' )   => $email,
+			__( 'Phone', 'kit-blocks' )   => $phone,
+			__( 'Company', 'kit-blocks' ) => $company,
+			__( 'Budget', 'kit-blocks' )  => $budget,
+			__( 'Topic', 'kit-blocks' )   => $topic,
 		) as $label => $value
 	) {
 		if ( '' !== $value ) {
@@ -223,9 +225,11 @@ function kit_blocks_handle_contact() {
 	$lines[] = $message;
 	$lines[] = '';
 	$lines[] = '--';
-	$lines[] = 'Sent from the ' . $site . ' contact form on ' . gmdate( 'Y-m-d H:i' ) . ' UTC.';
+	/* translators: 1: site name, 2: date and time (UTC) */
+	$lines[] = sprintf( __( 'Sent from the %1$s contact form on %2$s UTC.', 'kit-blocks' ), $site, gmdate( 'Y-m-d H:i' ) );
 
-	$subject = $site . ' enquiry: ' . ( '' !== $topic ? $topic : 'General' ) . ' (' . $name . ')';
+	/* translators: 1: site name, 2: topic, 3: sender's name */
+	$subject = sprintf( __( '%1$s enquiry: %2$s (%3$s)', 'kit-blocks' ), $site, '' !== $topic ? $topic : __( 'General', 'kit-blocks' ), $name );
 	$sent    = wp_mail( $to, $subject, implode( "\n", $lines ), array( 'Reply-To: ' . $email ) );
 
 	if ( ! $sent ) {

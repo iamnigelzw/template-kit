@@ -7,7 +7,7 @@
 /* Sticky header: the template-part wrapper sticks, so it isn't limited by its own height */
 .site-header-wrap { position: sticky; top: var(--wp-admin--admin-bar--height, 0px); z-index: 50; }
 .site-header { height: auto; min-height: var(--header-h); padding-inline: var(--wp--style--root--padding-left, var(--gutter)); }
-.site-header .header-inner { min-height: var(--header-h); gap: 32px; }
+.site-header .header-inner { min-height: var(--header-h); gap: 32px; max-width: var(--container); margin-inline: auto; }
 .site-header .header-inner > * { margin-block: 0; }
 
 /* Brand: the site title with the meridian mark drawn in CSS (theme can swap in a Site Logo block) */
@@ -23,11 +23,25 @@
 .main-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content { border-radius: var(--radius-sm); }
 .main-nav .wp-block-navigation__responsive-container.is-menu-open { background: var(--c-bg) !important; color: var(--c-heading) !important; padding: 24px var(--gutter) !important; }
 .main-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content { font-family: var(--font-display); font-size: 1.5rem; }
+/* Open mobile menu laid out like the HTML header's panel: a left-aligned list with dividers, submenus inline */
+.main-nav .is-menu-open .wp-block-navigation__responsive-container-content { align-items: stretch !important; gap: 0 !important; padding-top: 24px !important; }
+.main-nav .is-menu-open .wp-block-navigation__container { width: 100%; align-items: stretch !important; gap: 0 !important; }
+.main-nav .is-menu-open .wp-block-navigation__container > .wp-block-navigation-item { width: 100%; align-items: stretch !important; border-bottom: 1px solid var(--c-line); }
+.main-nav .is-menu-open .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content { padding: 18px 0 !important; border-radius: 0; text-align: left; }
+.main-nav .is-menu-open .wp-block-navigation-item__content:hover { background: none; color: var(--c-accent); }
+.main-nav .is-menu-open .wp-block-navigation__submenu-container { align-items: flex-start !important; text-align: left; min-width: 0 !important; padding: 0 0 16px !important; border: 0 !important; background: none !important; box-shadow: none; }
+.main-nav .is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content { padding: 8px 0 !important; font-family: var(--font-body) !important; font-size: 1rem !important; color: var(--c-muted); }
 .main-nav .wp-block-navigation__responsive-container-open { width: 44px; height: 44px; border: 1px solid var(--c-line); border-radius: 999px; background: var(--c-surface); place-items: center; }
 /* The Navigation block collapses below 600px; collapse below 1024px like the HTML header. Wider than that,
    WordPress's own CSS hides the menu button (don't set `display` on it outside this query) */
 @media (max-width: 1023px) {
-  .main-nav .wp-block-navigation__responsive-container-open { display: grid; }
+  /* base.css turns the HTML header's .main-nav into a hidden slide-down panel on small screens. The Navigation
+     block has its own overlay, so it stays in the header row (visible, holding the menu button) */
+  :is(.js, .no-js) .main-nav.wp-block-navigation, .main-nav.wp-block-navigation {
+    position: static; inset: auto; z-index: auto; flex: none; flex-direction: row; align-items: center; gap: 0;
+    padding: 0; overflow: visible; background: none; box-shadow: none; opacity: 1; visibility: visible; transform: none;
+  }
+  .main-nav .wp-block-navigation__responsive-container-open { display: grid; color: var(--c-heading); }
   .main-nav .wp-block-navigation__responsive-container-close { display: flex; }
   .main-nav .wp-block-navigation__responsive-container:not(.is-menu-open) { display: none; }
 }
@@ -43,6 +57,8 @@
 .wp-block-button.is-style-light { --btn-bg: var(--c-inverse-ink); --btn-ink: var(--c-inverse-bg); --btn-bg-hover: color-mix(in srgb, var(--c-inverse-ink) 86%, transparent); }
 .wp-block-button.is-style-ghost-light { --btn-bg: transparent; --btn-ink: var(--c-inverse-ink); --btn-bg-hover: color-mix(in srgb, var(--c-inverse-ink) 10%, transparent); --btn-border: color-mix(in srgb, var(--c-inverse-ink) 35%, transparent); }
 .wp-block-button.is-style-accent { --btn-bg: var(--c-accent); --btn-ink: var(--c-accent-ink); --btn-bg-hover: color-mix(in srgb, var(--c-accent) 86%, black); }
+/* The size classes sit on the Button block's wrapper here: base.css's .btn-sm/.btn-lg padding belongs on the link only */
+.wp-block-button:is(.btn-sm, .btn-lg) { min-height: 0; padding: 0; }
 .wp-block-button.btn-sm .wp-block-button__link { min-height: 40px; padding: 0 18px; font-size: .875rem; }
 .wp-block-button.btn-lg .wp-block-button__link { min-height: 58px; padding: 0 32px; font-size: 1rem; }
 .wp-block-button.has-custom-width .wp-block-button__link { width: 100%; }
@@ -82,6 +98,7 @@
 /* Footer */
 .site-footer { padding-inline: var(--wp--style--root--padding-left, var(--gutter)); }
 .site-footer > * { margin-block: 0; }
+.site-footer > .alignwide { max-width: var(--container); margin-inline: auto; }
 .site-footer a { color: inherit; text-decoration: none; }
 .site-footer .wp-block-site-title.brand a, .site-footer h2 { color: var(--c-inverse-ink); }
 .site-footer .footer-top > * , .site-footer .footer-brand > *, .site-footer .footer-col > * { margin-block: 0; }
@@ -112,6 +129,9 @@
 .kit-card-link-target { color: inherit !important; }
 .kit-card-link-target::after { content: ''; position: absolute; inset: 0; z-index: 1; }
 
+/* Icon block (Kit Blocks): a block-level row, so it lines up with the content column like other blocks */
+.kit-icon-block { display: flex; line-height: 0; }
+
 /* Icons drawn with CSS masks (--kit-icon and --kit-icon-size come from the generated rules at the end) */
 .kit-icon::before, .kit-icon-before::before, .kit-icon-after:not(.wp-block-button, .wp-block-details)::after,
 .wp-block-button.kit-icon-after > .wp-block-button__link::after, .wp-block-button.kit-icon-before > .wp-block-button__link::before,
@@ -124,3 +144,7 @@
 .wp-block-details.kit-icon-after > summary::after { transition: transform .3s var(--ease); }
 .check-list.kit-icon-list > li::before { margin-top: 4px; color: var(--c-accent); }
 .kit-glyph { color: var(--c-accent); }
+/* Badges are <span>s in the HTML build but paragraphs here, so rules like `.work-card p` would recolour them */
+.wp-block-paragraph.badge { margin: 0; color: var(--c-accent-ink); }
+/* The rating's star icons become ★ glyphs here; at 1.25rem the glyph matches the HTML build's 16px icon */
+.rating .kit-glyph { font-size: 1.25rem; line-height: 1; }

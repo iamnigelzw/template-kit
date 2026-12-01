@@ -78,11 +78,88 @@ add_action(
 	}
 );
 
+if ( ! function_exists( 'kit_theme_style_variables' ) ) {
+	/**
+	 * The kit's components read --font-display, --font-body, --c-heading, --c-ink and --c-bg (the logo, stats,
+	 * prices and quotes use the display font too, not only headings). kit.css points them at the presets; this
+	 * points them at what Appearance → Editor → Styles has chosen for headings, text and the background, so a
+	 * change there carries through the whole design.
+	 */
+	function kit_theme_style_variables() {
+		$map  = array(
+			'--font-display' => array( 'elements', 'heading', 'typography', 'fontFamily' ),
+			'--font-body'    => array( 'typography', 'fontFamily' ),
+			'--c-heading'    => array( 'elements', 'heading', 'color', 'text' ),
+			'--c-ink'        => array( 'color', 'text' ),
+			'--c-bg'         => array( 'color', 'background' ),
+		);
+		$vars = '';
+		foreach ( $map as $name => $path ) {
+			$value = wp_get_global_styles( $path );
+			if ( ! is_string( $value ) || '' === $value ) {
+				continue;
+			}
+			// "var:preset|color|accent" (saved by the Styles screen) → var(--wp--preset--color--accent)
+			if ( 0 === strpos( $value, 'var:' ) ) {
+				$value = 'var(--wp--' . str_replace( '|', '--', substr( $value, 4 ) ) . ')';
+			}
+			$value = preg_replace( '/[;{}<>\\\\]/', '', $value );
+			$vars .= $name . ':' . $value . ';';
+		}
+		return '' === $vars ? '' : ':root{' . $vars . '}';
+	}
+}
+
+// Preload the fonts the first screen uses (the build fills in the list from the theme's theme.json)
+add_action(
+	'wp_head',
+	static function () {
+		foreach ( array( '@@KIT_FONT_PRELOADS@@' ) as $file ) {
+			if ( '' !== $file ) {
+				printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( get_theme_file_uri( 'assets/fonts/' . $file ) ) );
+			}
+		}
+	},
+	1
+);
+
+// Images: the hero image loads first, the rest lazily (patterns carry no width/height, so WordPress adds neither)
+add_filter(
+	'render_block_core/image',
+	static function ( $html, $block ) {
+		$tags = new WP_HTML_Tag_Processor( $html );
+		if ( ! $tags->next_tag( 'img' ) || null !== $tags->get_attribute( 'loading' ) || null !== $tags->get_attribute( 'fetchpriority' ) ) {
+			return $html;
+		}
+		$class = isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '';
+		if ( preg_match( '/\bhero-visual\b/', $class ) ) {
+			$tags->set_attribute( 'fetchpriority', 'high' );
+		} else {
+			$tags->set_attribute( 'loading', 'lazy' );
+		}
+		return $tags->get_updated_html();
+	},
+	10,
+	2
+);
+
+add_filter(
+	'block_editor_settings_all',
+	static function ( $settings ) {
+		$css = kit_theme_style_variables();
+		if ( '' !== $css && isset( $settings['styles'] ) && is_array( $settings['styles'] ) ) {
+			$settings['styles'][] = array( 'css' => $css );
+		}
+		return $settings;
+	}
+);
+
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
 		$version = wp_get_theme()->get( 'Version' );
 		wp_enqueue_style( '{{textDomain}}', get_theme_file_uri( 'assets/css/kit.css' ), array(), $version );
+		wp_add_inline_style( '{{textDomain}}', kit_theme_style_variables() );
 		wp_enqueue_script(
 			'{{textDomain}}',
 			get_theme_file_uri( 'assets/js/kit.js' ),

@@ -132,6 +132,12 @@
     const error = form.querySelector('[data-form-error]');
     const status = form.querySelector('[data-form-status]');
     const show = (el, text) => { if (el) { el.textContent = text; el.hidden = !text; } };
+    // Messages: the WordPress form passes translated ones as data-msg-* attributes
+    const msg = {
+      sending: form.dataset.msgSending ?? 'Sending your message…',
+      invalid: form.dataset.msgInvalid ?? 'Please fill in your name, a valid email address and a short message.',
+      offline: form.dataset.msgOffline ?? "We couldn't reach our server, so your email app should open with your message ready to send. If it doesn't, email us at {email}.",
+    };
     let sending = false;
 
     form.noValidate = true;
@@ -151,7 +157,7 @@
       ].join('\n');
       const subject = `${subjectPrefix}: ${line('topic') || 'General'}`;
       window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      show(status, `We couldn't reach our server, so your email app should open with your message ready to send. If it doesn't, email us at ${email}.`);
+      show(status, msg.offline.replace('{email}', email));
     };
 
     form.addEventListener('submit', async event => {
@@ -161,7 +167,7 @@
       show(error, '');
       if (!form.checkValidity()) {
         form.reportValidity();
-        show(error, 'Please fill in your name, a valid email address and a short message.');
+        show(error, msg.invalid);
         return;
       }
 
@@ -169,7 +175,7 @@
       sending = true;
       form.setAttribute('aria-busy', 'true');
       if (submit) submit.disabled = true;
-      show(status, 'Sending your message…');
+      show(status, msg.sending);
 
       let result = null;
       try {

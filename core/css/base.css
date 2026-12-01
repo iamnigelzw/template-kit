@@ -86,6 +86,8 @@ img { height: auto; }
 .section-tight { padding-block: calc(var(--section-y) * .6); }
 .section-alt { background: var(--c-surface-2); }
 .section-inverse { background: var(--c-inverse-bg); color: var(--c-inverse-ink); }
+/* Text colours inside a dark band: any component that reads these variables stays readable there */
+.section-inverse { --c-heading: var(--c-inverse-ink); --c-ink: var(--c-inverse-ink); --c-muted: var(--c-inverse-muted); --c-line: var(--c-inverse-line); }
 .section-inverse h1, .section-inverse h2, .section-inverse h3 { color: var(--c-inverse-ink); }
 .section-inverse .lead, .section-inverse .muted { color: var(--c-inverse-muted); }
 

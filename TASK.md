@@ -107,10 +107,36 @@ Playground has to be started by you (Claude's permission system blocks it), in a
   - Blueprint creates the Journal page as the posts page (the header links to /journal)
   - Copyright: every footer reads "© {year} Aspiral" linked to https://aspiralhost.co
     (`copyright` / `copyrightUrl` in lib.mjs; a theme's site.json can override them)
+- [x] Dark style variation; Styles edits (palette colours, heading font and colour, text colour, background)
+      carry through the whole design, including the logo, stats, prices and quotes
+- [x] Sidebar options: Animate on scroll (+ delay), Count up, icon picker (in the canvas)
+- Fixed in the second round:
+  - **Mobile menu button was invisible in WordPress** (and the opened menu too): base.css hides `.main-nav` on
+    small screens for the HTML header's own panel. wp.css now keeps the Navigation block in the header row;
+    the opened menu is a left-aligned list with dividers like the HTML one
+  - **Tailwind's `.container` utility overrode the kit's `.container`** in both builds (content was 1024px at
+    1200px wide, 1456px at 1920px). `@source not inline("container")` in tailwind-theme.css
+  - WordPress header and footer now line up with the content at every width; header button has its arrow
+  - `.btn-sm`/`.btn-lg` padding also hit the Button block's wrapper (hero buttons wrapped and were indented)
+  - Styles → Typography/Colors: `kit_theme_style_variables()` points --font-display, --font-body, --c-heading,
+    --c-ink, --c-bg at what Styles chose (before, only palette edits reached the design)
+  - "Inverse band" block style now gets all `.section-inverse` styling (generated in build-wp.mjs), and dark
+    bands remap the text colour variables, so any component stays readable in one
+  - Icon block is block-level (an inline span sat at the page edge in the content column)
+  - Accessibility audit (alt text, names, labels, heading order, landmarks, ids, contrast AA): no issues on
+    any WordPress page or HTML page (HTML checked in dark mode). Fixed: badge text colour, heading order on
+    Work and Contact (visually hidden h2s)
+  - Speed: fonts preloaded in WordPress like the HTML build; hero image `fetchpriority="high"`, others lazy
+  - Translation: contact email text and the form's browser messages are now translatable
+  - `screenshot.png` added (1200×900, WordPress build of the home page); packages rebuilt
+- Note: the About page in this Playground was saved with its values section switched to the Inverse band
+  style (not by Claude). That's content, so it was left as is
 - [ ] Single posts and missing URLs redirect to home **in Playground only** (also with Twenty Twenty-Five and
       the plugin off, so it's the environment). Check the post and 404 templates on LocalWP or staging
-- [ ] Still to check by eye: Dark style variation, changing colours/fonts in Styles (the bridge fix should make
-      it work now), icon picker, Animate on scroll / Count up toggles in the sidebar, real mail delivery
+- [ ] Real mail delivery (Playground has no mail server): check on LocalWP or staging
+- [ ] Theme Check and Plugin Check (wordpress.org plugins; install them in the test site)
+- [ ] `.pot` translation templates (`wp i18n make-pot`, needs WP-CLI)
+- [ ] Real licence text (`core/docs/LICENSE.txt`), see "Next steps" below
 
 ## Next milestones (WordPress)
 - [x] **M3: companion plugin (`kit-blocks`)**: built, see above; verify in WordPress

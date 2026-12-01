@@ -21,7 +21,8 @@
 .kit-ssr .hp-field { display: none; }
 
 /* Icons drawn from the icon set's CSS (assets/icons.css) */
-.kit-icon-block { display: inline-flex; line-height: 0; }
+/* A block-level row (inline boxes ignore the auto margins that place blocks in the content column) */
+.kit-icon-block { display: flex; line-height: 0; }
 .kit-icon-preview { display: inline-flex; }
 .kit-icon-preview::before { content: ''; display: inline-block; width: var(--kit-icon-size, 24px); height: var(--kit-icon-size, 24px); background: currentColor; -webkit-mask: var(--kit-icon) center / contain no-repeat; mask: var(--kit-icon) center / contain no-repeat; }
 .kit-icon-picker { display: grid; gap: 8px; }

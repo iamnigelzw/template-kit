@@ -1,3 +1,7 @@
+/* `.container` is the kit's own component (base.css). Without this, Tailwind sees the class in the sections and
+   adds its breakpoint container utility after it (max-width 64rem, 80rem, 96rem...), which overrides the kit's width */
+@source not inline("container");
+
 /* Tailwind utilities that follow the design tokens: bg-surface, text-muted, border-line, font-display... */
 @theme inline {
   --color-bg: var(--c-bg);
