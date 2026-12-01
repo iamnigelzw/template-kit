@@ -155,8 +155,9 @@ Playground has to be started by you (Claude's permission system blocks it), in a
       church/NGO, professional services, shop, portfolio)
 - [ ] One-click static template setup on Aspiral hosting (copy `dist/`, fill `site.json` from the order)
 - [ ] Real photography instead of placeholder SVG art; `og-image.png` per theme; `screenshot.png` for WP
-- [ ] Custom licence: draft is in `core/docs/LICENSE.txt`. Fill the [BRACKETED] fields (legal entity,
-      agency site count, support period, jurisdiction, contact), decide the footer-credit clause, have a lawyer
+- [ ] Custom licence: draft is in `core/docs/LICENSE.txt`. Fill the [BRACKETED] fields (agency site
+      count, support period, jurisdiction, contact; the licensor is SaniDesign Solutions (PVT) LTD, operating
+      the Aspiral brand, from `brand` in core/scripts/lib.mjs), decide the footer-credit clause, have a lawyer
       review it, then remove the DRAFT line. Decided 2026-12-01: **Meridian is the internal starter** (`"internal": true`, never
       packaged); products built from it (market templates and client work) carry the custom licence that
       protects the brand. Constraint: WordPress theme/plugin PHP must stay GPL-compatible, so the brand is

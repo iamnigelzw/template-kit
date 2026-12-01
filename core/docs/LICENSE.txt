@@ -9,7 +9,7 @@ If you do not agree, do not use it.
 
 1. DEFINITIONS
 
-"Licensor", "we", "us": [LEGAL ENTITY NAME], trading as {{licensor}}.
+"Licensor", "we", "us": {{licensorCompany}}, which operates the {{licensor}} brand.
 "Product": {{themeName}} in every form we supply it: the HTML template, the WordPress theme, the Kit Blocks
   plugin when supplied with it, documentation, artwork and updates.
 "Design Assets": the Product's visual design and everything that is not WordPress PHP code: stylesheets (CSS),

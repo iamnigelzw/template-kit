@@ -16,7 +16,7 @@ import path from 'node:path'
 import { allThemes, buildTheme, kit } from './build.mjs'
 import { buildWpTheme } from './build-wp.mjs'
 import { pluginSlug, pluginVersion } from './build-plugin.mjs'
-import { loadTheme, walk, zip } from './lib.mjs'
+import { brand, loadTheme, walk, zip } from './lib.mjs'
 
 const requested = process.argv.slice(2).filter(arg => !arg.startsWith('--'))
 const themes = requested.length ? requested : allThemes()
@@ -42,6 +42,7 @@ for (const theme of themes) {
   const addDir = (from, to, skip = () => false) => { for (const rel of walk(from)) if (!skip(rel)) add(`${to}/${rel}`, fs.readFileSync(path.join(from, rel))) }
   const fill = text => text.replaceAll('{{themeName}}', meta.name).replaceAll('{{theme}}', theme).replaceAll('{{version}}', meta.version)
     .replaceAll('{{licensor}}', site.copyright).replaceAll('{{licensorUrl}}', site.copyrightUrl)
+    .replaceAll('{{licensorCompany}}', brand.company)
 
   addDir(path.join(kit, 'core'), 'core', rel => rel.startsWith('docs/') || rel === 'scripts/package.mjs')
   addDir(path.join(kit, 'themes', theme), `themes/${theme}`, rel => rel === 'LICENSE.txt')

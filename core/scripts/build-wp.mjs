@@ -12,7 +12,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { allThemes, copyDir, copyFonts, core, createRenderer, emptyDir, escapeHtml, kit, loadSections, loadTheme, pageSections, parseFrontMatter, read, tailwind } from './lib.mjs'
+import { allThemes, brand, copyDir, copyFonts, core, createRenderer, emptyDir, escapeHtml, kit, loadSections, loadTheme, pageSections, parseFrontMatter, read, tailwind } from './lib.mjs'
 import { buildPlugin, pluginSlug } from './build-plugin.mjs'
 import { convertSection, iconCss } from './wp-blocks.mjs'
 
@@ -245,8 +245,9 @@ export function buildWpTheme(theme) {
 
   const { render } = createRenderer(find)
   const data = {
-    author: site.legalName ?? site.name,
-    authorUrl: site.url,
+    // The theme's author is the brand, not the demo business in site.json
+    author: brand.name,
+    authorUrl: brand.url,
     testedUpTo: meta.wp?.testedUpTo ?? '6.8',
     ...site,
     themeName: meta.name,

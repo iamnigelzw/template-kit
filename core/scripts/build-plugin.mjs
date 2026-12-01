@@ -8,7 +8,7 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { copyDir, core, emptyDir, kit, read } from './lib.mjs'
+import { brand, copyDir, core, emptyDir, kit, read } from './lib.mjs'
 import { iconCss } from './wp-blocks.mjs'
 
 export const pluginSlug = 'kit-blocks'
@@ -32,6 +32,8 @@ export function buildPlugin({ force = false } = {}) {
   const out = path.join(kit, 'dist-wp', pluginSlug)
   emptyDir(out)
   copyDir(source, out)
+  const mainFile = path.join(out, `${pluginSlug}.php`)
+  fs.writeFileSync(mainFile, read(mainFile).replaceAll('{{brandName}}', brand.name).replaceAll('{{brandUrl}}', brand.url))
 
   // Icon set: the SVG files and a mask-image rule per icon (used by the editor's icon pickers)
   const iconsDir = path.join(core, 'icons')

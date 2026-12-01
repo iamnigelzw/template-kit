@@ -8,6 +8,9 @@ import zlib from 'node:zlib'
 export const kit = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 export const core = path.join(kit, 'core')
 export const themesDir = path.join(kit, 'themes')
+/** The brand behind every product: footer credit, licence, WordPress theme and plugin author. */
+export const brand = { name: 'Aspiral', url: 'https://aspiralhost.co', company: 'SaniDesign Solutions (PVT) LTD' }
+
 export const read = file => fs.readFileSync(file, 'utf8')
 export const readJson = file => JSON.parse(read(file))
 export const escapeHtml = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -27,8 +30,9 @@ export function loadTheme(theme) {
     theme,
     themeDir,
     meta: readJson(path.join(themeDir, 'theme.json')),
-    // `copyright` / `copyrightUrl`: the holder named and linked in every footer; a theme's site.json can override them.
-    site: { copyright: 'Aspiral', copyrightUrl: 'https://aspiralhost.co', ...readJson(path.join(themeDir, 'site.json')) },
+    // `copyright` / `copyrightUrl`: the holder named and linked in every footer (the brand unless a theme's
+    // site.json overrides them)
+    site: { copyright: brand.name, copyrightUrl: brand.url, ...readJson(path.join(themeDir, 'site.json')) },
     tokens: readJson(tokensFile),
     find: (...parts) => [path.join(themeDir, ...parts), path.join(core, ...parts)].find(file => fs.existsSync(file)),
   }
