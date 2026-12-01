@@ -21,8 +21,10 @@ themes/<name>/            One sellable template
   tokens.json             Colours (light + dark), fonts, radii, shadows → CSS variables and WordPress theme.json
   css/main.css            HTML entry: Tailwind + core + theme.css
   css/theme.css           The theme's own styles (shared by HTML and WordPress)
+  sections/               One file per page band (hero, services, FAQ...): front matter title + category
+  pages/                  Front matter only: title, description, path, sections: a, b, c
   wp/                     WordPress header/footer parts and patterns for this theme
-  pages/ partials/ public/ icons/ js/theme.js   (theme files override core files of the same name)
+  partials/ public/ icons/ js/theme.js   (theme files override core files of the same name)
 ```
 
 ## Commands
@@ -41,13 +43,33 @@ pnpm package <theme> --wp # also zip the WordPress theme → packages/<theme>-wp
 The zip is a self-contained buyer project: `core/`, that one theme, `package.json`, lockfile, buyer README,
 licence, changelog and a prebuilt `dist/<theme>/` for buyers who never touch Node.
 
+## Sections and WordPress patterns
+
+Each file in `themes/<theme>/sections/` is one full-width band, written in plain HTML with the core
+components. The HTML build puts a page's sections between the header and footer. The WordPress build
+converts every section into a core-block pattern (`core/scripts/wp-blocks.mjs`), plus a "Page: ..." pattern
+per page. Patterns are content-locked: customers edit text, images and buttons, not the layout.
+
+The converter only accepts shapes it knows (groups, text, buttons, lists, images, quotes, details, tables,
+linked cards, icons) and **fails the build** on anything else, naming the file and element. Either change the
+markup, teach the converter, or mark the section `wp: skip, <reason>` in its front matter (the build lists
+skipped sections). Keep icons first or last in a link or button, or alone in a frame such as `.card-icon`.
+
+Test the WordPress theme in WordPress Playground (the build writes the blueprint: theme active, pretty
+permalinks, one page per page pattern, Home as the front page):
+
+```sh
+pnpm build:wp meridian
+pnpm dlx @wp-playground/cli@latest server --port=9433 --mount=./dist-wp/meridian:/wordpress/wp-content/themes/meridian --blueprint=./.cache/meridian-blueprint.json --login
+```
+
 ## Making a new theme
 
 1. Copy `themes/meridian` to `themes/<new>`, then edit `theme.json` (name, version 1.0.0, fonts) and `site.json`.
 2. Restyle mostly through `tokens.json`, then `css/theme.css`. Add fonts with `pnpm add -D @fontsource-variable/<font>`.
-3. Rewrite pages and partials for the niche. Reuse core components before writing new CSS.
+3. Rewrite sections, pages and partials for the niche. Reuse core components before writing new CSS.
 4. Put artwork in `public/assets/img/`. Only ship images you have the right to resell.
-5. `pnpm build <new> && pnpm check <new>`, review it in light and dark mode and on mobile, then `pnpm package <new>`.
+5. `pnpm build <new> --wp && pnpm check <new>`, review it in light and dark mode and on mobile, then `pnpm package <new>`.
 
 ## Themes
 

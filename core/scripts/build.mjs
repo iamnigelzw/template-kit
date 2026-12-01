@@ -8,7 +8,8 @@
 // Lookup order: a file in themes/<theme>/ wins over the same file in core/ (partials, icons, public files).
 //
 // Template syntax (pages, partials and core/layouts/base.html):
-//   ---front matter---   title, description, path, preload, noindex, bodyClass
+//   ---front matter---   title, description, path, preload, noindex, bodyClass, sections
+//   sections: a, b, c    the page body is the header, sections/a.html, b.html, c.html in <main>, then the footer
 //   {{> name}}           insert partials/name.html (rendered with the same data)
 //   {{icon name [size] [class="x"]}}   inline Lucide icon from icons/name.svg (default 24px)
 //   {{current /path}}    prints aria-current="page" when the page being built is /path
@@ -19,23 +20,11 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { allThemes, copyDir, copyFonts, core, createRenderer, escapeHtml, kit, loadTheme, read, tailwind, themesDir, tokensCss } from './lib.mjs'
+import { allThemes, copyDir, copyFonts, core, createRenderer, escapeHtml, kit, loadSections, loadTheme, pageSections, parseFrontMatter, read, tailwind, themesDir, tokensCss } from './lib.mjs'
 import { buildWpTheme } from './build-wp.mjs'
 
 export { allThemes, kit }
 const hash = text => createHash('sha256').update(text).digest('hex').slice(0, 10)
-
-function parsePage(file) {
-  const text = read(file)
-  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/)
-  if (!match) throw new Error(`${file}: missing front matter`)
-  const data = {}
-  for (const line of match[1].split(/\r?\n/)) {
-    const i = line.indexOf(':')
-    if (i > 0) data[line.slice(0, i).trim()] = line.slice(i + 1).trim()
-  }
-  return { data, body: text.slice(match[0].length) }
-}
 
 function fingerprint(file, ext) {
   const name = `main.${hash(read(file))}.${ext}`
@@ -90,11 +79,18 @@ export function buildTheme(theme) {
   const topicOptions = topics.map(topic => `<option>${escapeHtml(topic)}</option>`).join('')
 
   const layout = read(path.join(core, 'layouts', 'base.html'))
+  const sections = loadSections(themeDir)
   const sitemap = []
   let pageCount = 0
   const pagesDir = path.join(themeDir, 'pages')
   for (const file of fs.readdirSync(pagesDir).filter(name => name.endsWith('.html'))) {
-    const { data: page, body } = parsePage(path.join(pagesDir, file))
+    const { data: page, body: pageBody } = parseFrontMatter(path.join(pagesDir, file))
+    // A page either lists its sections (header, the sections inside <main>, footer) or has its own body
+    const names = pageSections(page, sections, file)
+    if (names.length && pageBody.trim()) throw new Error(`${file}: has both a sections list and a body; use one`)
+    const body = names.length
+      ? `{{> header}}\n<main id="main">\n${names.map(name => sections.get(name).body).join('\n\n')}\n</main>\n{{> footer}}\n`
+      : pageBody
     const pageUrl = page.path ? `${site.url}${page.path === '/' ? '' : page.path}` : site.url
     const data = {
       lang: 'en',

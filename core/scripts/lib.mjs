@@ -33,6 +33,57 @@ export function loadTheme(theme) {
   }
 }
 
+/** Split `---\nkey: value\n---\nbody` into { data, body }. */
+export function parseFrontMatter(file) {
+  const text = read(file)
+  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/)
+  if (!match) throw new Error(`${file}: missing front matter`)
+  const data = {}
+  for (const line of match[1].split(/\r?\n/)) {
+    const i = line.indexOf(':')
+    if (i > 0) data[line.slice(0, i).trim()] = line.slice(i + 1).trim()
+  }
+  return { data, body: text.slice(match[0].length) }
+}
+
+/**
+ * The theme's sections (themes/<theme>/sections/*.html), by name. Each one is a full-width band of a page
+ * with front matter: title (pattern title), category (WordPress pattern category), and optionally
+ * `wp: skip <reason>` for sections the WordPress converter can't express yet.
+ */
+export function loadSections(themeDir) {
+  const dir = path.join(themeDir, 'sections')
+  const sections = new Map()
+  if (!fs.existsSync(dir)) return sections
+  for (const file of fs.readdirSync(dir).filter(name => name.endsWith('.html')).sort()) {
+    const { data, body } = parseFrontMatter(path.join(dir, file))
+    if (!data.title) throw new Error(`sections/${file}: front matter needs a title`)
+    sections.set(file.slice(0, -5), { name: file.slice(0, -5), ...data, body: body.trim() })
+  }
+  return sections
+}
+
+/** The section names a page lists in its front matter (`sections: hero, work, cta`), checked. */
+export function pageSections(page, sections, file) {
+  const names = (page.sections ?? '').split(',').map(name => name.trim()).filter(Boolean)
+  for (const name of names) if (!sections.has(name)) throw new Error(`${file}: unknown section "${name}" (no sections/${name}.html)`)
+  return names
+}
+
+/** Empty a folder, keeping folders that Windows reports busy (open in Explorer, an editor or a shell) but empty. */
+export function emptyDir(dir) {
+  if (!fs.existsSync(dir)) return fs.mkdirSync(dir, { recursive: true })
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name)
+    try {
+      fs.rmSync(full, { recursive: true, force: true })
+    } catch (error) {
+      if (!entry.isDirectory() || !['EBUSY', 'EPERM'].includes(error.code)) throw error
+      emptyDir(full)
+    }
+  }
+}
+
 export function copyDir(from, to) {
   if (!fs.existsSync(from)) return
   fs.mkdirSync(to, { recursive: true })

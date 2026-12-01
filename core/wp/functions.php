@@ -40,13 +40,22 @@ add_action(
 	'init',
 	static function () {
 		register_block_pattern_category( '{{textDomain}}', array( 'label' => '{{themeName}}' ) );
-		register_block_style(
-			'core/button',
-			array(
-				'name'  => 'ghost',
-				'label' => __( 'Ghost', '{{textDomain}}' ),
-			)
+		register_block_pattern_category( '{{textDomain}}-pages', array( 'label' => __( '{{themeName}}: full pages', '{{textDomain}}' ) ) );
+		$button_styles = array(
+			'ghost'       => __( 'Ghost', '{{textDomain}}' ),
+			'light'       => __( 'Light', '{{textDomain}}' ),
+			'ghost-light' => __( 'Ghost light', '{{textDomain}}' ),
+			'accent'      => __( 'Accent', '{{textDomain}}' ),
 		);
+		foreach ( $button_styles as $name => $label ) {
+			register_block_style(
+				'core/button',
+				array(
+					'name'  => $name,
+					'label' => $label,
+				)
+			);
+		}
 		register_block_style(
 			'core/group',
 			array(

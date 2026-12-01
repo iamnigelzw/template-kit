@@ -2,38 +2,5 @@
 title: Contact | Meridian
 description: Start a project with Meridian. Tell us about your brand, website or product and we'll reply within one working day.
 path: /contact
+sections: contact-hero, contact-form
 ---
-
-{{> header}}
-<main id="main">
-  <section class="page-hero">
-    <div class="container page-hero-inner">
-      <ol class="breadcrumbs"><li><a href="/">Home</a></li><li>Contact</li></ol>
-      <h1 class="h1">Tell us what you&rsquo;re <em>building.</em></h1>
-      <p class="lead">Fill in the form, or email us directly. A designer, not a salesperson, will reply within one working day.</p>
-    </div>
-  </section>
-
-  <section class="section pt-0" id="form">
-    <div class="container contact-grid">
-      <div class="contact-panel">
-        <ul class="contact-list">
-          <li><span>Email</span><a href="mailto:{{email}}">{{email}}</a></li>
-          <li><span>Phone</span><a href="{{phoneHref}}">{{phone}}</a></li>
-          <li><span>Studio</span><p>{{address}}</p></li>
-          <li><span>Hours</span><p>{{hours}}</p></li>
-        </ul>
-        <div class="card">
-          <span class="card-icon">{{icon clock 22}}</span>
-          <h3>What happens next?</h3>
-          <p>We read every message, then book a 30-minute call to learn about your goals. You&rsquo;ll get a written proposal with a fixed price within a week.</p>
-        </div>
-      </div>
-      <div class="form-card">
-        {{> contact-form}}
-      </div>
-    </div>
-  </section>
-
-</main>
-{{> footer}}

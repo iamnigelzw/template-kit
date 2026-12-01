@@ -1,0 +1,25 @@
+---
+title: Contact: details and form
+category: contact
+wp: skip, needs the contact form block (M3)
+---
+<section class="section pt-0" id="form">
+  <div class="container contact-grid">
+    <div class="contact-panel">
+      <ul class="contact-list">
+        <li><span>Email</span><a href="mailto:{{email}}">{{email}}</a></li>
+        <li><span>Phone</span><a href="{{phoneHref}}">{{phone}}</a></li>
+        <li><span>Studio</span><p>{{address}}</p></li>
+        <li><span>Hours</span><p>{{hours}}</p></li>
+      </ul>
+      <div class="card">
+        <span class="card-icon">{{icon clock 22}}</span>
+        <h3>What happens next?</h3>
+        <p>We read every message, then book a 30-minute call to learn about your goals. You&rsquo;ll get a written proposal with a fixed price within a week.</p>
+      </div>
+    </div>
+    <div class="form-card">
+      {{> contact-form}}
+    </div>
+  </div>
+</section>

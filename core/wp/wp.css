@@ -25,17 +25,32 @@
 .main-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content { font-family: var(--font-display); font-size: 1.5rem; }
 .main-nav .wp-block-navigation__responsive-container-open { width: 44px; height: 44px; border: 1px solid var(--c-line); border-radius: 999px; background: var(--c-surface); display: grid; place-items: center; }
 
-/* Buttons: core block buttons share the .btn look; .btn-sm and the Ghost style map to the variants */
+/* Buttons: the Button block takes the .btn look. Block styles map to the variants (Ghost = .btn-ghost,
+   Light = .btn-light, Ghost light = .btn-ghost-light, Accent = .btn-accent); btn-sm / btn-lg classes to sizes */
 .wp-element-button, .wp-block-button__link { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; text-decoration: none; transition: background-color .2s, color .2s, transform .2s var(--ease); }
+.wp-block-button { --btn-bg: var(--c-primary); --btn-ink: var(--c-primary-ink); --btn-bg-hover: var(--c-primary-hover); --btn-border: transparent; }
+.wp-block-button .wp-block-button__link { padding: 0 24px; border: 1px solid var(--btn-border); border-radius: 999px; background: var(--btn-bg); color: var(--btn-ink); font: 600 .9375rem/1 var(--font-body); white-space: nowrap; }
+.wp-block-button .wp-block-button__link:hover { background: var(--btn-bg-hover); color: var(--btn-ink); }
+.wp-block-button .wp-block-button__link:active { transform: translateY(1px); }
+.wp-block-button.is-style-ghost { --btn-bg: transparent; --btn-ink: var(--c-heading); --btn-bg-hover: var(--c-surface-2); --btn-border: var(--c-line-strong); }
+.wp-block-button.is-style-light { --btn-bg: var(--c-inverse-ink); --btn-ink: var(--c-inverse-bg); --btn-bg-hover: color-mix(in srgb, var(--c-inverse-ink) 86%, transparent); }
+.wp-block-button.is-style-ghost-light { --btn-bg: transparent; --btn-ink: var(--c-inverse-ink); --btn-bg-hover: color-mix(in srgb, var(--c-inverse-ink) 10%, transparent); --btn-border: color-mix(in srgb, var(--c-inverse-ink) 35%, transparent); }
+.wp-block-button.is-style-accent { --btn-bg: var(--c-accent); --btn-ink: var(--c-accent-ink); --btn-bg-hover: color-mix(in srgb, var(--c-accent) 86%, black); }
 .wp-block-button.btn-sm .wp-block-button__link { min-height: 40px; padding: 0 18px; font-size: .875rem; }
-.wp-block-button.is-style-ghost .wp-block-button__link { background: transparent; color: var(--c-heading); border: 1px solid var(--c-line-strong); }
-.wp-block-button.is-style-ghost .wp-block-button__link:hover { background: var(--c-surface-2); }
+.wp-block-button.btn-lg .wp-block-button__link { min-height: 58px; padding: 0 32px; font-size: 1rem; }
+.wp-block-button.has-custom-width .wp-block-button__link { width: 100%; }
+.wp-block-buttons.btn-row { gap: 12px; }
 @media (max-width: 1023px) { .header-actions { display: none !important; } }
+@media (max-width: 600px) { .wp-block-buttons.btn-row > .wp-block-button { flex: 1 1 auto; } .wp-block-buttons.btn-row .wp-block-button__link { width: 100%; } }
 
-/* Page hero and content spacing */
-.page-hero { padding-inline: var(--wp--style--root--padding-left, var(--gutter)); }
-.page-hero > * { margin-block: 0; }
-.page-hero > * + * { margin-block-start: 20px; }
+/* Page hero (templates) and content spacing. theme.json turns off WordPress's block gap, so the kit sets the
+   space between blocks itself: here for templates and post content, in base.css for pattern sections. */
+.page-hero:not(.kit-section) { padding-inline: var(--wp--style--root--padding-left, var(--gutter)); }
+.page-hero:not(.kit-section) > * { margin-block: 0; }
+.page-hero:not(.kit-section) > * + * { margin-block-start: 20px; }
+:is(.entry-content, .entry-footer, .wp-block-query-no-results) > * + * { margin-block-start: 1.5rem; }
+.entry-content > * + :is(h2, h3, h4) { margin-block-start: 2.5rem; }
+.entry-content-landing > * + * { margin-block-start: 0; }
 .entry-content { padding-bottom: var(--section-y); }
 .entry-content-landing { padding-bottom: 0; }
 .entry-content > .alignfull:first-child { margin-block-start: 0; }
@@ -67,3 +82,36 @@
 .site-footer .social-links { gap: 12px; }
 .site-footer .social-links .wp-social-link { color: var(--c-inverse-ink); }
 .site-footer .footer-bottom p { margin: 0; }
+
+/* --- Pattern sections (generated from themes/<theme>/sections by core/scripts/wp-blocks.mjs) ------------ */
+.kit-section figure, .kit-section .wp-block-image { margin: 0; }
+.kit-section .wp-block-image img { width: 100%; height: 100%; object-fit: cover; }
+.kit-section a:where(:not(.wp-element-button)) { color: inherit; }
+.kit-section .prose a, .kit-section .text-link { color: var(--c-heading); }
+.section-inverse .text-link { color: var(--c-inverse-ink); }
+.kit-section .wp-block-quote { margin: 0; padding: 0; border: 0; }
+.kit-section .wp-block-quote > p { margin: 0; }
+.kit-section .wp-block-details summary { list-style: none; }
+.kit-section .wp-block-details summary::-webkit-details-marker { display: none; }
+.faq .wp-block-details[open] > summary::after { transform: rotate(45deg); }
+.wp-block-table.compare table { width: 100%; min-width: 640px; border-collapse: collapse; }
+.wp-block-table.compare :is(th, td) { border-width: 0 0 1px; border-style: solid; border-color: var(--c-line); }
+.wp-block-table.compare thead { border: 0; }
+
+/* A card that was one big link: the link sits on its title and stretches over the whole card */
+.kit-card-link { position: relative; }
+.kit-card-link-target { color: inherit !important; }
+.kit-card-link-target::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+
+/* Icons drawn with CSS masks (--kit-icon and --kit-icon-size come from the generated rules at the end) */
+.kit-icon::before, .kit-icon-before::before, .kit-icon-after:not(.wp-block-button, .wp-block-details)::after,
+.wp-block-button.kit-icon-after > .wp-block-button__link::after, .wp-block-button.kit-icon-before > .wp-block-button__link::before,
+.wp-block-details.kit-icon-after > summary::after, .kit-icon-list > li::before {
+  content: ''; flex: none; display: inline-block; width: var(--kit-icon-size, 1em); height: var(--kit-icon-size, 1em);
+  background: currentColor; -webkit-mask: var(--kit-icon) center / contain no-repeat; mask: var(--kit-icon) center / contain no-repeat;
+  transition: transform .25s var(--ease);
+}
+.wp-block-button .wp-block-button__link:hover::after { transform: translate(2px, -1px); }
+.wp-block-details.kit-icon-after > summary::after { transition: transform .3s var(--ease); }
+.check-list.kit-icon-list > li::before { margin-top: 4px; color: var(--c-accent); }
+.kit-glyph { color: var(--c-accent); }

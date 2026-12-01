@@ -322,7 +322,7 @@ a.card:hover, .card-hover:hover { border-color: var(--c-line-strong); transform:
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary .icon { flex: none; transition: transform .3s var(--ease); }
 .faq details[open] summary .icon { transform: rotate(45deg); }
-.faq details > div { padding: 0 48px 28px 0; color: var(--c-muted); }
+.faq details > :not(summary) { padding: 0 48px 28px 0; color: var(--c-muted); }
 .faq details > div p + p { margin-top: 12px; }
 
 /* --- CTA band -------------------------------------------------------------------- */
@@ -437,7 +437,7 @@ a.card:hover, .card-hover:hover { border-color: var(--c-line-strong); transform:
   .step { padding-right: 0; }
   .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
   .btn-row .btn { flex: 1 1 auto; }
-  .faq details > div { padding-right: 0; }
+  .faq details > :not(summary) { padding-right: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
