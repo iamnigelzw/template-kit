@@ -37,6 +37,8 @@ pnpm check [theme]        # links, anchors, assets, alt text, one <h1>, no inlin
 pnpm serve [theme] [port] # preview with production headers, default http://localhost:4173
 pnpm dev [theme]          # rebuild on change
 pnpm build:wp [theme]     # WordPress block theme into dist-wp/<theme>/, plugin into dist-wp/kit-blocks/
+pnpm local:link [theme]   # link dist-wp/<theme> and dist-wp/kit-blocks into the LocalWP site "kit-test"
+pnpm pot [theme]          # .pot translation templates into the sources (WP-CLI on the PATH, or LocalWP installed)
 pnpm package [theme]      # build + check + zip → packages/<theme>-<version>.zip
 pnpm package <theme> --wp # also zip the WordPress theme and the plugin → packages/<theme>-wp-<version>.zip,
                           # packages/kit-blocks-<version>.zip

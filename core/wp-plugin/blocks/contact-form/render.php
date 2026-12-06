@@ -114,7 +114,7 @@ printf(
 	esc_attr( $kit_recipient ),
 	/* translators: %s: site name */
 	esc_attr( sprintf( __( '%s enquiry', 'kit-blocks' ), $kit_site ) ),
-	time(),
+	absint( time() ),
 	$kit_rows, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above
 	esc_attr( $kit_id ),
 	$kit_text( 'messageLabel', esc_html__( 'Your message', 'kit-blocks' ) ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

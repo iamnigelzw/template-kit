@@ -101,6 +101,18 @@ Later: licence the templates and kit to agencies, ideally bundled with reseller 
       contact message (Playground can't mail, so it tests the "not emailed" path, the list, bubble and view);
       a logo with `themeImage`; privacy export/erase; PHP has not been linted
 
+## Testing on LocalWP (for what Playground can't do: posts, 404, mail, WP-CLI)
+1. Install Local (localwp.com), create a site named `kit-test`, set Permalinks to "Post name"
+2. `pnpm local:link [theme]` junctions `dist-wp/<theme>` and `dist-wp/kit-blocks` into the site
+   (`--site=<name>` or `--path=<wp-content>` for another site, `--unlink` to remove; never touches a real folder).
+   After that, every `pnpm build:wp` shows up on reload
+3. Mail: Local's Mailpit (site → Tools) catches `wp_mail`; for delivery to a real inbox add an SMTP plugin.
+   Final mail check belongs on Aspiral hosting
+4. Theme Check and Plugin Check are installed in `kit-test`; `pnpm pot` works from any terminal once Local is
+   installed. Debug logging is on in its wp-config.php (log: `wp-content/debug.log`)
+- Careful: deleting the Local site while the links exist may delete through them into `dist-wp/` (build output,
+  so a rebuild restores it). Run `pnpm local:link --unlink` first
+
 ## Verified in WordPress Playground (2026-12-01)
 Playground has to be started by you (Claude's permission system blocks it), in a separate terminal:
 `pnpm build:wp meridian` then
@@ -154,18 +166,45 @@ Playground has to be started by you (Claude's permission system blocks it), in a
   - `screenshot.png` added (1200×900, WordPress build of the home page); packages rebuilt
 - Note: the About page in this Playground was saved with its values section switched to the Inverse band
   style (not by Claude). That's content, so it was left as is
-- [ ] Single posts and missing URLs redirect to home **in Playground only** (also with Twenty Twenty-Five and
-      the plugin off, so it's the environment). Check the post and 404 templates on LocalWP or staging
-- [ ] Real mail delivery (Playground has no mail server): check on LocalWP or staging
-- [ ] Theme Check and Plugin Check (wordpress.org plugins; install them in the test site)
-  - Done ahead of the run (2026-12-06): `readme.txt` for the theme (`core/wp/readme.txt`, a theme can override
-    it; font credits generated from the font packages) and the plugin (`core/wp-plugin/readme.txt`, build fails
-    if its Stable tag ≠ plugin Version). Theme URI no longer uses the demo `site.json` url (example.com):
-    `wp.themeUri` in theme.json, default the brand URL. Text domains checked: every gettext call uses
-    `meridian` or `kit-blocks`
-  - Known gap for Theme Check/review: pattern text is hard-coded, not wrapped in `esc_html__()`, so the theme
-    `.pot` holds only a handful of strings. Fix in the converter (M5) if themes go to wordpress.org or translation
-- [ ] `.pot` translation templates (`wp i18n make-pot`, needs WP-CLI)
+- [x] Posts, archives, search and 404 (checked on LocalWP 2026-12-06, see below; the Playground redirect to
+      home was the environment)
+- [x] Mail: `wp_mail` delivers (LocalWP Mailpit). Delivery to a real inbox still to check on Aspiral hosting
+- [x] Theme Check and Plugin Check pass (LocalWP 2026-12-06, see below)
+- [x] `.pot` translation templates: `pnpm pot` (see below)
+
+## Verified on LocalWP (2026-12-06): WordPress 7.1.3, PHP 8.2, nginx
+Site `kit-test` (http://kit-test.local), set up like the Playground blueprint (pages from the "Page: ..."
+patterns, Journal as posts page) plus a test post with category, tag, heading, list and quote. `WP_DEBUG` on.
+- [x] Every page, post, category/tag/author/date archive, search (with and without results), feed: 200, no PHP
+      errors; missing URLs give a real 404 with the theme's 404 page; all header, footer and page links resolve;
+      no sideways scroll at 390px. Debug log stayed empty (front end, admin, site editor, Messages)
+- [x] Contact form → `wp_mail` → Mailpit: to the admin email, Reply-To the visitor, subject
+      `Meridian enquiry: <topic> (<name>)`; saved under Messages with Emailed: Yes; read view and Reply work.
+      GET to the handler redirects
+- [x] **Theme Check: passes** (with WP_DEBUG). INFO only: the two © Aspiral links (on purpose), one text domain
+- [x] **Plugin Check** (all categories): 2 errors and 5 warnings, fixed, now **no errors**:
+  - `render.php`: the form's start time is echoed through `absint()`
+  - `contact.php`: the "no nonce" ignore comments were on the line above another ignore comment, which PHPCS
+    doesn't combine; now one comment per line. `REQUEST_METHOD` is unslashed and sanitized
+  - "Tested up to" 6.8 → **7.1** in the plugin readme and the theme default (`wp.testedUpTo` still overrides)
+- [x] `php -l` on all 69 built PHP files (Local's PHP 8.2): no syntax errors. PHP 7.4 (the declared minimum)
+      not tested
+- Fixed during the run:
+  - **Template headings sat at the page edge** on Journal, archives, search, 404 and pages (wide screens): the
+    full-width hero was left-justified. The hero now holds a wide inner group (`page-hero-body`, 900px text,
+    left-aligned), so headings line up with the content column, in the editor too
+  - Single post: the date (`.eyebrow`, inline-flex) ignored the centred column; `.is-layout-constrained > .eyebrow`
+    is now flex. Quotes in post content got a style (accent rule, display font)
+- Readme files and Theme URI added before the run: `core/wp/readme.txt` (a theme can override it; font credits
+  from the font packages) and `core/wp-plugin/readme.txt` (build fails if its Stable tag ≠ plugin Version).
+  Theme URI comes from `wp.themeUri` in theme.json (default: the brand URL), not the demo `site.json` url
+- `.pot`: `pnpm pot` builds, runs `wp i18n make-pot` and writes `themes/<theme>/wp/languages/<theme>.pot`
+  (Meridian: 100 strings) and `core/wp-plugin/languages/kit-blocks.pot` (143); the builds copy them into
+  `languages/`. Uses `wp` from the PATH, else LocalWP's bundled PHP + WP-CLI (loads mbstring, curl, openssl;
+  make-pot downloads WordPress's theme-i18n.json for theme.json strings). Re-run after changing strings
+- Known gap: pattern text is hard-coded, not wrapped in `esc_html__()`, so the theme `.pot` has labels and
+  titles, not page copy. Fix in the converter (M5) if themes go to wordpress.org or need translating
+- Small, not fixed: the Messages list's date column says "Last Modified" (WordPress's label for private posts)
 - [ ] Licence text per product (`themes/<theme>/LICENSE.txt`), see "Next steps" below
 
 ## Next milestones (WordPress)
@@ -204,5 +243,5 @@ Playground has to be started by you (Claude's permission system blocks it), in a
   Aspiral-branded throughout
 - Should HTML buyer zips include the WordPress sources (`core/wp`, `themes/<theme>/wp`)? They do now,
   because the build script imports the WordPress builder; split them if they're sold separately
-- `Tested up to` in the WordPress `style.css` defaults to 6.8: set it to the current WordPress version
-  via `wp.testedUpTo` in `theme.json` after testing
+- `Tested up to` in the WordPress `style.css` and the plugin readme is 7.1 (tested on 7.1.3, 2026-12-06):
+  raise it after testing each new WordPress version

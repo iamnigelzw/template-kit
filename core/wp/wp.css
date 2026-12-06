@@ -69,8 +69,13 @@
 /* Page hero (templates) and content spacing. theme.json turns off WordPress's block gap, so the kit sets the
    space between blocks itself: here for templates and post content, in base.css for pattern sections. */
 .page-hero:not(.kit-section) { padding-inline: var(--wp--style--root--padding-left, var(--gutter)); }
-.page-hero:not(.kit-section) > * { margin-block: 0; }
-.page-hero:not(.kit-section) > * + * { margin-block-start: 20px; }
+.page-hero:not(.kit-section) > *, .page-hero-body > * { margin-block: 0; }
+.page-hero:not(.kit-section) > * + *, .page-hero-body > * + * { margin-block-start: 20px; }
+/* An eyebrow in a centred (constrained) column: inline-flex ignores the column's auto margins and sat at the page edge */
+.is-layout-constrained > .eyebrow { display: flex; }
+/* Quotes in posts and pages (pattern quotes have their own styles) */
+.entry-content .wp-block-quote { margin-inline: 0; padding-inline-start: 24px; border-inline-start: 2px solid var(--c-accent); font-family: var(--font-display); font-size: 1.375rem; line-height: 1.4; color: var(--c-heading); }
+.entry-content .wp-block-quote cite { display: block; margin-top: 12px; font-family: var(--font-body); font-size: .875rem; font-style: normal; color: var(--c-muted); }
 :is(.entry-content, .entry-footer, .wp-block-query-no-results) > * + * { margin-block-start: 1.5rem; }
 .entry-content > * + :is(h2, h3, h4) { margin-block-start: 2.5rem; }
 .entry-content-landing > * + * { margin-block-start: 0; }

@@ -231,7 +231,7 @@ export function buildWpTheme(theme) {
     // The theme's author is the brand, not the demo business in site.json
     author: brand.name,
     authorUrl: brand.url,
-    testedUpTo: meta.wp?.testedUpTo ?? '6.8',
+    testedUpTo: meta.wp?.testedUpTo ?? '7.1',
     ...site,
     // The theme's own page, not the demo business's url from site.json (Theme Check wants a real theme URI)
     themeUri: meta.wp?.themeUri ?? brand.url,
@@ -313,6 +313,9 @@ export function buildWpTheme(theme) {
   const compiled = read(cssOut)
   fs.writeFileSync(cssOut, compiled + iconCss(icons, name => read(find('icons', `${name}.svg`))) + '\n' + inverseStyleCss(compiled) + '\n' + bridgeCss(loaded))
   fs.writeFileSync(path.join(out, 'assets', 'css', 'kit-editor.css'), editorCss(read(cssOut)))
+
+  // Translation templates and translations (themes/<theme>/wp/languages/, written by `pnpm pot`)
+  copyDir(path.join(themeDir, 'wp', 'languages'), path.join(out, 'languages'))
 
   if (fs.existsSync(path.join(themeDir, 'wp', 'screenshot.png'))) fs.copyFileSync(path.join(themeDir, 'wp', 'screenshot.png'), path.join(out, 'screenshot.png'))
   else console.warn(`[${theme}] WordPress: no themes/${theme}/wp/screenshot.png (1200×900) yet; WordPress shows a blank preview`)

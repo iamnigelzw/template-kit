@@ -1,0 +1,525 @@
+# Copyright (C) 2026 Aspiral
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Meridian 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/meridian\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-06T17:07:21+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: meridian\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Meridian"
+msgstr ""
+
+#. Theme URI of the theme
+#. Author URI of the theme
+#: style.css
+msgid "https://aspiralhost.co"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Meridian: an editorial HTML template for creative studios, design agencies and consultancies."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Aspiral"
+msgstr ""
+
+#: functions.php:76
+msgid "Meridian works best with the Kit Blocks plugin: it adds the logo strip, pricing switch and contact form sections. Install and activate it from the theme package."
+msgstr ""
+
+#: functions.php:180
+msgid "Meridian: full pages"
+msgstr ""
+
+#: functions.php:182
+msgid "Ghost"
+msgstr ""
+
+#: functions.php:183
+msgid "Light"
+msgstr ""
+
+#: functions.php:184
+msgid "Ghost light"
+msgstr ""
+
+#: functions.php:185
+msgid "Accent"
+msgstr ""
+
+#: functions.php:200
+msgid "Inverse band"
+msgstr ""
+
+#: patterns/404-hero.php
+msgctxt "Pattern title"
+msgid "Not found: message"
+msgstr ""
+
+#: patterns/about-hero.php
+msgctxt "Pattern title"
+msgid "Studio: page header"
+msgstr ""
+
+#: patterns/about-image.php
+msgctxt "Pattern title"
+msgid "Studio: wide image"
+msgstr ""
+
+#: patterns/about-our-story.php
+msgctxt "Pattern title"
+msgid "Studio: our story"
+msgstr ""
+
+#: patterns/about-stats.php
+msgctxt "Pattern title"
+msgid "Studio: numbers (dark)"
+msgstr ""
+
+#: patterns/about-team.php
+msgctxt "Pattern title"
+msgid "Studio: team"
+msgstr ""
+
+#: patterns/about-values.php
+msgctxt "Pattern title"
+msgid "Studio: values"
+msgstr ""
+
+#: patterns/case-study-cover.php
+msgctxt "Pattern title"
+msgid "Case study: cover image"
+msgstr ""
+
+#: patterns/case-study-gallery.php
+msgctxt "Pattern title"
+msgid "Case study: gallery"
+msgstr ""
+
+#: patterns/case-study-hero.php
+msgctxt "Pattern title"
+msgid "Case study: page header"
+msgstr ""
+
+#: patterns/case-study-meta.php
+msgctxt "Pattern title"
+msgid "Case study: project details"
+msgstr ""
+
+#: patterns/case-study-next.php
+msgctxt "Pattern title"
+msgid "Case study: next project link"
+msgstr ""
+
+#: patterns/case-study-quote.php
+msgctxt "Pattern title"
+msgid "Case study: client quote"
+msgstr ""
+
+#: patterns/case-study-the-approach.php
+msgctxt "Pattern title"
+msgid "Case study: the approach"
+msgstr ""
+
+#: patterns/case-study-the-challenge.php
+msgctxt "Pattern title"
+msgid "Case study: the challenge"
+msgstr ""
+
+#: patterns/case-study-the-results.php
+msgctxt "Pattern title"
+msgid "Case study: results (dark)"
+msgstr ""
+
+#: patterns/contact-hero.php
+msgctxt "Pattern title"
+msgid "Contact: page header"
+msgstr ""
+
+#: patterns/cta.php
+msgctxt "Pattern title"
+msgid "Call to action band"
+msgstr ""
+
+#: patterns/footer.php
+msgctxt "Pattern title"
+msgid "Footer"
+msgstr ""
+
+#: patterns/home-faq.php
+msgctxt "Pattern title"
+msgid "Home: FAQ"
+msgstr ""
+
+#: patterns/home-hero.php
+msgctxt "Pattern title"
+msgid "Home: hero"
+msgstr ""
+
+#: patterns/home-process.php
+msgctxt "Pattern title"
+msgid "Home: process (dark)"
+msgstr ""
+
+#: patterns/home-services.php
+msgctxt "Pattern title"
+msgid "Home: services list"
+msgstr ""
+
+#: patterns/home-stats.php
+msgctxt "Pattern title"
+msgid "Home: numbers"
+msgstr ""
+
+#: patterns/home-testimonials.php
+msgctxt "Pattern title"
+msgid "Home: testimonials"
+msgstr ""
+
+#: patterns/home-work.php
+msgctxt "Pattern title"
+msgid "Home: selected work"
+msgstr ""
+
+#: patterns/message-failed-hero.php
+msgctxt "Pattern title"
+msgid "Message failed"
+msgstr ""
+
+#: patterns/message-sent-hero.php
+msgctxt "Pattern title"
+msgid "Message sent"
+msgstr ""
+
+#: patterns/page-about.php
+msgctxt "Pattern title"
+msgid "Page: Studio"
+msgstr ""
+
+#: patterns/page-case-study.php
+msgctxt "Pattern title"
+msgid "Page: Northwind Sailing Co. case study"
+msgstr ""
+
+#: patterns/page-contact.php
+msgctxt "Pattern title"
+msgid "Page: Contact"
+msgstr ""
+
+#: patterns/page-home.php
+msgctxt "Pattern title"
+msgid "Page: Meridian"
+msgstr ""
+
+#: patterns/page-message-failed.php
+msgctxt "Pattern title"
+msgid "Page: Message not sent"
+msgstr ""
+
+#: patterns/page-message-sent.php
+msgctxt "Pattern title"
+msgid "Page: Message sent"
+msgstr ""
+
+#: patterns/page-pricing.php
+msgctxt "Pattern title"
+msgid "Page: Pricing"
+msgstr ""
+
+#: patterns/page-privacy.php
+msgctxt "Pattern title"
+msgid "Page: Privacy policy"
+msgstr ""
+
+#: patterns/page-services.php
+msgctxt "Pattern title"
+msgid "Page: Services"
+msgstr ""
+
+#: patterns/page-terms.php
+msgctxt "Pattern title"
+msgid "Page: Terms of use"
+msgstr ""
+
+#: patterns/page-work.php
+msgctxt "Pattern title"
+msgid "Page: Work"
+msgstr ""
+
+#: patterns/pricing-faq.php
+msgctxt "Pattern title"
+msgid "Pricing: FAQ"
+msgstr ""
+
+#: patterns/pricing-hero.php
+msgctxt "Pattern title"
+msgid "Pricing: page header"
+msgstr ""
+
+#: patterns/pricing-projects.php
+msgctxt "Pattern title"
+msgid "Pricing: comparison table"
+msgstr ""
+
+#: patterns/privacy-body.php
+msgctxt "Pattern title"
+msgid "Privacy: policy text"
+msgstr ""
+
+#: patterns/privacy-hero.php
+msgctxt "Pattern title"
+msgid "Privacy: page header"
+msgstr ""
+
+#: patterns/services-brand.php
+msgctxt "Pattern title"
+msgid "Services: feature, image left"
+msgstr ""
+
+#: patterns/services-hero.php
+msgctxt "Pattern title"
+msgid "Services: page header"
+msgstr ""
+
+#: patterns/services-product.php
+msgctxt "Pattern title"
+msgid "Services: feature, image left (2)"
+msgstr ""
+
+#: patterns/services-support.php
+msgctxt "Pattern title"
+msgid "Services: cards (dark)"
+msgstr ""
+
+#: patterns/services-toolkit.php
+msgctxt "Pattern title"
+msgid "Services: three cards"
+msgstr ""
+
+#: patterns/services-web.php
+msgctxt "Pattern title"
+msgid "Services: feature, image right"
+msgstr ""
+
+#: patterns/terms-body.php
+msgctxt "Pattern title"
+msgid "Terms: text"
+msgstr ""
+
+#: patterns/terms-hero.php
+msgctxt "Pattern title"
+msgid "Terms: page header"
+msgstr ""
+
+#: patterns/work-grid.php
+msgctxt "Pattern title"
+msgid "Work: project grid"
+msgstr ""
+
+#: patterns/work-hero.php
+msgctxt "Pattern title"
+msgid "Work: page header"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "Background"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "Surface"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "Surface alt"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "Text"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "Text muted"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "Heading"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "Line"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "Line strong"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "Primary"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "Primary hover"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "On primary"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "Accent"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "On accent"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "Inverse background"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "Inverse text"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "Inverse muted"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "Inverse line"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "Focus"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "Danger"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "Danger background"
+msgstr ""
+
+#: theme.json
+#: styles/dark.json
+msgctxt "Color name"
+msgid "Success"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Inter"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Fraunces"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Body"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Lead"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Heading 3"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Heading 2"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Heading 1"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Display"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Landing page (no title)"
+msgstr ""
+
+#: styles/dark.json
+msgctxt "Style variation name"
+msgid "Dark"
+msgstr ""

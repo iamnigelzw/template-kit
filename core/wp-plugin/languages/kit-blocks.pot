@@ -1,0 +1,662 @@
+# Copyright (C) 2026 Aspiral
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Kit Blocks 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/kit-blocks\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-06T17:07:23+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: kit-blocks\n"
+
+#. Plugin Name of the plugin
+#: kit-blocks.php
+#: includes/messages.php:462
+msgid "Kit Blocks"
+msgstr ""
+
+#. Description of the plugin
+#: kit-blocks.php
+msgid "Companion blocks for template-kit themes: logo strip, pricing switch, prices, contact form and icons, plus \"Animate on scroll\" and \"Count up\" options on every block."
+msgstr ""
+
+#. Author of the plugin
+#: kit-blocks.php
+msgid "Aspiral"
+msgstr ""
+
+#. Author URI of the plugin
+#: kit-blocks.php
+msgid "https://aspiralhost.co"
+msgstr ""
+
+#: blocks/billing-toggle/render.php:23
+msgid "Billing period"
+msgstr ""
+
+#: blocks/billing-toggle/render.php:24
+#: editor/editor.js:98
+msgid "Monthly"
+msgstr ""
+
+#: blocks/billing-toggle/render.php:25
+#: editor/editor.js:99
+msgid "Yearly"
+msgstr ""
+
+#: blocks/contact-form/render.php:29
+msgid "(optional)"
+msgstr ""
+
+#: blocks/contact-form/render.php:54
+msgid "Your name"
+msgstr ""
+
+#: blocks/contact-form/render.php:55
+#: includes/messages.php:212
+msgid "Email address"
+msgstr ""
+
+#: blocks/contact-form/render.php:58
+#: includes/contact.php:214
+#: includes/messages.php:146
+msgid "Company"
+msgstr ""
+
+#: blocks/contact-form/render.php:61
+#: includes/contact.php:213
+#: includes/messages.php:145
+msgid "Phone"
+msgstr ""
+
+#: blocks/contact-form/render.php:65
+msgid "What do you need?"
+msgstr ""
+
+#: blocks/contact-form/render.php:69
+#: includes/contact.php:215
+#: includes/messages.php:148
+msgid "Budget"
+msgstr ""
+
+#: blocks/contact-form/render.php:69
+msgid "Not sure yet"
+msgstr ""
+
+#: blocks/contact-form/render.php:95
+#: includes/contact.php:251
+msgid "Thanks, your message has been sent. We will reply by email."
+msgstr ""
+
+#: blocks/contact-form/render.php:96
+msgid "We could not send your message. Please check the form and try again, or email us."
+msgstr ""
+
+#. translators: %s: site name
+#: blocks/contact-form/render.php:116
+#, php-format
+msgid "%s enquiry"
+msgstr ""
+
+#: blocks/contact-form/render.php:120
+msgid "Your message"
+msgstr ""
+
+#: blocks/contact-form/render.php:121
+msgid "Leave this empty"
+msgstr ""
+
+#: blocks/contact-form/render.php:126
+msgid "Send message"
+msgstr ""
+
+#: blocks/contact-form/render.php:132
+msgid "Sending your message…"
+msgstr ""
+
+#: blocks/contact-form/render.php:133
+msgid "Please fill in your name, a valid email address and a short message."
+msgstr ""
+
+#: blocks/contact-form/render.php:134
+msgid "We couldn’t reach our server, so your email app should open with your message ready to send. If it doesn’t, email us at {email}."
+msgstr ""
+
+#: includes/contact.php:54
+msgid "Contact form email"
+msgstr ""
+
+#: includes/contact.php:60
+msgid "Messages from the contact form go here, and are also saved under Messages. Leave empty to use the administration email address."
+msgstr ""
+
+#: includes/contact.php:151
+msgid "That message is too long. Please shorten it and try again."
+msgstr ""
+
+#. translators: %s: site name
+#: includes/contact.php:156
+#, php-format
+msgid "This form can only be sent from the %s website."
+msgstr ""
+
+#: includes/contact.php:171
+msgid "Thanks, your message has been sent."
+msgstr ""
+
+#: includes/contact.php:184
+msgid "your name"
+msgstr ""
+
+#: includes/contact.php:187
+msgid "a valid email address"
+msgstr ""
+
+#: includes/contact.php:190
+msgid "a message of at least 10 characters"
+msgstr ""
+
+#: includes/contact.php:193
+msgid "shorter optional details"
+msgstr ""
+
+#. translators: %s: list of missing details, e.g. "your name and a valid email address"
+#: includes/contact.php:197
+#, php-format
+msgid "Please give %s."
+msgstr ""
+
+#: includes/contact.php:201
+msgid "The contact form is not set up yet. Please email us directly."
+msgstr ""
+
+#. translators: %s: email address
+#: includes/contact.php:205
+#, php-format
+msgid "You have sent several messages in a short time. Please wait a while, or email us at %s."
+msgstr ""
+
+#: includes/contact.php:211
+#: includes/messages.php:143
+msgid "Name"
+msgstr ""
+
+#: includes/contact.php:212
+#: includes/messages.php:144
+msgid "Email"
+msgstr ""
+
+#: includes/contact.php:216
+#: includes/messages.php:147
+msgid "Topic"
+msgstr ""
+
+#. translators: 1: site name, 2: date and time (UTC)
+#: includes/contact.php:228
+#, php-format
+msgid "Sent from the %1$s contact form on %2$s UTC."
+msgstr ""
+
+#. translators: 1: site name, 2: topic, 3: sender's name
+#: includes/contact.php:231
+#, php-format
+msgid "%1$s enquiry: %2$s (%3$s)"
+msgstr ""
+
+#. translators: 1: site name, 2: topic, 3: sender's name
+#: includes/contact.php:231
+msgid "General"
+msgstr ""
+
+#: includes/contact.php:245
+msgid "Thanks, your message has been received. We will reply by email."
+msgstr ""
+
+#. translators: %s: email address
+#: includes/contact.php:249
+#, php-format
+msgid "We could not send your message just now. Please email us at %s."
+msgstr ""
+
+#: includes/messages.php:35
+msgid "Contact messages"
+msgstr ""
+
+#: includes/messages.php:36
+#: includes/messages.php:39
+msgid "Contact message"
+msgstr ""
+
+#: includes/messages.php:37
+msgid "Messages"
+msgstr ""
+
+#: includes/messages.php:38
+msgid "All messages"
+msgstr ""
+
+#: includes/messages.php:40
+msgid "Search messages"
+msgstr ""
+
+#: includes/messages.php:41
+msgid "No messages yet. Messages sent with the contact form appear here."
+msgstr ""
+
+#: includes/messages.php:42
+msgid "No messages in the Trash."
+msgstr ""
+
+#: includes/messages.php:149
+msgid "Sent from"
+msgstr ""
+
+#: includes/messages.php:150
+#: includes/messages.php:213
+#: includes/messages.php:295
+msgid "Message"
+msgstr ""
+
+#. translators: %d: number of messages
+#: includes/messages.php:197
+#, php-format
+msgid "%d message not sent by email"
+msgid_plural "%d messages not sent by email"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/messages.php:211
+msgid "From"
+msgstr ""
+
+#: includes/messages.php:214
+msgid "Emailed"
+msgstr ""
+
+#: includes/messages.php:215
+#: includes/messages.php:321
+#: includes/messages.php:405
+msgid "Received"
+msgstr ""
+
+#: includes/messages.php:231
+msgid "Yes"
+msgstr ""
+
+#: includes/messages.php:233
+msgid "No, reply from here"
+msgstr ""
+
+#: includes/messages.php:233
+msgid "Not yet"
+msgstr ""
+
+#: includes/messages.php:259
+msgid "Read"
+msgstr ""
+
+#: includes/messages.php:284
+msgid "Some messages could not be sent by email. They are all here; reply to them from this page. To fix email, check the address under Settings → General → Contact form email, or set up an SMTP plugin."
+msgstr ""
+
+#: includes/messages.php:296
+msgid "Reply"
+msgstr ""
+
+#: includes/messages.php:331
+msgid "This message was also sent by email."
+msgstr ""
+
+#: includes/messages.php:333
+msgid "This message was not sent by email: it is only here."
+msgstr ""
+
+#. translators: %s: error message from the mail system
+#: includes/messages.php:336
+#, php-format
+msgid "Mail error: %s"
+msgstr ""
+
+#. translators: %s: subject of the original message
+#: includes/messages.php:341
+#, php-format
+msgid "Re: %s"
+msgstr ""
+
+#: includes/messages.php:345
+msgid "Reply by email"
+msgstr ""
+
+#: includes/messages.php:349
+msgid "Move to Trash"
+msgstr ""
+
+#: includes/messages.php:397
+#: includes/messages.php:419
+#: includes/messages.php:438
+msgid "Contact form messages"
+msgstr ""
+
+#: includes/messages.php:464
+msgid "When you send a message with our contact form, we keep your name, email address, any other details you give and your message, so we can reply. Your message is also sent to us by email. We delete stored messages after one year, or sooner if you ask us to."
+msgstr ""
+
+#: editor/editor.js:37
+msgid "Search icons"
+msgstr ""
+
+#: editor/editor.js:56
+msgid "(no name)"
+msgstr ""
+
+#: editor/editor.js:70
+msgid "Add clients below"
+msgstr ""
+
+#: editor/editor.js:72
+msgid "Logos (they scroll on the live site)"
+msgstr ""
+
+#: editor/editor.js:74
+msgid "Name (also the logo’s alt text)"
+msgstr ""
+
+#: editor/editor.js:79
+msgid "Replace logo"
+msgstr ""
+
+#: editor/editor.js:79
+msgid "Use a logo image"
+msgstr ""
+
+#: editor/editor.js:81
+msgid "Text only"
+msgstr ""
+
+#: editor/editor.js:82
+msgid "Move left"
+msgstr ""
+
+#: editor/editor.js:83
+msgid "Move right"
+msgstr ""
+
+#: editor/editor.js:84
+msgid "Remove"
+msgstr ""
+
+#: editor/editor.js:86
+msgid "New client"
+msgstr ""
+
+#: editor/editor.js:86
+msgid "Add a client"
+msgstr ""
+
+#: editor/editor.js:99
+msgid "−15%"
+msgstr ""
+
+#: editor/editor.js:113
+msgid "/ month"
+msgstr ""
+
+#: editor/editor.js:115
+msgid "Yearly billing (shown when the Pricing switch is on Yearly)"
+msgstr ""
+
+#: editor/editor.js:117
+msgid "Yearly price"
+msgstr ""
+
+#: editor/editor.js:117
+msgid "Empty: same as monthly"
+msgstr ""
+
+#: editor/editor.js:118
+msgid "Yearly label"
+msgstr ""
+
+#: editor/editor.js:118
+msgid "e.g. / month, billed yearly"
+msgstr ""
+
+#: editor/editor.js:135
+msgid "Contact form"
+msgstr ""
+
+#: editor/editor.js:136
+msgid "Messages go to the address under Settings → General → Contact form email."
+msgstr ""
+
+#: editor/editor.js:137
+msgid "Ask for a company"
+msgstr ""
+
+#: editor/editor.js:137
+msgid "Ask for a phone number"
+msgstr ""
+
+#: editor/editor.js:139
+msgid "Topics (one per line)"
+msgstr ""
+
+#: editor/editor.js:139
+msgid "Empty: no topic field"
+msgstr ""
+
+#: editor/editor.js:140
+msgid "Budgets (one per line)"
+msgstr ""
+
+#: editor/editor.js:140
+msgid "Empty: no budget field"
+msgstr ""
+
+#: editor/editor.js:142
+msgid "Topic label"
+msgstr ""
+
+#: editor/editor.js:142
+msgid "Message label"
+msgstr ""
+
+#: editor/editor.js:142
+msgid "Button text"
+msgstr ""
+
+#: editor/editor.js:143
+msgid "Note under the button"
+msgstr ""
+
+#: editor/editor.js:143
+msgid "Links allowed, e.g. <a href=\"/privacy\">privacy policy</a>"
+msgstr ""
+
+#: editor/editor.js:155
+#: editor/editor.js:204
+msgid "Icon"
+msgstr ""
+
+#: editor/editor.js:156
+msgid "Size (px)"
+msgstr ""
+
+#: editor/editor.js:180
+msgid "Animation"
+msgstr ""
+
+#: editor/editor.js:183
+msgid "Animate on scroll"
+msgstr ""
+
+#: editor/editor.js:184
+msgid "Fades up once as it scrolls into view (not for visitors who prefer reduced motion)."
+msgstr ""
+
+#: editor/editor.js:191
+msgid "Delay"
+msgstr ""
+
+#: editor/editor.js:193
+msgid "None"
+msgstr ""
+
+#: editor/editor.js:198
+msgid "Count up"
+msgstr ""
+
+#: editor/editor.js:199
+msgid "The number at the start of the text counts up from 0 when it scrolls into view, e.g. “120+”."
+msgstr ""
+
+#: blocks/billing-toggle/block.json
+msgctxt "block title"
+msgid "Pricing switch"
+msgstr ""
+
+#: blocks/billing-toggle/block.json
+msgctxt "block description"
+msgid "Monthly / yearly switch. It changes every Price block in the same section (or on the page)."
+msgstr ""
+
+#: blocks/billing-toggle/block.json
+#: blocks/price/block.json
+msgctxt "block keyword"
+msgid "pricing"
+msgstr ""
+
+#: blocks/billing-toggle/block.json
+msgctxt "block keyword"
+msgid "billing"
+msgstr ""
+
+#: blocks/billing-toggle/block.json
+msgctxt "block keyword"
+msgid "monthly"
+msgstr ""
+
+#: blocks/billing-toggle/block.json
+msgctxt "block keyword"
+msgid "yearly"
+msgstr ""
+
+#: blocks/billing-toggle/block.json
+msgctxt "block keyword"
+msgid "annual"
+msgstr ""
+
+#: blocks/billing-toggle/block.json
+msgctxt "block keyword"
+msgid "toggle"
+msgstr ""
+
+#: blocks/contact-form/block.json
+msgctxt "block title"
+msgid "Contact form"
+msgstr ""
+
+#: blocks/contact-form/block.json
+msgctxt "block description"
+msgid "Name, email, optional details and a message, sent to the address under Settings → General. Spam protection built in."
+msgstr ""
+
+#: blocks/contact-form/block.json
+msgctxt "block keyword"
+msgid "contact"
+msgstr ""
+
+#: blocks/contact-form/block.json
+msgctxt "block keyword"
+msgid "form"
+msgstr ""
+
+#: blocks/contact-form/block.json
+msgctxt "block keyword"
+msgid "enquiry"
+msgstr ""
+
+#: blocks/contact-form/block.json
+msgctxt "block keyword"
+msgid "email"
+msgstr ""
+
+#: blocks/icon/block.json
+msgctxt "block title"
+msgid "Icon"
+msgstr ""
+
+#: blocks/icon/block.json
+msgctxt "block description"
+msgid "A line icon from the kit's icon set. It takes the text colour."
+msgstr ""
+
+#: blocks/icon/block.json
+msgctxt "block keyword"
+msgid "icon"
+msgstr ""
+
+#: blocks/icon/block.json
+msgctxt "block keyword"
+msgid "symbol"
+msgstr ""
+
+#: blocks/icon/block.json
+msgctxt "block keyword"
+msgid "svg"
+msgstr ""
+
+#: blocks/logo-strip/block.json
+msgctxt "block title"
+msgid "Logo strip"
+msgstr ""
+
+#: blocks/logo-strip/block.json
+msgctxt "block description"
+msgid "Client names or logos scrolling past in a loop (it pauses on hover and stays still for visitors who prefer reduced motion)."
+msgstr ""
+
+#: blocks/logo-strip/block.json
+msgctxt "block keyword"
+msgid "logos"
+msgstr ""
+
+#: blocks/logo-strip/block.json
+msgctxt "block keyword"
+msgid "clients"
+msgstr ""
+
+#: blocks/logo-strip/block.json
+msgctxt "block keyword"
+msgid "marquee"
+msgstr ""
+
+#: blocks/logo-strip/block.json
+msgctxt "block keyword"
+msgid "brands"
+msgstr ""
+
+#: blocks/price/block.json
+msgctxt "block title"
+msgid "Price"
+msgstr ""
+
+#: blocks/price/block.json
+msgctxt "block description"
+msgid "A monthly and a yearly price. A Pricing switch on the same page swaps between them."
+msgstr ""
+
+#: blocks/price/block.json
+msgctxt "block keyword"
+msgid "plan"
+msgstr ""
+
+#: blocks/price/block.json
+msgctxt "block keyword"
+msgid "cost"
+msgstr ""

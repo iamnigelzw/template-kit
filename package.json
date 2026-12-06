@@ -14,7 +14,9 @@
     "serve": "node core/scripts/serve.mjs",
     "check": "node core/scripts/check.mjs",
     "package": "node core/scripts/package.mjs",
-    "build:wp": "node core/scripts/build-wp.mjs"
+    "build:wp": "node core/scripts/build-wp.mjs",
+    "local:link": "node core/scripts/local-link.mjs",
+    "pot": "node core/scripts/pot.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/fraunces": "^5.2.0",

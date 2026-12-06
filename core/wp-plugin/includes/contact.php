@@ -96,8 +96,7 @@ function kit_blocks_char_length( $value ) {
 
 /** A trimmed single-line field: control characters and line breaks removed. */
 function kit_blocks_line_field( $key ) {
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- see the file comment.
-	$value = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	$value = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- no nonce on purpose (see the file comment); cleaned below.
 	if ( ! is_string( $value ) || ! preg_match( '//u', $value ) ) {
 		return '';
 	}
@@ -106,8 +105,7 @@ function kit_blocks_line_field( $key ) {
 
 /** The message body: keeps line breaks and tabs, drops other control characters. */
 function kit_blocks_text_field( $key ) {
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- see the file comment.
-	$value = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	$value = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- no nonce on purpose (see the file comment); cleaned below.
 	if ( ! is_string( $value ) || ! preg_match( '//u', $value ) ) {
 		return '';
 	}
@@ -145,7 +143,7 @@ function kit_blocks_handle_contact() {
 	$site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 	$to   = kit_blocks_contact_recipient();
 
-	if ( 'POST' !== ( isset( $_SERVER['REQUEST_METHOD'] ) ? $_SERVER['REQUEST_METHOD'] : '' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	if ( 'POST' !== ( isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '' ) ) {
 		wp_safe_redirect( home_url( '/' ), 303 );
 		exit;
 	}
