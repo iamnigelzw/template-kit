@@ -12,7 +12,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { allThemes, brand, copyDir, copyFonts, core, createRenderer, emptyDir, escapeHtml, kit, loadSections, loadTheme, mapRules, pageSections, parseFrontMatter, read, selectorList, tailwind } from './lib.mjs'
+import { allThemes, brand, copyDir, copyFonts, core, createRenderer, emptyDir, escapeHtml, kit, loadSections, loadTheme, mapRules, pageSections, parseFrontMatter, read, readJson, selectorList, tailwind } from './lib.mjs'
 import { buildPlugin, pluginSlug } from './build-plugin.mjs'
 import { convertSection, iconCss } from './wp-blocks.mjs'
 
@@ -205,6 +205,19 @@ function buildPatterns({ theme, themeDir, meta, find }, out, data) {
   return icons
 }
 
+/** readme.txt "Resources" lines for the bundled fonts: copyright from each package's LICENSE, licence from package.json. */
+function fontCredits(meta) {
+  const packages = [...new Set((meta.fonts ?? []).map(font => font.package))]
+  return packages.map(name => {
+    const dir = path.join(kit, 'node_modules', ...name.split('/'))
+    const pkg = readJson(path.join(dir, 'package.json'))
+    const copyright = read(path.join(dir, 'LICENSE')).match(/Copyright \d{4}[^\n]*?\([^)]*\)/)?.[0]
+    if (!copyright || !pkg.license) throw new Error(`[${meta.name}] readme.txt: no copyright or licence found for ${name}`)
+    const family = (meta.fonts.find(font => font.package === name).family).replace(/ Variable$/, '')
+    return `* ${family} font, ${copyright}\n  License: ${pkg.license === 'OFL-1.1' ? 'SIL Open Font License 1.1, https://openfontlicense.org' : pkg.license}`
+  }).join('\n')
+}
+
 export function buildWpTheme(theme) {
   const started = Date.now()
   const loaded = loadTheme(theme)
@@ -220,6 +233,10 @@ export function buildWpTheme(theme) {
     authorUrl: brand.url,
     testedUpTo: meta.wp?.testedUpTo ?? '6.8',
     ...site,
+    // The theme's own page, not the demo business's url from site.json (Theme Check wants a real theme URI)
+    themeUri: meta.wp?.themeUri ?? brand.url,
+    brandCompany: brand.company,
+    fontCredits: fontCredits(meta),
     themeName: meta.name,
     themeDescription: meta.wp?.description ?? meta.description,
     version: meta.version,
@@ -238,6 +255,7 @@ export function buildWpTheme(theme) {
   // Root files, then templates / parts / patterns (core first, theme files override). functions.php comes
   // after the patterns: it lists the icons their CSS covers.
   renderFile(find('wp', 'style.css'), path.join(out, 'style.css'))
+  renderFile(find('wp', 'readme.txt'), path.join(out, 'readme.txt'))
   for (const dir of ['templates', 'parts', 'patterns']) {
     const files = new Map()
     for (const base of [path.join(core, 'wp', dir), path.join(themeDir, 'wp', dir)]) {

@@ -113,6 +113,8 @@ export function pluginVersion() {
   const version = main.match(/^\s*\*\s*Version:\s*(\S+)/m)?.[1]
   const constant = main.match(/define\(\s*'KIT_BLOCKS_VERSION',\s*'([^']+)'/)?.[1]
   if (!version || version !== constant) throw new Error(`core/wp-plugin/${pluginSlug}.php: the Version header (${version}) and KIT_BLOCKS_VERSION (${constant}) must match`)
+  const stable = read(path.join(source, 'readme.txt')).match(/^Stable tag:\s*(\S+)/m)?.[1]
+  if (stable !== version) throw new Error(`core/wp-plugin/readme.txt: Stable tag (${stable}) must match the plugin Version (${version})`)
   return version
 }
 

@@ -158,6 +158,13 @@ Playground has to be started by you (Claude's permission system blocks it), in a
       the plugin off, so it's the environment). Check the post and 404 templates on LocalWP or staging
 - [ ] Real mail delivery (Playground has no mail server): check on LocalWP or staging
 - [ ] Theme Check and Plugin Check (wordpress.org plugins; install them in the test site)
+  - Done ahead of the run (2026-12-06): `readme.txt` for the theme (`core/wp/readme.txt`, a theme can override
+    it; font credits generated from the font packages) and the plugin (`core/wp-plugin/readme.txt`, build fails
+    if its Stable tag ≠ plugin Version). Theme URI no longer uses the demo `site.json` url (example.com):
+    `wp.themeUri` in theme.json, default the brand URL. Text domains checked: every gettext call uses
+    `meridian` or `kit-blocks`
+  - Known gap for Theme Check/review: pattern text is hard-coded, not wrapped in `esc_html__()`, so the theme
+    `.pot` holds only a handful of strings. Fix in the converter (M5) if themes go to wordpress.org or translation
 - [ ] `.pot` translation templates (`wp i18n make-pot`, needs WP-CLI)
 - [ ] Licence text per product (`themes/<theme>/LICENSE.txt`), see "Next steps" below
 
