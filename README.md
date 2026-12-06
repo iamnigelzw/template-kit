@@ -114,6 +114,7 @@ markup never makes saved content "invalid". The editor script is plain JS on the
 | Theme    | Niche                                    | Pages |
 |----------|------------------------------------------|-------|
 | meridian | Internal starter (creative studio demo)  | 12    |
+| relay    | IT infrastructure contractors (cabling, fibre, Wi-Fi, CCTV, solar, managed IT) | 12 |
 
 ## Before selling
 

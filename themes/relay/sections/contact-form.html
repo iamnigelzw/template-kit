@@ -1,0 +1,26 @@
+---
+title: Contact: details and form
+category: contact
+---
+<section class="section pt-0" id="form">
+  <div class="container contact-grid">
+    <div class="contact-panel">
+      <h2 class="visually-hidden">Contact details</h2>
+      <ul class="contact-list">
+        <li><span class="contact-label">Call</span><a href="{{phoneHref}}">{{phone}}</a></li>
+        <li><span class="contact-label">WhatsApp</span><a href="{{whatsapp}}">Message us on WhatsApp</a></li>
+        <li><span class="contact-label">Email</span><a href="mailto:{{email}}">{{email}}</a></li>
+        <li><span class="contact-label">Workshop</span><p>{{address}}</p></li>
+        <li><span class="contact-label">Hours</span><p>{{hours}}</p></li>
+      </ul>
+      <div class="card">
+        <span class="card-icon">{{icon clock 22}}</span>
+        <h3>What happens next?</h3>
+        <p>We call to book a site survey at a time that suits you. Within 48 hours of the visit you get a drawing and a fixed, itemised quote. No obligation.</p>
+      </div>
+    </div>
+    <div class="form-card">
+      {{> contact-form}}
+    </div>
+  </div>
+</section>

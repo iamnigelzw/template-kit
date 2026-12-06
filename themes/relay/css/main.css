@@ -1,0 +1,14 @@
+/*
+ * Relay, HTML build entry.
+ * Tailwind v4 (preflight + any utilities used in this theme or core), the core component library,
+ * then Relay's own styles. Colours, fonts, radii and shadows live in ../tokens.json: the build
+ * turns them into CSS variables (and into theme.json for WordPress).
+ */
+@import 'tailwindcss' source('../');
+@import '../../../core/css/tailwind-theme.css';
+@import '../../../core/css/base.css' layer(components);
+@import './theme.css';
+@source '../../../core/partials';
+@source not '../wp';
+@source not '../tokens.json';
+@source not '../photos.json';

@@ -1,0 +1,36 @@
+{
+  "name": "Relay Networks",
+  "shortName": "Relay",
+  "legalName": "Relay Networks (Pvt) Ltd",
+  "url": "https://example.com",
+  "email": "projects@example.com",
+  "phone": "+263 77 000 0000",
+  "phoneHref": "tel:+263770000000",
+  "whatsapp": "https://wa.me/263770000000",
+  "street": "Unit 4, 12 Industrial Road",
+  "locality": "Harare",
+  "country": "ZW",
+  "address": "Unit 4, 12 Industrial Road, Harare",
+  "hours": "Mon to Fri, 8:00 to 17:00 · Sat, 8:00 to 12:00",
+  "tagline": "Structured cabling, fibre, Wi-Fi, CCTV and backup power, installed, certified and supported by one team.",
+  "description": "Relay Networks designs, installs and supports network infrastructure for offices, warehouses, schools and homes: cabling, fibre, Wi-Fi, CCTV, solar backup and managed IT.",
+  "ogTitle": "Relay Networks: network infrastructure, installed and supported",
+  "ogImage": "/og-image.png",
+  "ogImageAlt": "Relay Networks network infrastructure",
+  "lang": "en",
+  "locale": "en_ZW",
+  "colorScheme": "light",
+  "themeColor": "#0B1F3A",
+  "backgroundColor": "#F5F7FA",
+  "social": {
+    "linkedin": "https://www.linkedin.com/",
+    "facebook": "https://www.facebook.com/"
+  },
+  "linkedin": "https://www.linkedin.com/",
+  "facebook": "https://www.facebook.com/",
+  "contact": {
+    "page": "/contact",
+    "topics": ["Structured cabling", "Fibre installation", "Wi-Fi and networking", "CCTV and access control", "Solar and backup power", "Managed IT support", "Subcontracting / partnership", "Other"],
+    "rateLimit": 5
+  }
+}

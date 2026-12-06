@@ -1,0 +1,31 @@
+<header class="site-header" data-site-header>
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="{{name}} home">{{> logo}}</a>
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li>
+          <details class="nav-dropdown">
+            <summary><span>Services</span>{{icon chevron-down 15}}</summary>
+            <div class="nav-dropdown-menu">
+              <a href="/services#cabling">Structured cabling<span>Cat6/6A, racks, certification</span></a>
+              <a href="/services#fibre">Fibre installation<span>Backbones, splicing, OTDR testing</span></a>
+              <a href="/services#wifi">Wi-Fi and networking<span>Coverage surveys, switching, firewalls</span></a>
+              <a href="/services#cctv">CCTV and access control<span>IP cameras, recording, remote view</span></a>
+              <a href="/services#power">Solar and backup power<span>Keep the network up through outages</span></a>
+              <a href="/services#managed">Managed IT support<span>Monitoring and help on a monthly plan</span></a>
+            </div>
+          </details>
+        </li>
+        <li><a href="/projects"{{current /projects}}>Projects</a></li>
+        <li><a href="/partners"{{current /partners}}>Partners</a></li>
+        <li><a href="/about"{{current /about}}>About</a></li>
+        <li><a href="/contact"{{current /contact}}>Contact</a></li>
+      </ul>
+      <a class="btn btn-lg nav-mobile-cta" href="/contact">Book a site survey {{icon arrow-right 18}}</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-sm" href="/contact">Book a site survey {{icon arrow-right 16}}</a>
+      <button type="button" class="menu-toggle" data-menu-toggle aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>

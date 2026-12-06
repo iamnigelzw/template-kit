@@ -1,0 +1,9 @@
+{
+  "name": "Relay",
+  "version": "1.0.0",
+  "description": "Relay: an HTML template for IT infrastructure contractors: structured cabling, fibre, Wi-Fi, CCTV, solar and managed IT.",
+  "fonts": [
+    { "package": "@fontsource-variable/inter", "file": "inter-latin-wght-normal.woff2", "family": "Inter Variable", "role": "body", "weight": "100 900" },
+    { "package": "@fontsource-variable/space-grotesk", "file": "space-grotesk-latin-wght-normal.woff2", "family": "Space Grotesk Variable", "role": "display", "weight": "300 700" }
+  ]
+}

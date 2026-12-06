@@ -1,0 +1,75 @@
+{
+  "$comment": "Stock photos used on the demo site only. `pnpm package` replaces every file listed here with a neutral placeholder of the same size, so buyer zips never ship them. Licence: https://unsplash.com/license (free, commercial use, no redistribution as a collection).",
+  "photos": {
+    "public/assets/img/hero-install.jpg": {
+      "source": "https://unsplash.com/photos/x2uFyKJhDGE",
+      "licence": "Unsplash License",
+      "demoOnly": true
+    },
+    "public/assets/img/patch-panel.jpg": {
+      "source": "https://unsplash.com/photos/fhH2UUype7I",
+      "licence": "Unsplash License",
+      "demoOnly": true
+    },
+    "public/assets/img/install-ceiling.jpg": {
+      "source": "https://unsplash.com/photos/5l991aLrCJ8",
+      "licence": "Unsplash License",
+      "demoOnly": true
+    },
+    "public/assets/img/server-rack.jpg": {
+      "source": "https://unsplash.com/photos/UpkcO_xS5k0",
+      "licence": "Unsplash License",
+      "demoOnly": true
+    },
+    "public/assets/img/fibre.jpg": {
+      "source": "https://unsplash.com/photos/eVWWr6nmDf8",
+      "licence": "Unsplash License",
+      "demoOnly": true
+    },
+    "public/assets/img/warehouse.jpg": {
+      "source": "https://unsplash.com/photos/h3pVxOIpnzk",
+      "licence": "Unsplash License",
+      "demoOnly": true
+    },
+    "public/assets/img/cctv.jpg": {
+      "source": "https://unsplash.com/photos/oQD9uq4Rd4I",
+      "licence": "Unsplash License",
+      "demoOnly": true
+    },
+    "public/assets/img/solar.jpg": {
+      "source": "https://unsplash.com/photos/t-rzp15L7qg",
+      "licence": "Unsplash License",
+      "demoOnly": true
+    },
+    "public/assets/img/about-team.jpg": {
+      "source": "https://unsplash.com/photos/ndR5lv2aK10",
+      "licence": "Unsplash License",
+      "demoOnly": true
+    },
+    "public/assets/img/team-1.jpg": {
+      "source": "https://unsplash.com/photos/hSD_Igxu4r0",
+      "licence": "Unsplash License",
+      "demoOnly": true
+    },
+    "public/assets/img/team-2.jpg": {
+      "source": "https://unsplash.com/photos/xICJgWaJ3l0",
+      "licence": "Unsplash License",
+      "demoOnly": true
+    },
+    "public/assets/img/team-3.jpg": {
+      "source": "https://unsplash.com/photos/zWOgsj3j0wA",
+      "licence": "Unsplash License",
+      "demoOnly": true
+    },
+    "public/assets/img/team-4.jpg": {
+      "source": "https://unsplash.com/photos/zBLtU0zbJcU",
+      "licence": "Unsplash License",
+      "demoOnly": true
+    },
+    "public/assets/img/testing.jpg": {
+      "source": "https://unsplash.com/photos/Au6-AcBY-rg",
+      "licence": "Unsplash License",
+      "demoOnly": true
+    }
+  }
+}

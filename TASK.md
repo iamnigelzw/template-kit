@@ -220,6 +220,18 @@ patterns, Journal as posts page) plus a test post with category, tag, heading, l
       payment gateway per shop (check Paynow / Pesepay plugin support and fees at the time)
 
 ## Next steps (templates and business)
+- [ ] **Relay** (IT infrastructure contractors), started 2026-12-06 on branch `theme/relay`. Based on a real
+      niche (local cabling/CCTV/solar installers); the demo business is fictional (Relay Networks, Harare).
+      Done: tokens (navy + signal orange, Space Grotesk + Inter, square corners), 12 pages (home, services,
+      projects, one project case study, partners/subcontracting, about, contact/quote, legal, 404, messages),
+      quote form (service topics, budget in $), WhatsApp links, 14 extra Lucide icons. Light mode only on the
+      site (`colorScheme: light`; WordPress keeps the optional Dark style). Demo photos: 14 free Unsplash
+      photos (approved 2026-12-06), cropped and compressed with sharp, listed in `themes/relay/photos.json`
+      with "demoOnly": `pnpm package` swaps them for same-size placeholders in all zips (verified).
+      `pnpm build relay --wp` and `pnpm check relay` pass; checked in Chrome at desktop, light and dark.
+      To do: 390px mobile check; WordPress run (Playground/LocalWP); the customer image list (sizes per slot);
+      `og-image.png` and `screenshot.png`; floating WhatsApp button as a kit feature
+      (list icons other than check/star can't convert to WordPress, so lists use check marks)
 - [ ] 2 to 3 more HTML themes for the niches hosting customers ask for most (for example restaurant,
       church/NGO, professional services, shop, portfolio)
 - [ ] One-click static template setup on Aspiral hosting (copy `dist/`, fill `site.json` from the order)

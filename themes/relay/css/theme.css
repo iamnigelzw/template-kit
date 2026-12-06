@@ -1,0 +1,82 @@
+/*
+ * Relay's own styles, on top of the core components. Shared by the HTML and WordPress builds.
+ * Colours, fonts, radii and shadows come from ../tokens.json: never hard-code them here.
+ */
+
+/* --- Type: a solid grotesk, tight and confident ---------------------------------- */
+h1, h2, h3, .brand, .marquee-item, .stat-value, .price-amount { font-weight: 600; letter-spacing: -.02em; }
+h1 em, h2 em, .display em { font-style: normal; color: var(--c-accent); }
+/* On the navy bands the accent is lightened so headline highlights stay readable */
+.section-inverse h2 em, .cta-band h2 em { color: color-mix(in srgb, var(--c-accent) 55%, white); }
+.eyebrow { letter-spacing: .14em; }
+
+/* --- Square, engineered shapes instead of the kit's pills (HTML and WordPress) ------- */
+.btn, .wp-block-button .wp-block-button__link, .menu-toggle, .main-nav .wp-block-navigation__responsive-container-open,
+.nav-list > li > a, .nav-dropdown > summary, .main-nav .wp-block-navigation-item__content,
+.tag, .badge, .social-links a { border-radius: var(--radius-sm); }
+
+/* Footer sign-off: the grotesk is wider than Meridian's serif, so it runs smaller */
+.footer-mega { font-size: clamp(2.5rem, 9.5vw, 8.5rem); letter-spacing: -0.04em; }
+
+/* --- Hero: blueprint grid behind the copy, photo with a status caption ------------- */
+.hero { position: relative; isolation: isolate; }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--c-line) 1px, transparent 1px), linear-gradient(90deg, var(--c-line) 1px, transparent 1px);
+  background-size: 48px 48px; opacity: .55;
+  mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, black, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, black, transparent 75%); }
+.hero-display { max-width: 16ch; }
+.hero-visual { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius-xl); overflow: hidden; background: var(--c-surface-2); box-shadow: var(--shadow-lg); }
+.hero-visual img { width: 100%; height: 100%; object-fit: cover; }
+.hero-visual figcaption { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-radius: var(--radius-md); background: color-mix(in srgb, var(--c-surface) 86%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: .875rem; color: var(--c-heading); }
+.hero-visual figcaption strong { font-weight: 600; }
+
+/* Three trust points under the hero buttons */
+.hero-points { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 32px; padding: 0; list-style: none; font-size: .9375rem; color: var(--c-muted); }
+.hero-points li { display: inline-flex; align-items: center; gap: 8px; }
+.hero-points .icon { flex: none; color: var(--c-accent); }
+
+/* --- Cards: square, with an accent rule on hover ------------------------------------ */
+.card { border-top: 3px solid transparent; transition: border-color .25s var(--ease), transform .25s var(--ease); }
+.card:hover { border-top-color: var(--c-accent); }
+.card .card-icon { color: var(--c-accent); }
+
+/* CTA band: soft accent glow in the corner */
+.cta-band::after { content: ''; position: absolute; z-index: -1; right: -10%; bottom: -60%; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c-accent) 45%, transparent), transparent 65%); filter: blur(10px); }
+
+/* --- Project page -------------------------------------------------------------------- */
+.case-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-block: 28px; border-block: 1px solid var(--c-line); }
+.case-meta :is(dt, .dt) { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--c-muted); }
+.case-meta :is(dd, .dd) { margin: 6px 0 0; color: var(--c-heading); font-weight: 500; }
+.case-cover { overflow: hidden; border-radius: var(--radius-xl); aspect-ratio: 16 / 8; background: var(--c-surface-2); }
+.case-cover img { width: 100%; height: 100%; object-fit: cover; }
+.case-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.case-gallery figure { margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--c-surface-2); }
+.case-gallery figure:first-child { grid-column: 1 / -1; }
+.case-gallery img { width: 100%; height: 100%; object-fit: cover; }
+.case-next { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding-block: 48px; border-top: 1px solid var(--c-line); }
+.case-next .h1 { transition: color .25s; }
+.case-next:hover .h1 { color: var(--c-accent); }
+
+/* --- About: promises list ------------------------------------------------------------- */
+.value-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; }
+.value-list > div { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 28px 0; border-top: 1px solid var(--c-line); }
+.value-list h3 { font-size: 1.375rem; margin-bottom: 8px; }
+.value-list p { color: var(--c-muted); }
+.value-list .card-number { padding-top: 6px; color: var(--c-accent); }
+
+@media (max-width: 860px) {
+  .case-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .value-list { grid-template-columns: minmax(0, 1fr); }
+  .hero-visual { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 600px) {
+  .case-gallery { grid-template-columns: minmax(0, 1fr); }
+  .case-cover { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+}
+
+/* Logo: the R/N signal line takes the accent colour */
+.logo-line { stroke: var(--c-accent); }
