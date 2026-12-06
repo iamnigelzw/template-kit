@@ -68,7 +68,8 @@ pnpm dlx @wp-playground/cli@latest server --port=9433 --mount=./dist-wp/meridian
 ## Kit Blocks (companion plugin)
 
 `core/wp-plugin/` builds into `dist-wp/kit-blocks/`. Kit components that core blocks can't express become
-its blocks, which the converter emits: `.marquee` → **Logo strip**, `[data-billing-toggle]` → **Pricing
+its blocks, which the converter emits: `.marquee` → **Logo strip** (names, or logo `<img>`s from
+`public/assets/img/` with the client's name as alt text; stored as a path in the theme, `themeImage`), `[data-billing-toggle]` → **Pricing
 switch**, `p[data-price]` → **Price**, `form[data-contact-form]` → **Contact form**. There's also an **Icon**
 block. All of them are dynamic (they save attributes only, `render.php` prints the markup), so changing their
 markup never makes saved content "invalid". The editor script is plain JS on the `wp.*` globals, no build step.
@@ -83,8 +84,16 @@ markup never makes saved content "invalid". The editor script is plain JS on the
   → *Contact form email* (default: admin email). Origin check, honeypot, minimum fill-in time, size limits,
   5 messages an hour per IP (filter `kit_blocks_contact_rate_limit`). No nonce: cached pages would serve
   expired nonces. Without JS it redirects to the `message-sent` / `message-failed` pages.
+- **Saved messages**: every accepted message is saved before it's mailed (dashboard → *Messages*, admins
+  only), so a broken mail setup loses nothing: the visitor still gets a thank-you, the list marks it "not
+  emailed" and the menu counts those not opened yet. Deleted after a year (filter
+  `kit_blocks_contact_keep_days`, 0 = keep), included in Tools → Export/Erase Personal Data, removed when
+  the plugin is deleted. Turn off with `add_filter( 'kit_blocks_contact_store_messages', '__return_false' )`.
 - Kit themes call `add_theme_support( 'kit-blocks', … )`, so the plugin doesn't load its own copy of `core.js`.
-  Under other themes it does (behaviour only: the component CSS still comes from kit themes).
+  Under other themes it loads its own `assets/kit-blocks.js` and `assets/kit-blocks.css`: the blocks' rules
+  from `base.css`/`wp.css`, scoped to each block, with `--kit-*` tokens that follow the theme (text and
+  lines from the text colour, fills from the `base`/`contrast` presets, fonts inherited). Override them in
+  Additional CSS, e.g. `:root { --kit-c-accent: #c2410c; --kit-font-display: Georgia, serif; }`.
 - The version lives in the `kit-blocks.php` header and `KIT_BLOCKS_VERSION` (the build checks they match).
 
 ## Making a new theme

@@ -18,7 +18,8 @@
 				"properties": {
 					"name": { "type": "string" },
 					"imageId": { "type": "number" },
-					"imageUrl": { "type": "string" }
+					"imageUrl": { "type": "string" },
+					"themeImage": { "type": "string" }
 				}
 			}
 		}

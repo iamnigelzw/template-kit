@@ -213,3 +213,35 @@ export function zip(entries) {
   end.writeUInt32LE(centralBuf.length, 12); end.writeUInt32LE(offset, 16)
   return Buffer.concat([...parts, centralBuf, end])
 }
+
+// Rewrite the style rules of CSS (minified or not; no nested rules): `fn(selector, declarations)` returns a replacement rule or ''.
+// Rules inside @media/@supports keep their wrapper; @layer, @keyframes, @font-face and the like are dropped.
+export function mapRules(css, fn) {
+  const walk = text => {
+    let result = ''
+    let i = 0
+    while (i < text.length) {
+      const open = text.indexOf('{', i)
+      if (open < 0) break
+      const head = text.slice(i, open).trim()
+      let depth = 1
+      let j = open + 1
+      while (depth && j < text.length) {
+        if (text[j] === '{') depth++
+        else if (text[j] === '}') depth--
+        j++
+      }
+      const body = text.slice(open + 1, j - 1)
+      if (head.startsWith('@media') || head.startsWith('@supports')) {
+        const inner = walk(body)
+        if (inner) result += `${head}{${inner}}`
+      } else if (!head.startsWith('@')) {
+        result += fn(head, body.split(/;(?![^(]*\))/).map(d => d.trim()).filter(Boolean))
+      }
+      i = j
+    }
+    return result
+  }
+  return walk(css.replace(/\/\*[\s\S]*?\*\//g, ''))
+}
+export const selectorList = selector => selector.split(/,(?![^(]*\))/).map(part => part.trim())

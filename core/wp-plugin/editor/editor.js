@@ -21,6 +21,7 @@
   const ServerSideRender = wp.serverSideRender;
 
   const ICONS = (window.kitBlocks && window.kitBlocks.icons) || [];
+  const THEME_URIS = (window.kitBlocks && window.kitBlocks.themeUris) || [];
   const noMargin = { __nextHasNoMarginBottom: true };
   const sized = { __next40pxDefaultSize: true };
   const plain = { allowedFormats: [], withoutInteractiveFormatting: true };
@@ -46,6 +47,16 @@
   }
 
   // --- Logo strip -------------------------------------------------------------------------------------
+  // A logo from the Media Library (imageUrl), or one the theme ships (themeImage, a path inside the theme:
+  // tried in the theme, then its parent). Without an image that loads, the name shows, as on the site.
+  const hasLogo = item => Boolean(item.imageUrl || item.themeImage);
+  function LogoPreview({ item }) {
+    const sources = item.imageUrl ? [item.imageUrl] : item.themeImage ? THEME_URIS.map(base => base + item.themeImage) : [];
+    const [failed, setFailed] = useState(0);
+    if (failed >= sources.length) return item.name || __('(no name)', 'kit-blocks');
+    return el('img', { src: sources[failed], alt: item.name || '', onError: () => setFailed(failed + 1) });
+  }
+
   registerBlockType('kit/logo-strip', {
     edit({ attributes, setAttributes, isSelected }) {
       const items = attributes.items || [];
@@ -54,8 +65,8 @@
       const move = (i, by) => { const next = items.slice(); const [item] = next.splice(i, 1); next.splice(i + by, 0, item); set(next); };
       return el('div', useBlockProps({ className: 'kit-logo-strip-editor' }),
         el('div', { className: 'marquee' }, el('div', { className: 'marquee-track' },
-          items.length ? items.map((item, i) => el('span', { key: i, className: `marquee-item${item.imageUrl ? ' marquee-logo' : ''}` },
-            item.imageUrl ? el('img', { src: item.imageUrl, alt: item.name || '' }) : (item.name || __('(no name)', 'kit-blocks')),
+          items.length ? items.map((item, i) => el('span', { key: i, className: `marquee-item${hasLogo(item) ? ' marquee-logo' : ''}` },
+            el(LogoPreview, { key: item.imageUrl || item.themeImage || 'name', item }),
           )) : el('span', { className: 'marquee-item' }, __('Add clients below', 'kit-blocks')),
         )),
         isSelected && panel(__('Logos (they scroll on the live site)', 'kit-blocks'),
@@ -64,10 +75,10 @@
             el(MediaUploadCheck, null, el(MediaUpload, {
               allowedTypes: ['image'],
               value: item.imageId,
-              onSelect: media => update(i, { imageId: media.id, imageUrl: media.url }),
-              render: ({ open }) => el(Button, { variant: 'secondary', size: 'compact', onClick: open }, item.imageUrl ? __('Replace logo', 'kit-blocks') : __('Use a logo image', 'kit-blocks')),
+              onSelect: media => update(i, { imageId: media.id, imageUrl: media.url, themeImage: undefined }),
+              render: ({ open }) => el(Button, { variant: 'secondary', size: 'compact', onClick: open }, hasLogo(item) ? __('Replace logo', 'kit-blocks') : __('Use a logo image', 'kit-blocks')),
             })),
-            item.imageUrl && el(Button, { variant: 'tertiary', size: 'compact', onClick: () => update(i, { imageId: undefined, imageUrl: undefined }) }, __('Text only', 'kit-blocks')),
+            hasLogo(item) && el(Button, { variant: 'tertiary', size: 'compact', onClick: () => update(i, { imageId: undefined, imageUrl: undefined, themeImage: undefined }) }, __('Text only', 'kit-blocks')),
             el(Button, { icon: 'arrow-left-alt2', size: 'compact', label: __('Move left', 'kit-blocks'), disabled: i === 0, onClick: () => move(i, -1) }),
             el(Button, { icon: 'arrow-right-alt2', size: 'compact', label: __('Move right', 'kit-blocks'), disabled: i === items.length - 1, onClick: () => move(i, 1) }),
             el(Button, { icon: 'trash', size: 'compact', label: __('Remove', 'kit-blocks'), isDestructive: true, onClick: () => set(items.filter((_, j) => j !== i)) }),

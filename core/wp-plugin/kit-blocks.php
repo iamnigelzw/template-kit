@@ -26,14 +26,36 @@ define( 'KIT_BLOCKS_URL', plugin_dir_url( __FILE__ ) );
 
 require_once KIT_BLOCKS_DIR . 'includes/icons.php';
 require_once KIT_BLOCKS_DIR . 'includes/contact.php';
+require_once KIT_BLOCKS_DIR . 'includes/messages.php';
+
+// The daily clean-up of old messages (messages.php) is scheduled on init; stop it with the plugin
+register_deactivation_hook(
+	__FILE__,
+	static function () {
+		wp_clear_scheduled_hook( 'kit_blocks_prune_messages' );
+	}
+);
 
 /**
  * Kit themes declare add_theme_support( 'kit-blocks' ): they already ship the component CSS and the
  * behaviour script (core.js), so the plugin only adds its blocks. Any other theme gets the plugin's own copy
- * of the script, so the pricing switch, counters and the contact form still work.
+ * of both: assets/kit-blocks.js (pricing switch, counters, reveal, contact form) and assets/kit-blocks.css
+ * (the blocks' styles, following the theme's colours and fonts; see componentCss() in build-plugin.mjs).
  */
 function kit_blocks_theme_supported() {
 	return current_theme_supports( 'kit-blocks' );
+}
+
+/**
+ * The URL of an image the active theme (or its parent) ships, from its path inside the theme
+ * ("assets/img/logos/northwind.svg"), or '' when the theme has no such image.
+ */
+function kit_blocks_theme_image_url( $path ) {
+	$path = is_string( $path ) ? ltrim( $path, '/' ) : '';
+	if ( ! preg_match( '#^[\w-]+(/[\w.-]+)*\.(svg|png|jpe?g|gif|webp|avif)$#i', $path ) || false !== strpos( $path, '..' ) ) {
+		return '';
+	}
+	return is_file( get_theme_file_path( $path ) ) ? get_theme_file_uri( $path ) : '';
 }
 
 add_action(
@@ -42,10 +64,16 @@ add_action(
 		$asset = include KIT_BLOCKS_DIR . 'editor/editor.asset.php';
 		wp_register_script( 'kit-blocks-editor', KIT_BLOCKS_URL . 'editor/editor.js', $asset['dependencies'], $asset['version'], true );
 		wp_set_script_translations( 'kit-blocks-editor', 'kit-blocks' );
-		wp_add_inline_script( 'kit-blocks-editor', 'window.kitBlocks = ' . wp_json_encode( array( 'icons' => kit_blocks_icon_names() ) ) . ';', 'before' );
+		// Icon names for the pickers; the theme's folders, where the editor looks for logos the theme ships
+		$editor_data = array(
+			'icons'     => kit_blocks_icon_names(),
+			'themeUris' => array_values( array_unique( array( trailingslashit( get_stylesheet_directory_uri() ), trailingslashit( get_template_directory_uri() ) ) ) ),
+		);
+		wp_add_inline_script( 'kit-blocks-editor', 'window.kitBlocks = ' . wp_json_encode( $editor_data ) . ';', 'before' );
 		wp_register_style( 'kit-blocks-editor', KIT_BLOCKS_URL . 'editor/editor.css', array(), KIT_BLOCKS_VERSION );
 		wp_register_style( 'kit-blocks-icons', KIT_BLOCKS_URL . 'assets/icons.css', array(), KIT_BLOCKS_VERSION );
 		wp_register_script( 'kit-blocks', KIT_BLOCKS_URL . 'assets/kit-blocks.js', array(), KIT_BLOCKS_VERSION, array( 'strategy' => 'defer' ) );
+		wp_register_style( 'kit-blocks', KIT_BLOCKS_URL . 'assets/kit-blocks.css', array(), KIT_BLOCKS_VERSION );
 
 		foreach ( glob( KIT_BLOCKS_DIR . 'blocks/*/block.json' ) ?: array() as $block ) {
 			register_block_type( dirname( $block ) );
@@ -69,6 +97,10 @@ add_action(
 		if ( is_admin() ) {
 			wp_enqueue_style( 'kit-blocks-editor' );
 			wp_enqueue_style( 'kit-blocks-icons' );
+		}
+		// Component styles, on the site and in the editor canvas, for themes without the kit's CSS
+		if ( ! kit_blocks_theme_supported() ) {
+			wp_enqueue_style( 'kit-blocks' );
 		}
 	}
 );

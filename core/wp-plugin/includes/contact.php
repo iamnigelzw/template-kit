@@ -7,8 +7,9 @@
  *  - Without JavaScript, a normal form post is answered with a 303 redirect: to the "message-sent" or
  *    "message-failed" page when the site has one, otherwise back to the form with ?kit_contact=sent|failed.
  *
- * Mail goes out through wp_mail() (so an SMTP plugin, if any, is used). The visitor's address goes in
- * Reply-To. Messages go to the address under Settings → General → "Contact form email" (default: the site's
+ * Each accepted message is saved first (Messages in the dashboard, see messages.php), then mailed through
+ * wp_mail() (so an SMTP plugin, if any, is used). If mail fails the visitor still gets a thank-you: the
+ * message is in the dashboard, marked as not emailed. The visitor's address goes in Reply-To. Messages go to the address under Settings → General → "Contact form email" (default: the site's
  * admin email), or whatever the kit_blocks_contact_recipient filter returns.
  *
  * Protection: same-site Origin check, honeypot field, a minimum fill-in time, size limits and a rate limit
@@ -56,7 +57,7 @@ add_action(
 					'<input name="kit_blocks_contact_email" type="email" id="kit_blocks_contact_email" value="%1$s" class="regular-text ltr" placeholder="%2$s"><p class="description">%3$s</p>',
 					esc_attr( (string) get_option( 'kit_blocks_contact_email', '' ) ),
 					esc_attr( (string) get_option( 'admin_email' ) ),
-					esc_html__( 'Messages from the contact form go here. Leave empty to use the administration email address.', 'kit-blocks' )
+					esc_html__( 'Messages from the contact form go here, and are also saved under Messages. Leave empty to use the administration email address.', 'kit-blocks' )
 				);
 			},
 			'general'
@@ -230,8 +231,21 @@ function kit_blocks_handle_contact() {
 
 	/* translators: 1: site name, 2: topic, 3: sender's name */
 	$subject = sprintf( __( '%1$s enquiry: %2$s (%3$s)', 'kit-blocks' ), $site, '' !== $topic ? $topic : __( 'General', 'kit-blocks' ), $name );
-	$sent    = wp_mail( $to, $subject, implode( "\n", $lines ), array( 'Reply-To: ' . $email ) );
+	// Saved first (includes/messages.php), so a failing mail setup loses nothing
+	$saved = kit_blocks_store_message( compact( 'name', 'email', 'phone', 'company', 'budget', 'topic', 'message' ), $subject );
+	$error = '';
+	$catch = static function ( $wp_error ) use ( &$error ) {
+		$error = is_wp_error( $wp_error ) ? $wp_error->get_error_message() : '';
+	};
+	add_action( 'wp_mail_failed', $catch );
+	$sent = wp_mail( $to, $subject, implode( "\n", $lines ), array( 'Reply-To: ' . $email ) );
+	remove_action( 'wp_mail_failed', $catch );
+	kit_blocks_message_mail_status( $saved, $sent, $error );
 
+	if ( ! $sent && $saved ) {
+		// The message is safe in the dashboard (Messages), which shows that it wasn't emailed
+		kit_blocks_contact_respond( true, 200, __( 'Thanks, your message has been received. We will reply by email.', 'kit-blocks' ) );
+	}
 	if ( ! $sent ) {
 		/* translators: %s: email address */
 		kit_blocks_contact_respond( false, 500, sprintf( __( 'We could not send your message just now. Please email us at %s.', 'kit-blocks' ), $to ) );

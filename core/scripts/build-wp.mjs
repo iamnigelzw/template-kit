@@ -12,7 +12,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { allThemes, brand, copyDir, copyFonts, core, createRenderer, emptyDir, escapeHtml, kit, loadSections, loadTheme, pageSections, parseFrontMatter, read, tailwind } from './lib.mjs'
+import { allThemes, brand, copyDir, copyFonts, core, createRenderer, emptyDir, escapeHtml, kit, loadSections, loadTheme, mapRules, pageSections, parseFrontMatter, read, selectorList, tailwind } from './lib.mjs'
 import { buildPlugin, pluginSlug } from './build-plugin.mjs'
 import { convertSection, iconCss } from './wp-blocks.mjs'
 
@@ -116,43 +116,6 @@ function bridgeCss({ tokens }) {
   return `:root{--font-body:var(--wp--preset--font-family--body);--font-display:var(--wp--preset--font-family--display);${colors}${radius}${shadow}}\n`
 }
 
-// The editor canvas adds WordPress's default block gap (`:root :where(.is-layout-flow) > *` margins, flex and
-// grid gaps of 24px) even though theme.json leaves blockGap out, so the live site has none of it. Those rules
-// load after kit.css and win, which pushes the kit's grids out of line in the editor. kit-editor.css (editor
-// only) undoes them inside .editor-styles-wrapper, then repeats every margin and gap rule of kit.css with
-// the same prefix so the kit's own spacing wins again, in the same order as on the site.
-// Rewrite the style rules of minified CSS: `fn(selector, declarations)` returns a replacement rule or ''.
-// Rules inside @media/@supports keep their wrapper; @layer, @keyframes, @font-face and the like are dropped.
-function mapRules(css, fn) {
-  const walk = text => {
-    let result = ''
-    let i = 0
-    while (i < text.length) {
-      const open = text.indexOf('{', i)
-      if (open < 0) break
-      const head = text.slice(i, open).trim()
-      let depth = 1
-      let j = open + 1
-      while (depth && j < text.length) {
-        if (text[j] === '{') depth++
-        else if (text[j] === '}') depth--
-        j++
-      }
-      const body = text.slice(open + 1, j - 1)
-      if (head.startsWith('@media') || head.startsWith('@supports')) {
-        const inner = walk(body)
-        if (inner) result += `${head}{${inner}}`
-      } else if (!head.startsWith('@')) {
-        result += fn(head, body.split(/;(?![^(]*\))/).map(d => d.trim()).filter(Boolean))
-      }
-      i = j
-    }
-    return result
-  }
-  return walk(css.replace(/\/\*[\s\S]*?\*\//g, ''))
-}
-const selectorList = selector => selector.split(/,(?![^(]*\))/).map(part => part.trim())
-
 // The "Inverse band" block style adds .is-style-inverse; the kit styles dark bands as .section-inverse (text,
 // cards, stats, steps, quotes...). Repeat every .section-inverse rule for .is-style-inverse so the style works.
 function inverseStyleCss(css) {
@@ -162,6 +125,11 @@ function inverseStyleCss(css) {
   })
 }
 
+// The editor canvas adds WordPress's default block gap (`:root :where(.is-layout-flow) > *` margins, flex and
+// grid gaps of 24px) even though theme.json leaves blockGap out, so the live site has none of it. Those rules
+// load after kit.css and win, which pushes the kit's grids out of line in the editor. kit-editor.css (editor
+// only) undoes them inside .editor-styles-wrapper, then repeats every margin and gap rule of kit.css with
+// the same prefix so the kit's own spacing wins again, in the same order as on the site.
 function editorCss(css) {
   // Spacing, plus position: the editor's block wrapper sets `position: relative` on every block
   const spacing = /^(margin(-(top|bottom|block|block-start|block-end))?|gap|row-gap|position)$/
@@ -194,11 +162,13 @@ function buildPatterns({ theme, themeDir, meta, find }, out, data) {
   const skipped = []
   const built = new Set()
   const needPlugin = []
-  const assetUrl = src => {
+  // Images: the path inside the theme (copied from public/assets/img/), and PHP that prints its URL
+  const themeFile = src => {
     const rel = src.replace(/^\//, '')
-    if (!/^assets\/img\//.test(rel) || !fs.existsSync(path.join(themeDir, 'public', rel))) throw new Error(`image ${src} must be in themes/${theme}/public/assets/img/`)
-    return `<?php echo esc_url( get_theme_file_uri( ${phpString(rel)} ) ); ?>`
+    if (!/^assets\/img\/[\w./-]+$/.test(rel) || rel.includes('..') || !fs.existsSync(path.join(themeDir, 'public', rel))) throw new Error(`image ${src} must be in themes/${theme}/public/assets/img/`)
+    return rel
   }
+  const assetUrl = src => `<?php echo esc_url( get_theme_file_uri( ${phpString(themeFile(src))} ) ); ?>`
   fs.mkdirSync(path.join(out, 'patterns'), { recursive: true })
   fs.mkdirSync(path.join(out, 'patterns-kit'), { recursive: true })
   for (const section of sections.values()) {
@@ -206,7 +176,7 @@ function buildPatterns({ theme, themeDir, meta, find }, out, data) {
     const html = render(section.body, data)
     let result
     try {
-      result = convertSection(html, { url: patternUrl, asset: assetUrl, name: `sections/${section.name}.html`, title: section.title })
+      result = convertSection(html, { url: patternUrl, asset: assetUrl, themeFile, name: `sections/${section.name}.html`, title: section.title })
     } catch (error) {
       throw new Error(`${error.message}\n  (fix the section, or mark it "wp: skip, <reason>" in its front matter)`)
     }

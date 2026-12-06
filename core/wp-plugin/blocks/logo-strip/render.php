@@ -2,6 +2,10 @@
 /**
  * Logo strip: the .marquee component. The items are printed twice; the copy is hidden from screen readers.
  *
+ * An item is a name, or a logo with the name as its alt text: an image from the Media Library (imageId,
+ * imageUrl), or one the theme ships (themeImage, a path inside the theme, as the kit's patterns use). A theme
+ * logo that the active theme doesn't have falls back to the name.
+ *
  * @package kit-blocks
  * @var array $attributes
  */
@@ -15,6 +19,9 @@ foreach ( isset( $attributes['items'] ) && is_array( $attributes['items'] ) ? $a
 	$kit_name = isset( $kit_item['name'] ) ? wp_kses( (string) $kit_item['name'], array() ) : '';
 	$kit_id   = isset( $kit_item['imageId'] ) ? (int) $kit_item['imageId'] : 0;
 	$kit_url  = isset( $kit_item['imageUrl'] ) ? (string) $kit_item['imageUrl'] : '';
+	if ( ! $kit_id && '' === $kit_url && isset( $kit_item['themeImage'] ) ) {
+		$kit_url = kit_blocks_theme_image_url( $kit_item['themeImage'] );
+	}
 	if ( '' !== $kit_name || $kit_id || '' !== $kit_url ) {
 		$kit_items[] = array( $kit_name, $kit_id, $kit_url );
 	}

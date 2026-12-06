@@ -9,8 +9,8 @@
 //   blockquote → core/quote     details → core/details     table → core/table
 //
 // Kit components that need the companion plugin (core/wp-plugin, "Kit Blocks") become its dynamic blocks:
-//   div.marquee → kit/logo-strip     [data-billing-toggle] → kit/billing-toggle     p[data-price] → kit/price
-//   form[data-contact-form] → kit/contact-form
+//   div.marquee → kit/logo-strip (names, or logo <img>s from the theme's assets with the name as alt text)
+//   [data-billing-toggle] → kit/billing-toggle     p[data-price] → kit/price     form[data-contact-form] → kit/contact-form
 // result.kitBlocks lists the ones a section uses, so the theme registers that pattern only with the plugin.
 //
 // Kit behaviour moves to classes, because core blocks can't store data-* attributes. A small script in the
@@ -92,7 +92,10 @@ const cls = (...lists) => [...new Set(lists.flat().filter(Boolean))].join(' ')
 const classAttr = list => (list.length ? ` class="${escAttr(cls(list))}"` : '')
 const withClass = (attrs, list) => (list.length ? { ...attrs, className: cls(list) } : attrs)
 
-export function convertSection(html, { url = href => href, asset = src => src, name = 'section', title = name } = {}) {
+// Options: url(href) and asset(src) give what the markup gets for a link and an image (the build passes PHP
+// that resolves them when the pattern loads); themeFile(src) gives an image's path inside the theme, for
+// blocks that look the file up themselves (the Logo strip's themeImage).
+export function convertSection(html, { url = href => href, asset = src => src, themeFile = src => src.replace(/^\//, ''), name = 'section', title = name } = {}) {
   const icons = new Map() // name → Set of sizes
   const kitBlocks = new Set()
   const where = node => `${name}: ${describe(node)}`
@@ -309,8 +312,15 @@ export function convertSection(html, { url = href => href, asset = src => src, n
     const [track] = kids(node).filter(child => /\bmarquee-track\b/.test(child.attrs.class ?? ''))
     if (!track) throw new Error(`${where(node)}: a marquee needs a .marquee-track`)
     const items = kids(track).map(item => {
-      if (findAll(item, child => child.tag === 'img').length) throw new Error(`${where(item)}: logo images in a marquee aren't converted yet; use names here and add the images in the editor`)
-      return { name: plainText(item).trim() }
+      const images = findAll(item, child => child.tag === 'img')
+      if (!images.length) return { name: plainText(item).trim() }
+      // A logo: one image, named by its alt text (the name the editor shows too), and no other text
+      if (images.length > 1 || plainText(item).trim()) throw new Error(`${where(item)}: a logo is one <img> (its alt text is the client's name) and nothing else`)
+      const [img] = images
+      const name = (img.attrs.alt ?? '').trim()
+      if (!name) throw new Error(`${where(img)}: a logo needs the client's name as alt text`)
+      // A path, not a URL: the block finds the file in the active theme, so a site move keeps its logos
+      return { name, themeImage: themeFile(img.attrs.src) }
     })
     return kitBlock('kit/logo-strip', withClass({ items }, otherClasses(node, 'marquee')))
   }

@@ -1,6 +1,6 @@
 # Template kit: progress and next steps
 
-Last updated: 2026-12-01
+Last updated: 2026-12-06
 
 ## The plan in one paragraph
 
@@ -78,6 +78,29 @@ Later: licence the templates and kit to agencies, ideally bundled with reseller 
     after "Modify"/unlocking the pattern. The Icon block is for new content
 - PHP wasn't linted (no PHP here): the first Playground run is also the syntax check
 
+### Kit Blocks follow-ups (2026-12-06), built, not yet run in WordPress
+- [x] **Component CSS for non-kit themes**: `build-plugin.mjs` → `assets/kit-blocks.css` (~7 KB), the blocks'
+      rules picked from `base.css`/`wp.css` by class, each scoped to its block (`.form.wp-block-kit-contact-form`,
+      `.wp-block-kit-contact-form .input`), tokens renamed `--kit-*` with defaults from currentColor and the
+      `base`/`contrast` presets, fonts inherited, keyframes `kit-marquee`, reveal only on `.kit-reveal`.
+      Loaded on the site and in the editor canvas only when the theme lacks `add_theme_support( 'kit-blocks' )`.
+      The build fails if a rule needs a token without a default or a component's rules disappear
+- [x] **Logo images in the converter**: a marquee item that is one `<img>` (alt = client's name) becomes
+      `{ name, themeImage: "assets/img/…" }`; render.php resolves it with `get_theme_file_uri()` (falls back to
+      the name if the active theme lacks the file), the editor previews it. Meridian still uses names
+- [x] **Saved contact messages** (`includes/messages.php`): private `kit_message` post type, admins only
+      (`manage_options`, filter), saved before `wp_mail()`, mail status + error recorded. If mail fails but the
+      message is saved, the visitor gets "received" (200). Dashboard: Messages list (From, email, excerpt,
+      Emailed, date), read-only view with Reply by email / Trash, menu bubble for unopened failed messages,
+      notice on the list. Daily prune after 365 days, privacy exporter/eraser, privacy policy text,
+      `uninstall.php` deletes messages and the setting
+- `mapRules`/`selectorList` moved to lib.mjs. WordPress theme output verified byte-identical to before
+- Careful: Tailwind scans the whole repo for class names, including build scripts and comments (a literal
+  shadow-size key in build-plugin.mjs added utilities to kit.css)
+- [ ] Run in Playground: Twenty Twenty-Five + the 3 Kit patterns' blocks (look, pricing switch, form); a
+      contact message (Playground can't mail, so it tests the "not emailed" path, the list, bubble and view);
+      a logo with `themeImage`; privacy export/erase; PHP has not been linted
+
 ## Verified in WordPress Playground (2026-12-01)
 Playground has to be started by you (Claude's permission system blocks it), in a separate terminal:
 `pnpm build:wp meridian` then
@@ -140,8 +163,8 @@ Playground has to be started by you (Claude's permission system blocks it), in a
 
 ## Next milestones (WordPress)
 - [x] **M3: companion plugin (`kit-blocks`)**: built, see above; verify in WordPress
-- [ ] Kit Blocks follow-ups: component CSS for non-kit themes (only the behaviour script ships now); logo
-      images from theme assets in the converter; store sent messages (in case mail fails)
+- [x] Kit Blocks follow-ups: component CSS for non-kit themes, logo images from theme assets, saved
+      messages (built 2026-12-06, see above; Playground run pending)
 - [ ] **M4: setup on Aspiral hosting.** WP-CLI `wp kit import` (pages from the "Page: ..." patterns, as the
       Playground blueprint already does; menus, settings from the order);
       provisioning script called from the billing system; LiteSpeed Cache; push updates with WP-CLI
