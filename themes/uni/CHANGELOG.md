@@ -7,6 +7,9 @@
 - Removed the placeholder client list and aligned HTML and WordPress navigation.
 - Added Solutions and Industries dropdowns, direct sector links, photographic service cards
   and scroll effects that respect reduced motion.
+- SEO: search-focused page titles and descriptions, LocalBusiness, Service and BreadcrumbList structured data,
+  descriptive alt text, WebP images with phone-size variants, favicon.ico, a direct WhatsApp link and
+  plain-text footer column labels.
 
 ## 1.0.0 (unreleased)
 

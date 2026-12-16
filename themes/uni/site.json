@@ -7,15 +7,27 @@
   "projectsEmail": "projects@uninetworks.co.za",
   "phone": "+27815013174",
   "phoneDisplay": "+27 81 501 3174",
-  "whatsappUrl": "https://tinyurl.com/4rw87pu3",
+  "whatsappUrl": "https://wa.me/27815013174",
   "whatsappChatUrl": "https://wa.me/27815013174?text=Hi%20UNI%20Networks%21%20I%27d%20like%20to%20discuss%20the%20best%20connectivity%20or%20IT%20solution%20for%20my%20business.%20Can%20you%20help%3F",
   "street": "Casa Toscana House, Parklands Main Road, Parklands, Milnerton",
   "locality": "Cape Town",
   "country": "ZA",
+  "region": "Western Cape",
+  "postalCode": "7441",
   "address": "Casa Toscana House, Parklands Main Road, Parklands, Milnerton, 7441, Cape Town, Western Cape, South Africa",
   "hours": "Mon to Fri, 8:00 to 17:00",
+  "openingHours": [
+    {
+      "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00",
+      "closes": "17:00"
+    }
+  ],
   "tagline": "Your business, connected.",
   "description": "Enterprise connectivity, managed IT, security and infrastructure solutions for businesses across South Africa. Connect, build and scale with UNI Networks.",
+  "schemaType": "LocalBusiness",
+  "areaServed": "South Africa",
+  "foundingDate": "2017",
   "ogTitle": "UNI Networks | Business connectivity and managed IT",
   "ogImage": "/og-image.png",
   "ogImageAlt": "UNI Networks: connectivity, managed IT and security",

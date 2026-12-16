@@ -201,10 +201,11 @@ export function convertSection(html, { url = href => href, asset = src => src, t
   }
   const isButton = node => !isText(node) && node.tag === 'a' && /\bbtn\b/.test(node.attrs.class ?? '')
 
+  // srcset/sizes are dropped: a core/image block holds one src (WordPress adds srcset only for media-library images)
   function image(img, frame) {
-    for (const attr of Object.keys(img.attrs)) if (!['src', 'alt', 'width', 'height', 'loading', 'fetchpriority', 'decoding', 'class'].includes(attr)) throw new Error(`${where(img)}: unsupported attribute ${attr}`)
+    for (const attr of Object.keys(img.attrs)) if (!['src', 'srcset', 'sizes', 'alt', 'width', 'height', 'loading', 'fetchpriority', 'decoding', 'class'].includes(attr)) throw new Error(`${where(img)}: unsupported attribute ${attr}`)
     if (!('alt' in img.attrs)) throw new Error(`${where(img)}: needs alt text`)
-    const list = cls(frame ? classesOf(frame) : [], classesOf(img, ['src', 'alt', 'width', 'height', 'loading', 'fetchpriority', 'decoding'])).split(' ').filter(Boolean)
+    const list = cls(frame ? classesOf(frame) : [], classesOf(img, ['src', 'srcset', 'sizes', 'alt', 'width', 'height', 'loading', 'fetchpriority', 'decoding'])).split(' ').filter(Boolean)
     const caption = frame && kids(frame).find(child => child.tag === 'figcaption')
     if (caption && Object.keys(caption.attrs).length) throw new Error(`${where(caption)}: a caption can't carry attributes in WordPress (style it as ".parent figcaption")`)
     const captionHtml = caption ? `<figcaption class="wp-element-caption">${richText(caption.children, where(caption))}</figcaption>` : ''

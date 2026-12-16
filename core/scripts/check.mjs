@@ -2,7 +2,7 @@
 //   node core/scripts/check.mjs            check every built theme
 //   node core/scripts/check.mjs meridian   check one
 //  - every internal link, form action and #anchor resolves to a page and an existing id
-//  - every referenced asset exists (HTML and CSS)
+//  - every referenced asset exists (HTML, srcset and CSS)
 //  - no inline <script>, inline event handlers, style="" or javascript: URLs (the CSP blocks them)
 //  - every <img> has alt, every page has one <h1> and a <title>, ids are unique per page
 import fs from 'node:fs'
@@ -46,6 +46,11 @@ for (const theme of themes) {
       const target = pageFor(route)
       if (!html[target]) { fail(page, `${attr} to missing page ${route}`); continue }
       if (anchor && !ids[target].includes(anchor)) fail(page, `link to ${url}: no id="${anchor}" on ${route}`)
+    }
+    for (const [, list] of doc.matchAll(/\s(?:srcset|imagesrcset)="([^"]+)"/g)) {
+      for (const url of list.split(',').map(entry => entry.trim().split(/\s+/)[0])) {
+        if (url.startsWith('/') && !fs.existsSync(path.join(dist, url))) fail(page, `missing srcset file ${url}`)
+      }
     }
   }
 

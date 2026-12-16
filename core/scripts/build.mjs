@@ -9,6 +9,9 @@
 //
 // Template syntax (pages, partials and core/layouts/base.html):
 //   ---front matter---   title, description, path, preload, noindex, bodyClass, sections
+//                        preloadSrcset, preloadSizes   responsive preload to match an <img srcset> (optional)
+//                        crumb, parent                 short page name and parent path: BreadcrumbList schema
+//                        service                       service name: Service schema (provider = the site)
 //   sections: a, b, c    the page body is the header, sections/a.html, b.html, c.html in <main>, then the footer
 //   {{> name}}           insert partials/name.html (rendered with the same data)
 //   {{icon name [size] [class="x"]}}   inline Lucide icon from icons/name.svg (default 24px)
@@ -16,6 +19,7 @@
 //   {{key}}              value from the page front matter or site.json, HTML-escaped
 //   {{{key}}}            the same value, inserted raw (only for HTML the build itself produces)
 
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -30,6 +34,61 @@ function fingerprint(file, ext) {
   const name = `main.${hash(read(file))}.${ext}`
   fs.renameSync(file, path.join(path.dirname(file), name))
   return `/assets/${ext}/${name}`
+}
+
+// Last change to any of the files, from git (YYYY-MM-DD); today if a file has uncommitted edits; '' without git.
+function lastChanged(files) {
+  try {
+    const opts = { cwd: kit, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }
+    if (execFileSync('git', ['status', '--porcelain', '--', ...files], opts).trim()) return new Date().toISOString().slice(0, 10)
+    return execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], opts).trim()
+  } catch { return '' }
+}
+
+// JSON-LD for one page: the business on the home page, BreadcrumbList and Service where the front matter asks.
+function structuredData(site, page, pageUrl, crumbs, logo) {
+  const id = `${site.url}/#organization`
+  const graph = []
+  if (page.path === '/') {
+    const hours = site.openingHours ?? []
+    graph.push({
+      '@type': site.schemaType ?? 'Organization',
+      '@id': id,
+      name: site.name,
+      legalName: site.legalName,
+      description: site.description,
+      url: site.url,
+      logo,
+      image: logo,
+      email: site.email,
+      telephone: site.phone,
+      address: site.locality ? {
+        '@type': 'PostalAddress', streetAddress: site.street, addressLocality: site.locality,
+        addressRegion: site.region, postalCode: site.postalCode, addressCountry: site.country,
+      } : undefined,
+      geo: site.geo ? { '@type': 'GeoCoordinates', latitude: site.geo.latitude, longitude: site.geo.longitude } : undefined,
+      openingHoursSpecification: hours.length ? hours.map(h => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })) : undefined,
+      areaServed: site.areaServed,
+      foundingDate: site.foundingDate,
+      sameAs: site.social && Object.keys(site.social).length ? Object.values(site.social) : undefined,
+    })
+  }
+  if (page.crumb && page.path !== '/') {
+    const trail = [{ name: crumbs.get('/') ?? 'Home', url: site.url }]
+    if (page.parent && crumbs.has(page.parent)) trail.push({ name: crumbs.get(page.parent), url: site.url + page.parent })
+    trail.push({ name: page.crumb, url: pageUrl })
+    graph.push({ '@type': 'BreadcrumbList', itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })) })
+  }
+  if (page.service) {
+    graph.push({
+      '@type': 'Service', name: page.service, serviceType: page.service, description: page.description, url: pageUrl,
+      provider: { '@type': site.schemaType ?? 'Organization', '@id': id, name: site.name, url: site.url },
+      areaServed: site.areaServed,
+    })
+  }
+  if (!graph.length) return ''
+  const json = graph.length === 1 ? { '@context': 'https://schema.org', ...graph[0] } : { '@context': 'https://schema.org', '@graph': graph }
+  return `<script type="application/ld+json">${JSON.stringify(json).replace(/</g, '\\u003c')}</script>`
 }
 
 // A PHP expression that evaluates to the given JSON value (single-quoted, so nothing is interpolated).
@@ -83,7 +142,15 @@ export function buildTheme(theme) {
   const sitemap = []
   let pageCount = 0
   const pagesDir = path.join(themeDir, 'pages')
-  for (const file of fs.readdirSync(pagesDir).filter(name => name.endsWith('.html'))) {
+  const pageFiles = fs.readdirSync(pagesDir).filter(name => name.endsWith('.html'))
+  // Short page names by path, for breadcrumb trails that name a parent page
+  const crumbs = new Map()
+  for (const file of pageFiles) {
+    const { data } = parseFrontMatter(path.join(pagesDir, file))
+    if (data.path && data.crumb) crumbs.set(data.path, data.crumb)
+  }
+  const logo = has('app-icon-512.png') ? `${site.url}/app-icon-512.png` : undefined
+  for (const file of pageFiles) {
     const { data: page, body: pageBody } = parseFrontMatter(path.join(pagesDir, file))
     // A page either lists its sections (header, the sections inside <main>, footer) or has its own body
     const names = pageSections(page, sections, file)
@@ -118,19 +185,8 @@ export function buildTheme(theme) {
         '<meta name="twitter:card" content="summary_large_image">',
         `<meta name="twitter:image" content="${escapeHtml(site.url + ogImage)}">`,
       ].join('\n  ') : '<meta name="twitter:card" content="summary">',
-      preloadImage: page.preload ? `<link rel="preload" href="${escapeHtml(page.preload)}" as="image" fetchpriority="high">` : '',
-      jsonLd: page.path === '/' ? `<script type="application/ld+json">${JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': site.schemaType ?? 'Organization',
-        name: site.name,
-        legalName: site.legalName,
-        url: site.url,
-        logo: has('app-icon-512.png') ? `${site.url}/app-icon-512.png` : undefined,
-        email: site.email,
-        telephone: site.phone,
-        address: site.locality ? { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: site.locality, addressCountry: site.country } : undefined,
-        sameAs: site.social ? Object.values(site.social) : undefined,
-      }).replace(/</g, '\\u003c')}</script>` : '',
+      preloadImage: page.preload ? `<link rel="preload" href="${escapeHtml(page.preload)}"${page.preloadSrcset ? ` imagesrcset="${escapeHtml(page.preloadSrcset)}" imagesizes="${escapeHtml(page.preloadSizes ?? '100vw')}"` : ''} as="image" fetchpriority="high">` : '',
+      jsonLd: page.noindex ? '' : structuredData(site, page, pageUrl, crumbs, logo),
     }
     data.content = render(body, data)
     const html = render(layout, data)
@@ -138,16 +194,18 @@ export function buildTheme(theme) {
     if (leftover) throw new Error(`${file}: unresolved template tag ${leftover[0]}`)
     fs.writeFileSync(path.join(dist, file), html)
     pageCount++
-    if (page.path && !page.noindex) sitemap.push(page)
+    if (page.path && !page.noindex) {
+      const sources = [path.join(pagesDir, file), ...names.map(name => path.join(themeDir, 'sections', `${name}.html`))]
+      sitemap.push({ ...page, lastmod: lastChanged(sources.map(file => path.relative(kit, file))) })
+    }
   }
 
   // Generated files that depend on site.json
-  const today = new Date().toISOString().slice(0, 10)
   const order = page => (page.path === '/' ? '' : page.path)
   sitemap.sort((a, b) => order(a).localeCompare(order(b)))
   fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemap.map(page => `  <url><loc>${site.url}${page.path === '/' ? '' : page.path}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${sitemap.map(page => `  <url><loc>${site.url}${page.path === '/' ? '' : page.path}</loc>${page.lastmod ? `<lastmod>${page.lastmod}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `)
   fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`)
