@@ -231,7 +231,7 @@ export function buildWpTheme(theme) {
     // The theme's author is the brand, not the demo business in site.json
     author: brand.name,
     authorUrl: brand.url,
-    testedUpTo: meta.wp?.testedUpTo ?? '7.1',
+    testedUpTo: meta.wp?.testedUpTo ?? '7.2',
     ...site,
     // The theme's own page, not the demo business's url from site.json (Theme Check wants a real theme URI)
     themeUri: meta.wp?.themeUri ?? brand.url,
