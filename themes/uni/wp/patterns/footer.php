@@ -27,8 +27,8 @@
 <p class="footer-detail kit-icon-before kit-icon-phone kit-icon-s17"><a href="tel:{{phone}}">{{phoneDisplay}}</a></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"footer-detail kit-icon-before kit-icon-message-circle kit-icon-s17"} -->
-<p class="footer-detail kit-icon-before kit-icon-message-circle kit-icon-s17"><a href="{{whatsappUrl}}" aria-label="WhatsApp {{phoneDisplay}}">{{phoneDisplay}}</a></p>
+<!-- wp:paragraph {"className":"footer-detail kit-icon-before kit-icon-whatsapp kit-icon-s18"} -->
+<p class="footer-detail kit-icon-before kit-icon-whatsapp kit-icon-s18"><a href="{{whatsappUrl}}" aria-label="WhatsApp {{phoneDisplay}}">{{phoneDisplay}}</a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"footer-detail office-address kit-icon-before kit-icon-map-pin kit-icon-s17"} -->

@@ -14,7 +14,13 @@
   glowing nodes, used in service tiles, solution cards and menus; WordPress shows them in full colour.
   Icon colours use only the brand palette: Navy #0B1E3D, UNI Blue #0963DF and Electric Cyan #00D4FF.
 - The contact invitation now shows the paper-cut Cape Town waterfront in UNI blues instead of the glass-cube render,
-  and its WhatsApp button uses the WhatsApp mark in WhatsApp green (icons/whatsapp.svg).
+  and its WhatsApp button uses the WhatsApp mark in WhatsApp green (icons/whatsapp.svg). The footer WhatsApp line uses the same mark.
+- SEO copy pass against the live uninetworks.co.za: page titles, descriptions and service copy now use the client's
+  search terms (data cabling, structured cabling, fibre optic and data centre cabling, network audits, CCTV installation,
+  IP telephony, remote monitoring). One name per service across menu, industries and contact form; no repeated slogan;
+  service steps written as what UNI does. Legal name UNI Networks (Pty) Ltd, local address order.
+- Privacy policy and terms are final text: draft notices removed, the form's actual fields listed, POPIA security,
+  Information Officer and Information Regulator details added, and South African governing law.
 
 ## 1.0.0 (unreleased)
 

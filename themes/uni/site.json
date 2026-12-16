@@ -1,7 +1,7 @@
 {
   "name": "UNI Networks",
   "shortName": "UNI",
-  "legalName": "UNI Networks",
+  "legalName": "UNI Networks (Pty) Ltd",
   "url": "https://uninetworks.co.za",
   "email": "info@uninetworks.co.za",
   "projectsEmail": "projects@uninetworks.co.za",
@@ -14,7 +14,7 @@
   "country": "ZA",
   "region": "Western Cape",
   "postalCode": "7441",
-  "address": "Casa Toscana House, Parklands Main Road, Parklands, Milnerton, 7441, Cape Town, Western Cape, South Africa",
+  "address": "Casa Toscana House, Parklands Main Road, Parklands, Milnerton, Cape Town, 7441",
   "mapUrl": "https://www.google.com/maps/search/?api=1&query=Casa+Toscana+House%2C+Parklands+Main+Road%2C+Parklands%2C+Cape+Town+7441",
   "hours": "Mon to Fri, 8:00 to 17:00",
   "openingHours": [
@@ -25,7 +25,7 @@
     }
   ],
   "tagline": "Your business, connected.",
-  "description": "Enterprise connectivity, managed IT, security and infrastructure solutions for businesses across South Africa. Connect, build and scale with UNI Networks.",
+  "description": "Structured data cabling, fibre optic installation, Wi-Fi, CCTV, VoIP and managed IT for businesses, estates and industrial sites. Designed, installed and supported by one Cape Town team.",
   "schemaType": "LocalBusiness",
   "areaServed": "South Africa",
   "foundingDate": "2017",
@@ -42,7 +42,7 @@
   "social": {},
   "contact": {
     "page": "/contact",
-    "topics": ["Connectivity", "Network infrastructure", "CCTV and security", "VoIP and communications", "Managed IT services", "IT consulting and projects", "Other"],
+    "topics": ["Connectivity", "Network infrastructure and cabling", "CCTV & security", "Voice & VoIP", "Managed IT", "IT consulting", "Other"],
     "rateLimit": 5
   }
 }
