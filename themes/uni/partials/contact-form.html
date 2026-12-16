@@ -16,24 +16,12 @@
     </div>
     <div class="field">
       <label for="cf-phone">Phone <span class="optional">(optional)</span></label>
-      <input class="input" id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+      <input class="input" id="cf-phone" name="phone" type="tel" autocomplete="tel" placeholder="+27" maxlength="40">
     </div>
   </div>
-  <div class="form-row">
-    <div class="field">
-      <label for="cf-topic">What do you need?</label>
-      <select class="select" id="cf-topic" name="topic">{{{topicOptions}}}</select>
-    </div>
-    <div class="field">
-      <label for="cf-budget">Budget <span class="optional">(optional)</span></label>
-      <select class="select" id="cf-budget" name="budget">
-        <option value="">Not sure yet</option>
-        <option>Under R50 000</option>
-        <option>R50 000 to R250 000</option>
-        <option>R250 000 to R1 million</option>
-        <option>R1 million or more</option>
-      </select>
-    </div>
+  <div class="field">
+    <label for="cf-topic">What do you need?</label>
+    <select class="select" id="cf-topic" name="topic">{{{topicOptions}}}</select>
   </div>
   <div class="field">
     <label for="cf-message">Tell us what you need</label>

@@ -1,0 +1,28 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 480" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="line">
+      <stop stop-color="#00d4ff" stop-opacity="0"/>
+      <stop offset=".28" stop-color="#56e5ff"/>
+      <stop offset=".74" stop-color="#fff"/>
+      <stop offset="1" stop-color="#00d4ff"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="white"/><stop offset=".22" stop-color="#5efaff"/>
+      <stop offset="1" stop-color="#00bbff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="node">
+      <circle r="23" fill="url(#glow)"/>
+      <circle r="5" fill="white"/>
+      <circle r="15" fill="none" stroke="white" stroke-opacity=".55"/>
+    </g>
+    <path id="route" d="M0 375Q142 178 254 298Q430 12 604 214Q743 27 879 126"/>
+  </defs>
+  <g fill="none" stroke="url(#line)">
+    <use href="#route" stroke-width="6" opacity=".18"/>
+    <use href="#route" stroke-width="1.6"/>
+    <path d="M0 415Q154 241 254 298Q450 180 493 386Q511 202 604 214Q760 110 880 310M254 298Q400 242 493 386Q647 202 870 331" opacity=".65"/>
+  </g>
+  <use href="#node" x="254" y="298"/>
+  <use href="#node" x="604" y="214"/>
+  <use href="#node" x="493" y="386"/>
+</svg>

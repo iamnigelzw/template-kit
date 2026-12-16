@@ -3,33 +3,36 @@
     <div class="footer-top">
       <div class="footer-brand">
         <a class="brand" href="/"><img src="/assets/img/logo-inverse.png" alt="{{name}}" width="330" height="104" loading="lazy"></a>
-        <p>Business connectivity and managed IT.<br>Cape Town, South Africa.</p>
+        <p class="footer-email"><a href="mailto:{{email}}">{{email}}</a></p>
+        <p class="footer-detail">{{icon mail 17}}<a href="mailto:{{projectsEmail}}">{{projectsEmail}}</a></p>
+        <p class="footer-detail">{{icon phone 17}}<a href="tel:{{phone}}">{{phoneDisplay}}</a><a href="{{whatsappUrl}}">WhatsApp</a></p>
+        <p class="footer-detail office-address">{{icon map-pin 17}}{{address}}</p>
+        <p class="footer-detail">{{icon clock 17}}{{hours}}</p>
+      </div>
+      <div class="footer-col">
+        <h2>Solutions</h2>
+        <a href="/connectivity">Connectivity</a>
+        <a href="/managed-it">Managed IT</a>
+        <a href="/security">CCTV &amp; security</a>
+        <a href="/network-infrastructure">Infrastructure</a>
+        <a href="/voice">Voice &amp; VoIP</a>
+        <a href="/consulting">IT consulting</a>
       </div>
       <div class="footer-col">
         <h2>Explore</h2>
-        <a href="/solutions">Solutions</a>
-        <a href="/industries">Industries</a>
         <a href="/about">About us</a>
+        <a href="/industries">Industries</a>
+        <a href="/solutions">All solutions</a>
         <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms of use</a>
       </div>
-      <div class="footer-col">
-        <h2>Get in touch</h2>
-        <a href="mailto:{{email}}">{{email}}</a>
-        <a href="mailto:{{email}}?subject=Callback%20request">Request a callback</a>
-        <p class="footer-location">{{icon map-pin 14}}<span>{{address}}</span></p>
-      </div>
-      <div class="footer-note">
-        <span class="footer-check">{{icon check 16}}</span>
-        <p>South African owned.<br><strong>Here for the long run.</strong></p>
-      </div>
+      <p class="footer-up"><a href="#main">Back to top</a></p>
     </div>
     <div class="footer-bottom">
-      <span>&copy; {{year}} <a href="{{copyrightUrl}}">{{copyright}}</a>. All rights reserved.</span>
-      <nav aria-label="Legal">
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="#main">Back to top</a>
-      </nav>
+      <p>&copy; {{year}} <a href="{{copyrightUrl}}">{{copyright}}</a>. All rights reserved.</p>
+      <p class="footer-credit">Designed and built by <a href="https://aspiral.co.zw">Aspiral</a></p>
     </div>
   </div>
+  <p class="whatsapp-fab"><a href="{{whatsappChatUrl}}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></p>
 </footer>

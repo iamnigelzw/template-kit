@@ -4,15 +4,65 @@
     <nav id="main-nav" class="main-nav" aria-label="Main navigation">
       <ul class="nav-list">
         <li><a href="/"{{current /}}>Home</a></li>
-        <li><a href="/solutions"{{current /solutions}}>Solutions</a></li>
-        <li><a href="/industries"{{current /industries}}>Industries</a></li>
+        <li>
+          <details class="nav-dropdown" name="uni-navigation">
+            <summary>Solutions {{icon chevron-down 15}}</summary>
+            <div class="nav-dropdown-menu solutions-menu">
+              <a href="/connectivity"{{current /connectivity}}>
+                {{icon wifi 20}} Connectivity<span>Fibre, WAN and backup links</span>
+              </a>
+              <a href="/managed-it"{{current /managed-it}}>
+                {{icon monitor 20}} Managed IT<span>Support and device care</span>
+              </a>
+              <a href="/network-infrastructure"{{current /network-infrastructure}}>
+                {{icon network 20}} Network infrastructure<span>Cabling, switching and Wi-Fi</span>
+              </a>
+              <a href="/security"{{current /security}}>
+                {{icon camera 20}} CCTV &amp; security<span>Surveillance and access control</span>
+              </a>
+              <a href="/voice"{{current /voice}}>
+                {{icon phone 20}} Voice &amp; VoIP<span>Business calls and routing</span>
+              </a>
+              <a href="/consulting"{{current /consulting}}>
+                {{icon layers 20}} IT consulting<span>Planning and project delivery</span>
+              </a>
+              <a class="menu-overview" href="/solutions"{{current /solutions}}>View all solutions {{icon arrow-right 17}}</a>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="nav-dropdown" name="uni-navigation">
+            <summary>Industries {{icon chevron-down 15}}</summary>
+            <div class="nav-dropdown-menu industries-menu">
+              <a href="/industries#business">
+                {{icon briefcase-business 20}} Business
+              </a>
+              <a href="/industries#industrial">
+                {{icon factory 20}} Industrial
+              </a>
+              <a href="/industries#public-sector">
+                {{icon landmark 20}} Public sector
+              </a>
+              <a href="/industries#residential">
+                {{icon house 20}} Residential estates
+              </a>
+              <a class="menu-overview" href="/industries"{{current /industries}}>View all industries {{icon arrow-right 17}}</a>
+            </div>
+          </details>
+        </li>
         <li><a href="/about"{{current /about}}>About us</a></li>
       </ul>
-      <a class="btn btn-lg nav-mobile-cta" href="/contact">Get in touch {{icon arrow-up-right 18}}</a>
+      <div class="mobile-contact">
+        <a class="btn btn-accent nav-mobile-cta" href="/contact">Get in touch {{icon arrow-up-right 18}}</a>
+        <a class="mobile-email" href="mailto:{{email}}">{{icon mail 17}} {{email}}</a>
+      </div>
     </nav>
     <div class="header-actions">
       <a class="btn" href="/contact">Get in touch {{icon arrow-up-right 17}}</a>
-      <button type="button" class="menu-toggle" data-menu-toggle aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+      <button type="button" class="menu-toggle" data-menu-toggle aria-labelledby="menu-label" aria-expanded="false" aria-controls="main-nav">
+        <b id="menu-label"><b class="menu-label">Menu</b><b class="close-label">Close</b></b>
+        <i class="menu-bars" aria-hidden="true"></i>
+      </button>
     </div>
   </div>
 </header>

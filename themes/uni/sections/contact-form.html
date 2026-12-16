@@ -7,10 +7,11 @@ category: contact
     <div class="contact-panel">
       <h2 class="visually-hidden">Contact details</h2>
       <ul class="contact-list">
-        <li><span class="contact-label">Email</span><a href="mailto:{{email}}">{{email}}</a></li>
-        <li><span class="contact-label">Callback</span><a href="mailto:{{email}}?subject=Callback%20request">Request a callback</a></li>
-        <li><span class="contact-label">Based in</span><p>{{address}}</p></li>
-        <li><span class="contact-label">Hours</span><p>{{hours}}</p></li>
+        <li><span class="uni-icon">{{icon briefcase-business 19}}</span><span class="contact-label">Project enquiries</span><a href="mailto:{{projectsEmail}}">{{projectsEmail}}</a></li>
+        <li><span class="uni-icon">{{icon mail 19}}</span><span class="contact-label">General enquiries</span><a href="mailto:{{email}}">{{email}}</a></li>
+        <li><span class="uni-icon">{{icon phone 19}}</span><span class="contact-label">Call or WhatsApp</span><p class="phone-links"><a href="tel:{{phone}}">{{phoneDisplay}}</a><a href="{{whatsappUrl}}">{{icon message-circle 18}} WhatsApp</a></p></li>
+        <li><span class="uni-icon">{{icon map-pin 19}}</span><span class="contact-label">Office address</span><p>{{address}}</p></li>
+        <li><span class="uni-icon">{{icon clock 19}}</span><span class="contact-label">Hours</span><p>{{hours}}</p></li>
       </ul>
       <div class="card">
         <span class="card-icon">{{icon headset 22}}</span>
