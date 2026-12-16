@@ -16,7 +16,7 @@
 <div class="wp-block-group footer-brand"><!-- wp:site-title {"level":0,"className":"brand"} /-->
 
 <!-- wp:paragraph -->
-<p>Connect with purpose.<br>Build with confidence. Scale what’s next.</p>
+<p>Business connectivity and managed IT.<br>Cape Town, South Africa.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -26,7 +26,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><a href="/#solutions">Solutions</a><br><a href="/#industries">Sectors</a><br><a href="/#about">Why UNI</a><br><a href="/contact">Contact</a></p>
+<p><a href="/solutions">Solutions</a><br><a href="/industries">Industries</a><br><a href="/about">About us</a><br><a href="/contact">Contact</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
