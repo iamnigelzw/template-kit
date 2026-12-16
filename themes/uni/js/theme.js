@@ -67,3 +67,39 @@ if (uniToggle && uniNav) {
     }
   });
 }
+
+// WordPress menu: custom links don't get aria-current, so mark the current page as the HTML build does.
+document.querySelectorAll('.main-nav a.wp-block-navigation-item__content[href]').forEach(link => {
+  const url = new URL(link.href, location.href);
+  if (url.origin === location.origin && !url.hash && url.pathname.replace(/\/$/, '') === location.pathname.replace(/\/$/, '')) {
+    link.setAttribute('aria-current', 'page');
+  }
+});
+
+// WordPress's overlay keeps every submenu open and ignores their toggles. Fold them like the HTML build's
+// menu instead: one group open at a time, the whole row toggles. Desktop dropdowns keep WordPress's behaviour.
+document.addEventListener('click', event => {
+  const toggle = event.target.closest?.('.main-nav .is-menu-open .wp-block-navigation__submenu-icon');
+  if (!toggle) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  const item = toggle.closest('.has-child');
+  const open = !item.classList.contains('uni-open');
+  item.parentElement.querySelectorAll(':scope > .uni-open').forEach(other => {
+    other.classList.remove('uni-open');
+    other.querySelector(':scope > .wp-block-navigation__submenu-icon')?.setAttribute('aria-expanded', 'false');
+  });
+  item.classList.toggle('uni-open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+}, true);
+// Each time the overlay opens: groups folded, focus on Close
+document.querySelectorAll('.main-nav .wp-block-navigation__responsive-container-open').forEach(button => {
+  button.addEventListener('click', () => requestAnimationFrame(() => {
+    document.querySelectorAll('.main-nav .is-menu-open .has-child').forEach(item => {
+      item.classList.remove('uni-open');
+      item.querySelector(':scope > .wp-block-navigation__submenu-icon')?.setAttribute('aria-expanded', 'false');
+    });
+    // Focus stays on the menu button, as in the HTML build (WordPress focuses the first link): here that is Close
+    setTimeout(() => button.closest('.main-nav')?.querySelector('.is-menu-open .wp-block-navigation__responsive-container-close')?.focus(), 60);
+  }));
+});
