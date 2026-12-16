@@ -28,7 +28,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"footer-detail kit-icon-before kit-icon-message-circle kit-icon-s17"} -->
-<p class="footer-detail kit-icon-before kit-icon-message-circle kit-icon-s17"><a href="{{whatsappUrl}}">Chat on WhatsApp</a></p>
+<p class="footer-detail kit-icon-before kit-icon-message-circle kit-icon-s17"><a href="{{whatsappUrl}}" aria-label="WhatsApp {{phoneDisplay}}">{{phoneDisplay}}</a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"footer-detail office-address kit-icon-before kit-icon-map-pin kit-icon-s17"} -->

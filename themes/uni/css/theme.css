@@ -5,7 +5,7 @@
   --header-h: 84px;
   --section-y: clamp(60px, 6.5vw, 104px);
   --uni-blue: #0963df;
-  --uni-cyan: #17b4ea;
+  --uni-cyan: #00d4ff;
 }
 h1, h2, h3, .h1, .h2 { letter-spacing: -.052em; font-weight: 600; line-height: 1.06; }
 .h2 { font-size: clamp(2.25rem, 4.2vw, 4rem); }
@@ -208,8 +208,8 @@ h1 em { font-style: normal; color: var(--uni-blue); }
 }
 .uni-icon > .icon { width: 62%; height: 62%; }
 /* UNI brand icons (icons/uni-*.svg) carry their own colours; on dark grounds the navy end of the gradient lifts */
-:is(.offerings .solution-icon, .site-footer) .ug1 { stop-color: #2f80f3; }
-:is(.offerings .solution-icon, .site-footer) .ug2 { stop-color: #1f9cf6; }
+:is(.offerings .solution-icon, .site-footer) .ug1 { stop-color: #0963df; }
+:is(.offerings .solution-icon, .site-footer) .ug2 { stop-color: #059df0; }
 /* WordPress draws icons as one-colour masks; brand icons are drawn as images so their colours survive */
 .kit-icon[class*="kit-icon-uni-"]::before { background: var(--kit-icon) center / contain no-repeat; -webkit-mask: none; mask: none; }
 .uni-icon.kit-icon { --kit-icon-size: 38px; }
@@ -264,6 +264,8 @@ h1 em { font-style: normal; color: var(--uni-blue); }
 .invitation-actions :is(.btn,.wp-block-button__link) { min-height: 54px; gap: 12px; }
 .invitation-actions :is(.btn,.wp-block-button) { --btn-bg: var(--uni-blue); --btn-ink: white; --btn-bg-hover: #074cb3; }
 .invitation-actions :is(.btn-ghost,.is-style-ghost) { --btn-border: #9aafc6; --btn-bg: white; --btn-ink: #0b1e3d; --btn-bg-hover: #edf6ff; }
+.invitation-actions .icon-whatsapp { color: #16bd60; }
+.invitation-actions .kit-icon-whatsapp::before { background-color: #16bd60; }
 @media (max-width: 940px) {
   .invitation-actions :is(.btn,.wp-block-button__link) { padding-inline: 16px; gap: 8px; min-height: 48px; font-size: .875rem; }
 }
