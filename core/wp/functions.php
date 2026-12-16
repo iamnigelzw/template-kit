@@ -28,6 +28,17 @@ add_action(
 );
 
 /*
+ * Pages open in the editors with their template around them (header and footer), so editing a page looks
+ * like the site. A user's own choice ("Show template" off) still wins.
+ */
+add_action(
+	'init',
+	static function () {
+		add_post_type_support( 'page', 'editor', array( 'default-mode' => 'template-locked' ) );
+	}
+);
+
+/*
  * Patterns that use Kit Blocks (logo strip, pricing switch, contact form) live in patterns-kit/ and are
  * registered only while the plugin is active; without it the pages simply leave those sections out.
  */

@@ -345,7 +345,9 @@ $prefix = get_stylesheet() . '/page-';
 foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $pattern ) {
 	if ( 0 !== strpos( $pattern['name'], $prefix ) ) continue;
 	$slug = substr( $pattern['name'], strlen( $prefix ) );
-	$id   = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => $slug, 'post_title' => preg_replace( '/^Page: /', '', $pattern['title'] ), 'post_content' => '<!-- wp:pattern {"slug":"' . $pattern['name'] . '"} /-->' ) );
+	// The pattern's blocks, not a reference to it: the Site Editor's previews don't expand pattern references
+	$content = serialize_blocks( resolve_pattern_blocks( parse_blocks( $pattern['content'] ) ) );
+	$id   = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => $slug, 'post_title' => preg_replace( '/^Page: /', '', $pattern['title'] ), 'post_content' => wp_slash( $content ) ) );
 	update_post_meta( $id, '_wp_page_template', 'page-landing' );
 	if ( 'home' === $slug ) { update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $id ); }
 }
