@@ -10,6 +10,8 @@
 - SEO: search-focused page titles and descriptions, LocalBusiness, Service and BreadcrumbList structured data,
   descriptive alt text, WebP images with phone-size variants, favicon.ico, a direct WhatsApp link and
   plain-text footer column labels.
+- UNI brand icon set (icons/uni-*.svg) drawn from the logo: navy-to-cyan forms, white circuit traces and
+  glowing nodes, used in service tiles, solution cards and menus; WordPress shows them in full colour.
 
 ## 1.0.0 (unreleased)
 

@@ -24,11 +24,15 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"footer-detail kit-icon-before kit-icon-phone kit-icon-s17"} -->
-<p class="footer-detail kit-icon-before kit-icon-phone kit-icon-s17"><a href="tel:{{phone}}">{{phoneDisplay}}</a><a href="{{whatsappUrl}}">WhatsApp</a></p>
+<p class="footer-detail kit-icon-before kit-icon-phone kit-icon-s17"><a href="tel:{{phone}}">{{phoneDisplay}}</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"footer-detail kit-icon-before kit-icon-message-circle kit-icon-s17"} -->
+<p class="footer-detail kit-icon-before kit-icon-message-circle kit-icon-s17"><a href="{{whatsappUrl}}">Chat on WhatsApp</a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"footer-detail office-address kit-icon-before kit-icon-map-pin kit-icon-s17"} -->
-<p class="footer-detail office-address kit-icon-before kit-icon-map-pin kit-icon-s17">{{address}}</p>
+<p class="footer-detail office-address kit-icon-before kit-icon-map-pin kit-icon-s17"><a href="{{mapUrl}}" target="_blank" rel="noopener noreferrer">{{address}}</a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"footer-detail kit-icon-before kit-icon-clock kit-icon-s17"} -->
@@ -37,9 +41,9 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"footer-col","layout":{"type":"default"}} -->
-<div class="wp-block-group footer-col"><!-- wp:heading {"level":2} -->
-<h2 class="wp-block-heading">Solutions</h2>
-<!-- /wp:heading -->
+<div class="wp-block-group footer-col"><!-- wp:paragraph {"className":"footer-heading"} -->
+<p class="footer-heading">Solutions</p>
+<!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
 <p><a href="/connectivity">Connectivity</a></p>
@@ -67,9 +71,9 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"footer-col","layout":{"type":"default"}} -->
-<div class="wp-block-group footer-col"><!-- wp:heading {"level":2} -->
-<h2 class="wp-block-heading">Explore</h2>
-<!-- /wp:heading -->
+<div class="wp-block-group footer-col"><!-- wp:paragraph {"className":"footer-heading"} -->
+<p class="footer-heading">Explore</p>
+<!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
 <p><a href="/about">About us</a></p>

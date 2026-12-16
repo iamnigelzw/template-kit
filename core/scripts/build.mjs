@@ -66,6 +66,7 @@ function structuredData(site, page, pageUrl, crumbs, logo) {
         '@type': 'PostalAddress', streetAddress: site.street, addressLocality: site.locality,
         addressRegion: site.region, postalCode: site.postalCode, addressCountry: site.country,
       } : undefined,
+      hasMap: site.mapUrl,
       geo: site.geo ? { '@type': 'GeoCoordinates', latitude: site.geo.latitude, longitude: site.geo.longitude } : undefined,
       openingHoursSpecification: hours.length ? hours.map(h => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })) : undefined,
       areaServed: site.areaServed,

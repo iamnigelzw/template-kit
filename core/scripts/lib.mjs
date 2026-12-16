@@ -136,6 +136,13 @@ export function tokensCss({ tokens, meta }, fontUrl = '/assets/fonts/') {
 /** A small template engine: {{> partial}}, {{icon name [size] [class="x"]}}, {{current /path}}, {{key}}, {{{key}}}. */
 export function createRenderer(find) {
   const iconCache = new Map()
+  let iconUses = 0
+  // An icon with ids (gradients, masks) gets a numbered copy of each id, so it can appear twice on a page
+  const uniqueIds = body => {
+    if (!/\sid="/.test(body)) return body
+    const n = ++iconUses
+    return body.replace(/\sid="([^"]+)"/g, ` id="$1-${n}"`).replace(/url\(#([^)]+)\)/g, `url(#$1-${n})`)
+  }
   const icon = args => {
     const [, name, size = '24', cls = ''] = args.match(/^([a-z0-9-]+)(?:\s+(\d+))?(?:\s+class="([^"]*)")?$/) ?? []
     if (!name) throw new Error(`Bad icon tag: {{icon ${args}}}`)
@@ -144,7 +151,7 @@ export function createRenderer(find) {
       if (!file) throw new Error(`Unknown icon "${name}" (add icons/${name}.svg from lucide.dev)`)
       iconCache.set(name, read(file).trim())
     }
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-${name}${cls ? ` ${cls}` : ''}" aria-hidden="true" focusable="false">${iconCache.get(name)}</svg>`
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-${name}${cls ? ` ${cls}` : ''}" aria-hidden="true" focusable="false">${uniqueIds(iconCache.get(name))}</svg>`
   }
   const render = (template, data, depth = 0, partialDir = 'partials') => {
     if (depth > 10) throw new Error('Partials nested too deeply')

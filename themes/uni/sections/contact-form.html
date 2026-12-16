@@ -7,17 +7,13 @@ category: contact
     <div class="contact-panel">
       <h2 class="visually-hidden">Contact details</h2>
       <ul class="contact-list">
-        <li><span class="uni-icon">{{icon briefcase-business 19}}</span><span class="contact-label">Project enquiries</span><a href="mailto:{{projectsEmail}}">{{projectsEmail}}</a></li>
-        <li><span class="uni-icon">{{icon mail 19}}</span><span class="contact-label">General enquiries</span><a href="mailto:{{email}}">{{email}}</a></li>
-        <li><span class="uni-icon">{{icon phone 19}}</span><span class="contact-label">Call or WhatsApp</span><p class="phone-links"><a href="tel:{{phone}}">{{phoneDisplay}}</a><a href="{{whatsappUrl}}">{{icon message-circle 18}} WhatsApp</a></p></li>
-        <li><span class="uni-icon">{{icon map-pin 19}}</span><span class="contact-label">Office address</span><p>{{address}}</p></li>
-        <li><span class="uni-icon">{{icon clock 19}}</span><span class="contact-label">Hours</span><p>{{hours}}</p></li>
+        <li><span class="uni-icon">{{icon uni-briefcase-business 19}}</span><span class="contact-label">Project enquiries</span><a href="mailto:{{projectsEmail}}">{{projectsEmail}}</a></li>
+        <li><span class="uni-icon">{{icon uni-mail 19}}</span><span class="contact-label">General enquiries</span><a href="mailto:{{email}}">{{email}}</a></li>
+        <li><span class="uni-icon">{{icon uni-phone 19}}</span><span class="contact-label">Phone</span><a href="tel:{{phone}}">{{phoneDisplay}}</a></li>
+        <li><span class="uni-icon">{{icon uni-message-circle 19}}</span><span class="contact-label">WhatsApp</span><a href="{{whatsappUrl}}">Chat on WhatsApp</a></li>
+        <li><span class="uni-icon">{{icon uni-map-pin 19}}</span><span class="contact-label">Office address</span><p><a href="{{mapUrl}}" target="_blank" rel="noopener noreferrer">{{address}}</a></p></li>
+        <li><span class="uni-icon">{{icon uni-clock 19}}</span><span class="contact-label">Hours</span><p>{{hours}}</p></li>
       </ul>
-      <div class="card">
-        <span class="card-icon">{{icon headset 22}}</span>
-        <h3>What happens next?</h3>
-        <p>We call you to understand your sites, your people and where you want to go. Then we put together clear advice and a proposal. No obligation.</p>
-      </div>
     </div>
     <div class="form-card">
       {{> contact-form}}
