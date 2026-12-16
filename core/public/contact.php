@@ -34,6 +34,7 @@ $config = [
     'hosts'       => (array) ($site['hosts'] ?? []),           // accepted Origin hosts
     'topics'      => (array) ($site['topics'] ?? []),
     'page'        => (string) ($site['contactPage'] ?? '/contact'),
+    'base'        => (string) ($site['base'] ?? ''),           // subfolder the site is served from, e.g. /uni
     'rate_limit'  => (int) ($site['rate_limit'] ?? 5),         // messages per IP address...
     'rate_window' => 3600,                                     // ...per this many seconds
     'data_dir'    => dirname(__DIR__) . '/contact-form-data',  // outside public_html
@@ -57,7 +58,8 @@ function respond(bool $ok, int $status, string $message, bool $json): void
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(['ok' => $ok, 'message' => $message], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     } else {
-        header('Location: ' . ($ok ? '/message-sent' : '/message-failed'), true, 303);
+        global $config;
+        header('Location: ' . $config['base'] . ($ok ? '/message-sent' : '/message-failed'), true, 303);
     }
     exit;
 }

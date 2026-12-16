@@ -47,6 +47,31 @@ pnpm package <theme> --wp # also zip the WordPress theme and the plugin → pack
 The zip is a self-contained buyer project: `core/`, that one theme, `package.json`, lockfile, buyer README,
 licence, changelog and a prebuilt `dist/<theme>/` for buyers who never touch Node.
 
+## Demos in a subfolder (base path)
+
+A normal build is for a **domain root**: every URL starts with `/` (`/assets/...`, `/about`), and the
+`.htaccess` assumes it sits in `public_html/`. Uploaded into a subfolder such as `public_html/uni/`, that build
+loads no CSS, JS, images or fonts, and the menu links leave the subfolder. Don't patch it with `.htaccess`
+rules on the server: build it for the subfolder instead.
+
+```sh
+pnpm build uni --base=uni --url=https://projects.aspiralhost.co   # → https://projects.aspiralhost.co/uni/
+pnpm check uni                                                      # also fails on any URL outside /uni/
+pnpm serve uni                                                      # preview at http://localhost:4173/uni/
+```
+
+Then upload the contents of `dist/uni/` into `public_html/uni/` (the `.htaccess` too: it is rewritten for the
+subfolder). Environment variables work too: `BASE_PATH=uni SITE_URL=https://...`.
+
+- `--base` gets the subfolder into every link, image, srcset, form action, CSS `url()`, font, favicon, the
+  manifest, `.htaccess` (`RewriteBase`, 404 page, clean-URL redirects) and `contact.php` (redirects after sending).
+- `--url` replaces the `url` in `site.json` for canonical links, sitemap, robots.txt, Open Graph and schema, and
+  is the host `contact.php` accepts posts from. Always pass it for a demo, or the demo claims the client's domain.
+- Write `--base=uni`, not `--base=/uni`: Git Bash turns `/uni` into `C:/Program Files/Git/uni` (the build
+  stops with an error saying so).
+- Leave `--base` out for a production site at a domain root: the output is identical to a build without the
+  option. `pnpm package` always builds for the root.
+
 ## Sections and WordPress patterns
 
 Each file in `themes/<theme>/sections/` is one full-width band, written in plain HTML with the core

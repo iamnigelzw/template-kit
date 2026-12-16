@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import http from 'node:http'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { builtBase } from './lib.mjs'
 
 const kit = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const args = process.argv.slice(2)
@@ -19,6 +20,8 @@ if (!theme || !fs.existsSync(path.join(dist, 'index.html'))) {
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8' }
 
 // Pull `Header always set Name "value"` lines out of .htaccess (HSTS is HTTPS-only, so skipped).
+// A subfolder build (--base=/uni) is previewed at http://localhost:4173/uni/, as it will be served
+const base = builtBase(dist)
 const headers = {}
 for (const [, name, value] of fs.readFileSync(path.join(dist, '.htaccess'), 'utf8').matchAll(/^\s*Header always set ([\w-]+) "([^"]*)"/gm)) {
   if (name !== 'Strict-Transport-Security') headers[name] = value.replace(/; upgrade-insecure-requests/, '')
@@ -26,6 +29,11 @@ for (const [, name, value] of fs.readFileSync(path.join(dist, '.htaccess'), 'utf
 
 http.createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost')
+  if (base) {
+    if (url.pathname === '/') { res.writeHead(302, { Location: `${base}/` }); return res.end() }
+    if (url.pathname !== base && !url.pathname.startsWith(`${base}/`)) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end(`Outside ${base}/: this build only serves that subfolder.`) }
+    url.pathname = url.pathname.slice(base.length) || '/'
+  }
   // There is no PHP locally: answer the contact form like contact.php would, without sending mail.
   if (url.pathname === '/contact.php' && req.method === 'POST') {
     let size = 0
@@ -36,14 +44,14 @@ http.createServer((req, res) => {
         res.writeHead(200, { ...headers, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
         res.end(JSON.stringify({ ok: true, message: 'Thanks, your message has been sent. We will reply by email. (Local preview: nothing was sent.)' }))
       } else {
-        res.writeHead(303, { Location: '/message-sent' })
+        res.writeHead(303, { Location: `${base}/message-sent` })
         res.end()
       }
     })
     return
   }
   let rel = decodeURIComponent(url.pathname)
-  if (rel.endsWith('/') && rel !== '/') { res.writeHead(301, { Location: rel.slice(0, -1) }); return res.end() }
+  if (rel.endsWith('/') && rel !== '/') { res.writeHead(301, { Location: base + rel.slice(0, -1) }); return res.end() }
   if (rel === '/') rel = '/index.html'
   let file = path.join(dist, rel)
   if (!file.startsWith(dist)) { res.writeHead(400); return res.end() }
@@ -58,4 +66,4 @@ http.createServer((req, res) => {
 }).on('error', error => {
   console.error(error.code === 'EADDRINUSE' ? `Port ${port} is already in use. Try: pnpm serve ${theme} ${port + 1}` : error.message)
   process.exit(1)
-}).listen(port, () => console.log(`Previewing dist/${theme}/ at http://localhost:${port}`))
+}).listen(port, () => console.log(`Previewing dist/${theme}/ at http://localhost:${port}${base}/`))

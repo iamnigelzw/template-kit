@@ -4,6 +4,12 @@
 //   node core/scripts/build.mjs meridian           build one theme
 //   node core/scripts/build.mjs meridian --watch   rebuild on every change in core/ or the theme
 //   node core/scripts/build.mjs meridian --wp      also build the WordPress theme into dist-wp/<theme>/
+//   node core/scripts/build.mjs uni --base=uni --url=https://projects.aspiralhost.co   (--base=/uni works too, not in Git Bash)
+//                                                  build for a subfolder (upload dist/uni/ into public_html/uni/):
+//                                                  every root URL, the .htaccess and contact.php get the /uni prefix.
+//                                                  --url replaces site.json's url (canonical, sitemap, schema).
+//                                                  Also from the environment: BASE_PATH=/uni SITE_URL=https://...
+//                                                  Without --base the build is for the domain root, as before.
 //
 // Lookup order: a file in themes/<theme>/ wins over the same file in core/ (partials, icons, public files).
 //
@@ -24,7 +30,7 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { allThemes, copyDir, copyFonts, core, createRenderer, escapeHtml, kit, loadSections, loadTheme, pageSections, parseFrontMatter, read, tailwind, themesDir, tokensCss } from './lib.mjs'
+import { allThemes, baseCss, baseHtml, copyDir, copyFonts, core, createRenderer, escapeHtml, kit, loadSections, loadTheme, normalizeBase, pageSections, parseFrontMatter, read, tailwind, themesDir, tokensCss } from './lib.mjs'
 import { buildWpTheme } from './build-wp.mjs'
 
 export { allThemes, kit }
@@ -34,6 +40,24 @@ function fingerprint(file, ext) {
   const name = `main.${hash(read(file))}.${ext}`
   fs.renameSync(file, path.join(path.dirname(file), name))
   return `/assets/${ext}/${name}`
+}
+
+// The .htaccess rules that name a root path, and the same rules for a site in a subfolder.
+function baseHtaccess(source, base) {
+  const rules = [
+    [/^(ErrorDocument \d+ )\//gm, `$1${base}/`, 2],
+    [/^(\s*RewriteEngine On)$/gm, `$1\n  RewriteBase ${base}/`, 1],
+    [/(%\{THE_REQUEST\} \\s)\/\+/g, `$1${base}/+`, 2],
+    [/(RewriteRule \^ )\/%1/g, `$1${base}/%1`, 2],
+    [/(RewriteRule \^\(\.\+\)\/\$ )\/\$1/g, `$1${base}/$$1`, 1],
+    [/%\{DOCUMENT_ROOT\}\//g, `%{DOCUMENT_ROOT}${base}/`, 1],
+  ]
+  for (const [pattern, replacement, expected] of rules) {
+    const found = source.match(pattern)?.length ?? 0
+    if (found !== expected) throw new Error(`.htaccess: expected ${expected} match(es) of ${pattern} for --base, found ${found}`)
+    source = source.replace(pattern, replacement)
+  }
+  return `# Built for the subfolder ${base}/: upload this folder's contents into public_html${base}/\n${source}`
 }
 
 // Last change to any of the files, from git (YYYY-MM-DD); today if a file has uncommitted edits; '' without git.
@@ -95,10 +119,14 @@ function structuredData(site, page, pageUrl, crumbs, logo) {
 // A PHP expression that evaluates to the given JSON value (single-quoted, so nothing is interpolated).
 const phpValue = value => `json_decode('${JSON.stringify(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}', true)`
 
-export function buildTheme(theme) {
+export function buildTheme(theme, options = {}) {
   const started = Date.now()
   const loaded = loadTheme(theme)
-  const { themeDir, meta, site, find } = loaded
+  const { themeDir, meta, find } = loaded
+  const base = normalizeBase(options.base)
+  // site.url is the address of the site's home page: a subfolder build adds the base to it, so canonical
+  // URLs, the sitemap, robots.txt, security.txt, Open Graph and the schema all point inside the subfolder.
+  const site = { ...loaded.site, url: `${String(options.url || loaded.site.url).replace(/\/+$/, '')}${base}` }
   const dist = path.join(kit, 'dist', theme)
 
   fs.rmSync(dist, { recursive: true, force: true })
@@ -113,7 +141,7 @@ export function buildTheme(theme) {
   // CSS: generated tokens (@font-face + variables from tokens.json), then the theme's main.css through Tailwind
   const cssOut = path.join(dist, 'assets', 'css', 'main.css')
   tailwind(path.join(themeDir, 'css', 'main.css'), cssOut)
-  fs.writeFileSync(cssOut, tokensCss(loaded) + read(cssOut))
+  fs.writeFileSync(cssOut, baseCss(tokensCss(loaded) + read(cssOut), base))
   const css = fingerprint(cssOut, 'css')
 
   // JS: core behaviour, then the theme's own file if it has one
@@ -190,7 +218,7 @@ export function buildTheme(theme) {
       jsonLd: page.noindex ? '' : structuredData(site, page, pageUrl, crumbs, logo),
     }
     data.content = render(body, data)
-    const html = render(layout, data)
+    const html = baseHtml(render(layout, data), base)
     const leftover = html.match(/\{\{[^}]*\}\}/)
     if (leftover) throw new Error(`${file}: unresolved template tag ${leftover[0]}`)
     fs.writeFileSync(path.join(dist, file), html)
@@ -217,14 +245,14 @@ ${sitemap.map(page => `  <url><loc>${site.url}${page.path === '/' ? '' : page.pa
     name: site.name,
     short_name: site.shortName ?? site.name,
     description: site.description,
-    start_url: '/',
+    start_url: `${base}/`,
     display: 'browser',
     background_color: site.backgroundColor ?? '#ffffff',
     theme_color: site.themeColor ?? '#000000',
     icons: [
-      has('favicon.svg') && { src: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
-      has('app-icon-512.png') && { src: '/app-icon-512.png', type: 'image/png', sizes: '512x512' },
-      has('apple-touch-icon.png') && { src: '/apple-touch-icon.png', type: 'image/png', sizes: '180x180' },
+      has('favicon.svg') && { src: `${base}/favicon.svg`, type: 'image/svg+xml', sizes: 'any' },
+      has('app-icon-512.png') && { src: `${base}/app-icon-512.png`, type: 'image/png', sizes: '512x512' },
+      has('apple-touch-icon.png') && { src: `${base}/apple-touch-icon.png`, type: 'image/png', sizes: '180x180' },
     ].filter(Boolean),
   }, null, 2)}\n`)
 
@@ -238,15 +266,21 @@ ${sitemap.map(page => `  <url><loc>${site.url}${page.path === '/' ? '' : page.pa
       from: site.contact?.from ?? `no-reply@${host}`,
       hosts: [host, `www.${host}`],
       topics,
-      contactPage: site.contact?.page ?? '/contact',
+      contactPage: base + (site.contact?.page ?? '/contact'),
       rate_limit: site.contact?.rateLimit ?? 5,
+      ...(base && { base }),
     }
     const source = read(php)
     if (!source.includes('/*SITE_SETTINGS*/')) throw new Error('contact.php: missing /*SITE_SETTINGS*/ marker')
     fs.writeFileSync(php, source.replace('/*SITE_SETTINGS*/ []', phpValue(settings)))
   }
 
-  console.log(`[${theme}] built ${pageCount} pages into dist/${theme}/ in ${Date.now() - started} ms`)
+  if (base) {
+    const htaccess = path.join(dist, '.htaccess')
+    fs.writeFileSync(htaccess, baseHtaccess(read(htaccess), base))
+  }
+
+  console.log(`[${theme}] built ${pageCount} pages into dist/${theme}/${base ? ` for the subfolder ${base}/ (${site.url})` : ''} in ${Date.now() - started} ms`)
 }
 
 // Run as a script (not when imported by package.mjs)
@@ -255,7 +289,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const requested = process.argv.slice(2).filter(arg => !arg.startsWith('--'))
   const themes = requested.length ? requested : watch ? allThemes().slice(0, 1) : allThemes()
   const wp = process.argv.includes('--wp')
-  const buildAll = () => { for (const theme of themes) { buildTheme(theme); if (wp) buildWpTheme(theme) } }
+  const option = name => process.argv.find(arg => arg.startsWith(`--${name}=`))?.slice(name.length + 3)
+  const options = { base: option('base') ?? process.env.BASE_PATH, url: option('url') ?? process.env.SITE_URL }
+  const buildAll = () => { for (const theme of themes) { buildTheme(theme, options); if (wp) buildWpTheme(theme) } }
 
   try {
     buildAll()

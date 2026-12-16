@@ -15,6 +15,36 @@ export const read = file => fs.readFileSync(file, 'utf8')
 export const readJson = file => JSON.parse(read(file))
 export const escapeHtml = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
+// --- Base path: a site served from a subfolder (https://example.com/uni/) instead of a domain root ---
+
+/** '' for the domain root, otherwise '/uni' (leading slash, no trailing slash). Throws on anything else. */
+export function normalizeBase(value) {
+  const base = String(value ?? '').trim().replace(/\/+$/, '')
+  if (!base) return ''
+  const withSlash = base.startsWith('/') ? base : `/${base}`
+  if (/^[A-Za-z]:[\\/]/.test(base)) throw new Error(`base path "${value}" looks like a Windows path: Git Bash rewrites /uni into one. Write --base=uni (no slash) instead`)
+  if (!/^(\/[A-Za-z0-9_-]+)+$/.test(withSlash)) throw new Error(`base path "${value}": use letters, digits, - and _ only, e.g. /uni`)
+  return withSlash
+}
+
+const rootUrl = /^(\s*)\/(?!\/)/
+/** Prefix the root-relative URLs in built HTML (href, src, action, poster, srcset) with the base path. */
+export function baseHtml(html, base) {
+  if (!base) return html
+  return html
+    .replace(/(\s(?:href|src|action|poster)=")\/(?!\/)/g, `$1${base}/`)
+    .replace(/(\s(?:srcset|imagesrcset)=")([^"]*)"/g, (_, attr, list) => `${attr}${list.split(',').map(entry => entry.replace(rootUrl, `$1${base}/`)).join(',')}"`)
+}
+
+/** Prefix root-relative url(/...) references in built CSS with the base path. */
+export const baseCss = (css, base) => (base ? css.replace(/url\((['"]?)\/(?!\/)/g, `url($1${base}/`) : css)
+
+/** The base path a dist/<theme>/ folder was built for, read back from its .htaccess ('' for the root). */
+export function builtBase(dist) {
+  const file = path.join(dist, '.htaccess')
+  return fs.existsSync(file) ? (read(file).match(/^\s*RewriteBase (\/\S*?)\/?$/m)?.[1] ?? '') : ''
+}
+
 export const allThemes = () => fs.readdirSync(themesDir, { withFileTypes: true })
   .filter(entry => entry.isDirectory() && fs.existsSync(path.join(themesDir, entry.name, 'theme.json')))
   .map(entry => entry.name)
