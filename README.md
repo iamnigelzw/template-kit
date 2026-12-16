@@ -115,6 +115,7 @@ markup never makes saved content "invalid". The editor script is plain JS on the
 |----------|------------------------------------------|-------|
 | meridian | Internal starter (creative studio demo)  | 12    |
 | relay    | IT infrastructure contractors (cabling, fibre, Wi-Fi, CCTV, solar, managed IT) | 12 |
+| uni      | Client site: UNI Networks (connectivity, managed IT, security), ported from v0/Next.js; internal | 7 |
 
 ## Before selling
 

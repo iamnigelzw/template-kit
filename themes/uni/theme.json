@@ -1,0 +1,10 @@
+{
+  "name": "UNI",
+  "version": "1.0.0",
+  "internal": true,
+  "description": "UNI: the UNI Networks website (connectivity, managed IT, security and infrastructure, Cape Town), ported from the v0/Next.js build. Client site, not for sale.",
+  "fonts": [
+    { "package": "@fontsource-variable/montserrat", "file": "montserrat-latin-wght-normal.woff2", "family": "Montserrat Variable", "role": "body", "weight": "100 900" },
+    { "package": "@fontsource-variable/montserrat", "file": "montserrat-latin-wght-normal.woff2", "family": "Montserrat Variable", "role": "display", "weight": "100 900", "preload": false }
+  ]
+}

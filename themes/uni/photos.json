@@ -1,0 +1,15 @@
+{
+  "$comment": "Stock photos carried over from the original v0 build (hotlinked from Unsplash there, self-hosted here). Licence: https://unsplash.com/license (free, commercial use). hero-cape-town.jpg, logo.png and logo-inverse.png come from the client's own v0 project and brand sheet, so they are not listed. Swap these for the client's own photography when it exists.",
+  "photos": {
+    "public/assets/img/svc-connectivity.jpg": { "source": "https://images.unsplash.com/photo-1518770660439-4636190af475", "licence": "Unsplash License", "demoOnly": true },
+    "public/assets/img/svc-network.jpg": { "source": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31", "licence": "Unsplash License", "demoOnly": true },
+    "public/assets/img/svc-security.jpg": { "source": "https://images.unsplash.com/photo-1557597774-9d273605dfa9", "licence": "Unsplash License", "demoOnly": true },
+    "public/assets/img/svc-voice.jpg": { "source": "https://images.unsplash.com/photo-1523961131990-5ea7c61b2107", "licence": "Unsplash License", "demoOnly": true },
+    "public/assets/img/svc-consulting.jpg": { "source": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40", "licence": "Unsplash License", "demoOnly": true },
+    "public/assets/img/ind-business.jpg": { "source": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab", "licence": "Unsplash License", "demoOnly": true },
+    "public/assets/img/ind-industrial.jpg": { "source": "https://images.unsplash.com/photo-1513828583688-c52646db42da", "licence": "Unsplash License", "demoOnly": true },
+    "public/assets/img/ind-government.jpg": { "source": "https://images.unsplash.com/photo-1497366754035-f200968a6e72", "licence": "Unsplash License", "demoOnly": true },
+    "public/assets/img/ind-residential.jpg": { "source": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c", "licence": "Unsplash License", "demoOnly": true },
+    "public/assets/img/cta-datacentre.jpg": { "source": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31", "licence": "Unsplash License", "demoOnly": true }
+  }
+}

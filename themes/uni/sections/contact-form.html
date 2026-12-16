@@ -1,0 +1,25 @@
+---
+title: Contact: details and form
+category: contact
+---
+<section class="section pt-0" id="form">
+  <div class="container contact-grid">
+    <div class="contact-panel">
+      <h2 class="visually-hidden">Contact details</h2>
+      <ul class="contact-list">
+        <li><span class="contact-label">Email</span><a href="mailto:{{email}}">{{email}}</a></li>
+        <li><span class="contact-label">Callback</span><a href="mailto:{{email}}?subject=Callback%20request">Request a callback</a></li>
+        <li><span class="contact-label">Based in</span><p>{{address}}</p></li>
+        <li><span class="contact-label">Hours</span><p>{{hours}}</p></li>
+      </ul>
+      <div class="card">
+        <span class="card-icon">{{icon headset 22}}</span>
+        <h3>What happens next?</h3>
+        <p>We call you to understand your sites, your people and where you want to go. Then we put together clear advice and a proposal. No obligation.</p>
+      </div>
+    </div>
+    <div class="form-card">
+      {{> contact-form}}
+    </div>
+  </div>
+</section>
