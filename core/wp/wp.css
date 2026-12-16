@@ -138,8 +138,9 @@
 .kit-icon-block { display: flex; line-height: 0; }
 
 /* Icons drawn with CSS masks (--kit-icon and --kit-icon-size come from the generated rules at the end) */
-.kit-icon::before, .kit-icon-before::before, .kit-icon-after:not(.wp-block-button, .wp-block-details)::after,
+.kit-icon::before, .kit-icon-before:not(.wp-block-button, .wp-block-navigation-item)::before, .kit-icon-after:not(.wp-block-button, .wp-block-details)::after,
 .wp-block-button.kit-icon-after > .wp-block-button__link::after, .wp-block-button.kit-icon-before > .wp-block-button__link::before,
+.wp-block-navigation-item.kit-icon-before > .wp-block-navigation-item__content::before,
 .wp-block-details.kit-icon-after > summary::after, .kit-icon-list > li::before {
   content: ''; flex: none; display: inline-block; width: var(--kit-icon-size, 1em); height: var(--kit-icon-size, 1em);
   background: currentColor; -webkit-mask: var(--kit-icon) center / contain no-repeat; mask: var(--kit-icon) center / contain no-repeat;

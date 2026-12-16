@@ -267,6 +267,21 @@ export function buildWpTheme(theme) {
 
   // Patterns from sections, then whole-page patterns
   const icons = buildPatterns(loaded, out, data)
+  // Icons that hand-written parts and patterns name in kit-icon-* classes (header menu, footer details)
+  for (const dir of ['parts', 'patterns']) {
+    for (const name of fs.readdirSync(path.join(out, dir))) {
+      for (const [, classes] of read(path.join(out, dir, name)).matchAll(/class(?:Name)?"?[=:]\s*"([^"]*\bkit-icon-[^"]*)"/g)) {
+        const list = classes.split(/\s+/)
+        const sizes = list.map(cls => cls.match(/^kit-icon-s(\d+)$/)?.[1]).filter(Boolean).map(Number)
+        for (const cls of list) {
+          const icon = cls.match(/^kit-icon-([a-z0-9-]+)$/)?.[1]
+          if (!icon || !find('icons', `${icon}.svg`)) continue
+          if (!icons.has(icon)) icons.set(icon, new Set())
+          sizes.forEach(size => icons.get(icon).add(size))
+        }
+      }
+    }
+  }
   const phpList = values => `array( ${[...values].map(value => `'${value}'`).join(', ')} )`
   renderFile(find('wp', 'functions.php'), path.join(out, 'functions.php'))
   fs.writeFileSync(path.join(out, 'functions.php'), read(path.join(out, 'functions.php'))
